@@ -33,3 +33,7 @@ jobs:
           # the two certain matches of the measurement (Menlo is DejaVu Sans Mono's shape; Helvetica and Arial have the same advances)
           grep -E '^Menlo-Regular .*100.0%   100.0%   100.0%' compare.txt
           grep -E '^ArialMT .*100.0%   100.0%   100.0%' compare.txt
+          # substitutes under Apple's names and metrics (fonts/tools/mksubst.py), checked against what CoreText answered on the Mac
+          printf 'Helvetica\t/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf\nHelvetica-Bold\t/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf\nMenlo-Regular\t/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf\nMenlo-Bold\t/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf\nCourier\t/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf\nTimes-Roman\t/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf\n' > subst.tsv
+          python3 fonts/tools/mksubst.py fonts/apple-26.7.2-metrics.tsv subst.tsv out-subst
+          python3 fonts/tools/checksubst.py fonts/apple-26.7.2-metrics.tsv out-subst
