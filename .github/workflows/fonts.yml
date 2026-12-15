@@ -1,0 +1,24 @@
+name: fonts
+# Apple's CoreText answers about the fonts of the Mac (evidence for the free substitutes), and the check of our substitutes against them
+on:
+  push:
+    branches: [feature/desktop-services]
+    paths: ['fonts/**', '.github/workflows/fonts.yml']
+  workflow_dispatch:
+jobs:
+  apple:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"
+          clang -O1 -Wall fonts/probe/fontprobe.c -framework CoreText -framework CoreFoundation -o "$OUT/fontprobe"
+          "$OUT/fontprobe" all | sort > "$OUT/apple-all.tsv"
+          "$OUT/fontprobe" ui > "$OUT/apple-ui.tsv"
+          "$OUT/fontprobe" names .AppleSystemUIFont ".SF NS" "SF Pro" "SF Pro Text" "SF Pro Display" "SF Mono" Helvetica Helvetica-Bold "Helvetica Neue" Menlo Menlo-Regular Menlo-Bold Monaco "Lucida Grande" Geneva Courier "Courier New" Times "Times New Roman" Arial Verdana Georgia Palatino Optima Avenir "New York" "Apple Color Emoji" "Apple Symbols" LastResort DejaVuSansMono Inter NoSuchFont > "$OUT/apple-names.tsv"
+          wc -l "$OUT"/*.tsv; ls /System/Library/Fonts | head -100 > "$OUT/system-fonts-dir.txt"
+          ls /System/Library/Fonts/Supplemental 2>/dev/null | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apple-fonts, path: '${{ runner.temp }}/out/*.*' }
