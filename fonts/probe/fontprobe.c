@@ -2,7 +2,7 @@
  *   fontprobe all            one line per PostScript name CoreText knows: family, style, units per em, ascent, descent, leading, cap height, x height, glyphs, width of a test string
  *   fontprobe names N...     what CTFontCreateWithName gives for each requested name (the name an application asks for -> what it gets)
  *   fontprobe ui             the fonts of CTFontCreateUIFontForLanguage for every UI font type
- * Metrics are taken at 2048 points (font units for a 2048 unit em; the unitsPerEm column tells the rest).
+ * Metrics are taken at 2048 points (so asc, desc, w are in 1/2048 em; upem is the font's own unit).
  * Build on a Mac: clang -O1 -Wall fontprobe.c -framework CoreText -framework CoreFoundation -o fontprobe */
 #include <CoreText/CoreText.h>
 #include <stdio.h>
