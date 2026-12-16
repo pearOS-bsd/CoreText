@@ -2,7 +2,7 @@
 
 CoreText: fonts, glyphs, layout.
 
-**Status: planned; step 1 (inventory) only.**  No CoreText function is implemented yet.  It is one piece of a cache of our own for pearOS (see `docs/development/CACHE-LIBRARIES.md` in https://github.com/pearOS-bsd/docs).
+**Status: step 1 (inventory) done; step 2 started (2026-12-16): `CTParagraphStyle` and `CTTextTab` (data objects, no fonts needed) written as real CF objects, 9 functions of the SDK's CoreText headers; defaults are guesses until `ct-diff.yml` (same program against Apple's and ours) has run.  Everything that needs fonts (CTFont, CTLine, CTFrame ...) is still not implemented.  It is one piece of a cache of our own for pearOS (see `docs/development/CACHE-LIBRARIES.md` in https://github.com/pearOS-bsd/docs).
 
 Source: our own.
 
