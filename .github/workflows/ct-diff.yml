@@ -1,0 +1,21 @@
+name: coretext-diff
+# The same test program against Apple's CoreText and against ours; outputs diffed.
+on:
+  push: { paths: ['src/**', 'test/**', 'Makefile', '.github/workflows/ct-diff.yml'] }
+  workflow_dispatch:
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15-intel, macos-latest] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: make build/test_apple build/test_ours
+      - run: ./build/test_apple > apple.txt; wc -l apple.txt
+      - run: ./build/test_ours > ours.txt; wc -l ours.txt
+      - run: diff apple.txt ours.txt | head -150; echo "equal lines:"; (comm -12 <(sort apple.txt) <(sort ours.txt) | wc -l)
+        shell: bash
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: 'ct-diff-${{ matrix.os }}', path: '*.txt' }
