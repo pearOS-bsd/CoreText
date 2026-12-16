@@ -2,7 +2,7 @@
 CC ?= cc
 CFLAGS ?= -O1 -g -std=gnu11 -Wall -Wextra
 OUT = build
-SRC = src/CTParagraphStyle.c
+SRC = src/CTParagraphStyle.c src/CTRuns.c
 $(OUT)/test_apple: test/ct_test.c
 	mkdir -p $(OUT)
 	$(CC) $(CFLAGS) test/ct_test.c -framework CoreText -framework CoreFoundation -framework CoreGraphics -o $@
