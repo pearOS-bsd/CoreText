@@ -1,0 +1,20 @@
+# Apple PostScript name <TAB> free font file <TAB> collection index.  Measurement list, not a decision to ship (licences are checked per file before use).
+.SFNS-Regular	/usr/local/share/fonts/inter/Inter-Regular.ttf
+.SFNS-Bold	/usr/local/share/fonts/inter/Inter-Bold.ttf
+Helvetica	/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf
+Helvetica-Bold	/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf
+ArialMT	/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf
+HelveticaNeue	/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf
+Menlo-Regular	/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf
+Menlo-Bold	/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf
+Monaco	/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf
+Courier	/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf
+CourierNewPSMT	/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf
+Times-Roman	/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf
+TimesNewRomanPSMT	/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf
+LucidaGrande	/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+Geneva	/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+Verdana	/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+Georgia	/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf
+AppleColorEmoji	/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf
+AppleSymbols	/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf

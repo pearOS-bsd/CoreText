@@ -1,0 +1,588 @@
+	AcademyEngravedLetPlain	Academy Engraved LET	Plain	Academy Engraved LET Plain:1.0	upem=2048	asc=1400.0	desc=1024.0	lead=0.0	cap=1382.0	x=829.0	glyphs=625	w=14584.0
+	AlBayan	Al Bayan	Plain	Al Bayan Plain	upem=1000	asc=2029.6	desc=1042.4	lead=0.0	cap=1509.4	x=1509.4	glyphs=279	w=22640.6
+	AlBayan-Bold	Al Bayan	Bold	Al Bayan Bold	upem=1000	asc=2029.6	desc=1155.1	lead=204.8	cap=1509.4	x=1509.4	glyphs=279	w=22640.6
+	AlNile	Al Nile	Regular	Al Nile	upem=1000	asc=1699.8	desc=1095.7	lead=0.0	cap=1509.4	x=1132.5	glyphs=294	w=15360.0
+	AlNile-Bold	Al Nile	Bold	Al Nile Bold	upem=1000	asc=1699.8	desc=1095.7	lead=0.0	cap=1509.4	x=1132.5	glyphs=294	w=15360.0
+	AlTarikh	Al Tarikh	Regular	Al Tarikh Regular	upem=2048	asc=1135.0	desc=913.0	lead=0.0	cap=1008.0	x=756.0	glyphs=294	w=15360.0
+	AmericanTypewriter	American Typewriter	Regular	American Typewriter	upem=1000	asc=1851.4	desc=512.0	lead=0.0	cap=1374.2	x=1026.0	glyphs=1195	w=17111.0
+	AmericanTypewriter-Bold	American Typewriter	Bold	American Typewriter Bold	upem=1000	asc=1941.5	desc=569.3	lead=0.0	cap=1376.3	x=1030.1	glyphs=1195	w=18159.6
+	AmericanTypewriter-Condensed	American Typewriter	Condensed	American Typewriter Condensed	upem=1000	asc=1804.3	desc=512.0	lead=0.0	cap=1374.2	x=1013.8	glyphs=1195	w=13453.3
+	AmericanTypewriter-CondensedBold	American Typewriter	Condensed Bold	American Typewriter Condensed Bold	upem=1000	asc=1898.5	desc=544.8	lead=0.0	cap=1372.2	x=1017.9	glyphs=1195	w=13707.3
+	AmericanTypewriter-CondensedLight	American Typewriter	Condensed Light	American Typewriter Condensed Light	upem=1000	asc=1687.6	desc=512.0	lead=0.0	cap=1372.2	x=956.4	glyphs=1195	w=13131.8
+	AmericanTypewriter-Light	American Typewriter	Light	American Typewriter Light	upem=1000	asc=1820.7	desc=512.0	lead=0.0	cap=1374.2	x=1003.5	glyphs=1195	w=17190.9
+	AmericanTypewriter-Semibold	American Typewriter	Semibold	American Typewriter Semibold	upem=1000	asc=1851.4	desc=512.0	lead=0.0	cap=1374.2	x=1026.0	glyphs=1195	w=17111.0
+	AndaleMono	Andale Mono	Regular	Andale Mono	upem=2048	asc=1858.0	desc=446.0	lead=0.0	cap=1424.0	x=1054.0	glyphs=659	w=18435.0
+	Apple-Chancery	Apple Chancery	Chancery	Apple Chancery	upem=2048	asc=2289.0	desc=952.0	lead=0.0	cap=1614.0	x=957.0	glyphs=1058	w=14766.0
+	AppleBraille	Apple Braille	Regular	Apple Braille	upem=2048	asc=1600.0	desc=512.0	lead=171.0	cap=1365.0	x=1365.0	glyphs=276	w=10500.0
+	AppleBraille-Outline6Dot	Apple Braille	Outline 6 Dot	Apple Braille Outline 6 Dot	upem=2048	asc=1600.0	desc=512.0	lead=171.0	cap=1365.0	x=1365.0	glyphs=276	w=10500.0
+	AppleBraille-Outline8Dot	Apple Braille	Outline 8 Dot	Apple Braille Outline 8 Dot	upem=2048	asc=1600.0	desc=512.0	lead=171.0	cap=1365.0	x=1365.0	glyphs=276	w=10500.0
+	AppleBraille-Pinpoint6Dot	Apple Braille	Pinpoint 6 Dot	Apple Braille Pinpoint 6 Dot	upem=2048	asc=1600.0	desc=512.0	lead=171.0	cap=1365.0	x=1365.0	glyphs=276	w=10500.0
+	AppleBraille-Pinpoint8Dot	Apple Braille	Pinpoint 8 Dot	Apple Braille Pinpoint 8 Dot	upem=2048	asc=1600.0	desc=512.0	lead=171.0	cap=1365.0	x=1365.0	glyphs=276	w=10500.0
+	AppleColorEmoji	Apple Color Emoji	Regular	Apple Color Emoji	upem=800	asc=2048.0	desc=640.0	lead=0.0	cap=2048.0	x=1280.0	glyphs=3844	w=30720.0
+	AppleGothic	AppleGothic	Regular	AppleGothic Regular	upem=1000	asc=1824.8	desc=665.6	lead=0.0	cap=1617.9	x=1108.0	glyphs=19810	w=15896.6
+	AppleMyungjo	AppleMyungjo	Regular	AppleMyungjo Regular	upem=1025	asc=1780.2	desc=651.4	lead=0.0	cap=1492.5	x=951.1	glyphs=19745	w=15586.8
+	AppleSDGothicNeo-Bold	Apple SD Gothic Neo	Bold	Apple SD Gothic Neo Bold	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1464.3	x=1065.0	glyphs=18662	w=15826.9
+	AppleSDGothicNeo-ExtraBold	Apple SD Gothic Neo	ExtraBold	Apple SD Gothic Neo ExtraBold	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1464.3	x=1073.2	glyphs=18662	w=15743.0
+	AppleSDGothicNeo-Heavy	Apple SD Gothic Neo	Heavy	Apple SD Gothic Neo Heavy	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1435.6	x=1071.1	glyphs=18662	w=16594.9
+	AppleSDGothicNeo-Light	Apple SD Gothic Neo	Light	Apple SD Gothic Neo Light	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1433.6	x=1024.0	glyphs=18662	w=14565.4
+	AppleSDGothicNeo-Medium	Apple SD Gothic Neo	Medium	Apple SD Gothic Neo Medium	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1435.6	x=1030.1	glyphs=18662	w=14676.0
+	AppleSDGothicNeo-Regular	Apple SD Gothic Neo	Regular	Apple SD Gothic Neo Regular	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1433.6	x=1028.1	glyphs=18662	w=14841.9
+	AppleSDGothicNeo-SemiBold	Apple SD Gothic Neo	SemiBold	Apple SD Gothic Neo SemiBold	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1466.4	x=1058.8	glyphs=18662	w=15165.4
+	AppleSDGothicNeo-Thin	Apple SD Gothic Neo	Thin	Apple SD Gothic Neo Thin	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1427.5	x=1007.6	glyphs=18662	w=14041.1
+	AppleSDGothicNeo-UltraLight	Apple SD Gothic Neo	UltraLight	Apple SD Gothic Neo UltraLight	upem=1000	asc=1843.2	desc=614.4	lead=0.0	cap=1431.6	x=1019.9	glyphs=18662	w=14303.2
+	AppleSymbols	Apple Symbols	Regular	Apple Symbols	upem=2048	asc=1365.0	desc=512.0	lead=171.0	cap=1119.0	x=804.0	glyphs=4400	w=11973.0
+	Arial-Black	Arial Black	Regular	Arial Black	upem=2048	asc=2254.0	desc=634.0	lead=0.0	cap=1478.0	x=1074.0	glyphs=674	w=19115.0
+	Arial-BoldItalicMT	Arial	Bold Italic	Arial Bold Italic	upem=2048	asc=1854.0	desc=434.0	lead=67.0	cap=1465.0	x=1062.0	glyphs=2516	w=16841.0
+	Arial-BoldMT	Arial	Bold	Arial Bold	upem=2048	asc=1854.0	desc=434.0	lead=67.0	cap=1466.0	x=1062.0	glyphs=3381	w=16841.0
+	Arial-ItalicMT	Arial	Italic	Arial Italic	upem=2048	asc=1854.0	desc=434.0	lead=67.0	cap=1466.0	x=1062.0	glyphs=2516	w=15481.0
+	ArialHebrew	Arial Hebrew	Regular	Arial Hebrew	upem=1000	asc=1495.0	desc=686.1	lead=0.0	cap=1466.4	x=1065.0	glyphs=269	w=23040.0
+	ArialHebrew-Bold	Arial Hebrew	Bold	Arial Hebrew Bold	upem=1000	asc=1495.0	desc=686.1	lead=0.0	cap=1466.4	x=1065.0	glyphs=269	w=23040.0
+	ArialHebrew-Light	Arial Hebrew	Light	Arial Hebrew Light	upem=1000	asc=1495.0	desc=686.1	lead=0.0	cap=1466.4	x=1065.0	glyphs=269	w=23040.0
+	ArialHebrewScholar	Arial Hebrew Scholar	Regular	Arial Hebrew Scholar	upem=1000	asc=1495.0	desc=686.1	lead=0.0	cap=1466.4	x=1065.0	glyphs=269	w=23040.0
+	ArialHebrewScholar-Bold	Arial Hebrew Scholar	Bold	Arial Hebrew Scholar Bold	upem=1000	asc=1495.0	desc=686.1	lead=0.0	cap=1466.4	x=1065.0	glyphs=269	w=23040.0
+	ArialHebrewScholar-Light	Arial Hebrew Scholar	Light	Arial Hebrew Scholar Light	upem=1000	asc=1495.0	desc=686.1	lead=0.0	cap=1466.4	x=1065.0	glyphs=269	w=23040.0
+	ArialMT	Arial	Regular	Arial	upem=2048	asc=1854.0	desc=434.0	lead=67.0	cap=1467.0	x=1062.0	glyphs=3381	w=15481.0
+	ArialNarrow	Arial Narrow	Regular	Arial Narrow	upem=2048	asc=1916.0	desc=434.0	lead=0.0	cap=1479.0	x=1074.0	glyphs=663	w=12695.0
+	ArialNarrow-Bold	Arial Narrow	Bold	Arial Narrow Bold	upem=2048	asc=1916.0	desc=434.0	lead=0.0	cap=1478.0	x=1074.0	glyphs=664	w=13809.0
+	ArialNarrow-BoldItalic	Arial Narrow	Bold Italic	Arial Narrow Bold Italic	upem=2048	asc=1916.0	desc=434.0	lead=0.0	cap=1478.0	x=1074.0	glyphs=663	w=13809.0
+	ArialNarrow-Italic	Arial Narrow	Italic	Arial Narrow Italic	upem=2048	asc=1916.0	desc=434.0	lead=0.0	cap=1478.0	x=1074.0	glyphs=663	w=12695.0
+	ArialRoundedMTBold	Arial Rounded MT Bold	Regular	Arial Rounded MT Bold	upem=2048	asc=1938.0	desc=432.0	lead=0.0	cap=1491.0	x=1085.0	glyphs=243	w=17152.0
+	ArialUnicodeMS	Arial Unicode MS	Regular	Arial Unicode MS	upem=2048	asc=2189.0	desc=555.0	lead=0.0	cap=1478.0	x=1073.0	glyphs=50377	w=15481.0
+	Avenir-Black	Avenir	Black	Avenir Black	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=995.3	glyphs=815	w=16836.6
+	Avenir-BlackOblique	Avenir	Black Oblique	Avenir Black Oblique	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=995.3	glyphs=815	w=16836.6
+	Avenir-Book	Avenir	Book	Avenir Book	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=388	w=15736.8
+	Avenir-BookOblique	Avenir	Book Oblique	Avenir Book Oblique	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=388	w=15736.8
+	Avenir-Heavy	Avenir	Heavy	Avenir Heavy	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=983.0	glyphs=1014	w=16574.5
+	Avenir-HeavyOblique	Avenir	Heavy Oblique	Avenir Heavy Oblique	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=983.0	glyphs=388	w=16574.5
+	Avenir-Light	Avenir	Light	Avenir Light	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=946.2	glyphs=388	w=15704.1
+	Avenir-LightOblique	Avenir	Light Oblique	Avenir Light Oblique	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=946.2	glyphs=388	w=15704.1
+	Avenir-Medium	Avenir	Medium	Avenir Medium	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=970.8	glyphs=815	w=16082.9
+	Avenir-MediumOblique	Avenir	Medium Oblique	Avenir Medium Oblique	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=970.8	glyphs=388	w=16082.9
+	Avenir-Oblique	Avenir	Oblique	Avenir Oblique	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=388	w=15859.7
+	Avenir-Roman	Avenir	Roman	Avenir Roman	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=816	w=15859.7
+	AvenirNext-Bold	Avenir Next	Bold	Avenir Next Bold	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1019.9	glyphs=1187	w=17399.8
+	AvenirNext-BoldItalic	Avenir Next	Bold Italic	Avenir Next Bold Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1019.9	glyphs=1187	w=17231.9
+	AvenirNext-DemiBold	Avenir Next	Demi Bold	Avenir Next Demi Bold	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1019.9	glyphs=1187	w=16480.3
+	AvenirNext-DemiBoldItalic	Avenir Next	Demi Bold Italic	Avenir Next Demi Bold Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=983.0	glyphs=1187	w=16349.2
+	AvenirNext-Heavy	Avenir Next	Heavy	Avenir Next Heavy	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1077.2	glyphs=558	w=18765.8
+	AvenirNext-HeavyItalic	Avenir Next	Heavy Italic	Avenir Next Heavy Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1077.2	glyphs=558	w=18536.4
+	AvenirNext-Italic	Avenir Next	Italic	Avenir Next Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=1187	w=15992.8
+	AvenirNext-Medium	Avenir Next	Medium	Avenir Next Medium	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=970.8	glyphs=1187	w=16345.1
+	AvenirNext-MediumItalic	Avenir Next	Medium Italic	Avenir Next Medium Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1077.2	glyphs=1187	w=16177.2
+	AvenirNext-Regular	Avenir Next	Regular	Avenir Next Regular	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=1187	w=16185.3
+	AvenirNext-UltraLight	Avenir Next	Ultra Light	Avenir Next Ultra Light	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=942.1	glyphs=1190	w=15704.1
+	AvenirNext-UltraLightItalic	Avenir Next	Ultra Light Italic	Avenir Next Ultra Light Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=942.1	glyphs=1189	w=15525.9
+	AvenirNextCondensed-Bold	Avenir Next Condensed	Bold	Avenir Next Condensed Bold	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1071.1	glyphs=558	w=14493.7
+	AvenirNextCondensed-BoldItalic	Avenir Next Condensed	Bold Italic	Avenir Next Condensed Bold Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1065.0	glyphs=558	w=14161.9
+	AvenirNextCondensed-DemiBold	Avenir Next Condensed	Demi Bold	Avenir Next Condensed Demi Bold	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1044.5	glyphs=1191	w=13533.2
+	AvenirNextCondensed-DemiBoldItalic	Avenir Next Condensed	Demi Bold Italic	Avenir Next Condensed Demi Bold Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1040.4	glyphs=558	w=13357.1
+	AvenirNextCondensed-Heavy	Avenir Next Condensed	Heavy	Avenir Next Condensed Heavy	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1099.8	glyphs=558	w=15460.4
+	AvenirNextCondensed-HeavyItalic	Avenir Next Condensed	Heavy Italic	Avenir Next Condensed Heavy Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1095.7	glyphs=558	w=15302.7
+	AvenirNextCondensed-Italic	Avenir Next Condensed	Italic	Avenir Next Condensed Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1015.8	glyphs=558	w=12390.4
+	AvenirNextCondensed-Medium	Avenir Next Condensed	Medium	Avenir Next Condensed Medium	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1028.1	glyphs=558	w=12957.7
+	AvenirNextCondensed-MediumItalic	Avenir Next Condensed	Medium Italic	Avenir Next Condensed Medium Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1026.0	glyphs=558	w=12783.6
+	AvenirNextCondensed-Regular	Avenir Next Condensed	Regular	Avenir Next Condensed Regular	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=1015.8	glyphs=1014	w=12535.8
+	AvenirNextCondensed-UltraLight	Avenir Next Condensed	Ultra Light	Avenir Next Condensed Ultra Light	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=989.2	glyphs=558	w=11487.2
+	AvenirNextCondensed-UltraLightItalic	Avenir Next Condensed	Ultra Light Italic	Avenir Next Condensed Ultra Light Italic	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=989.2	glyphs=558	w=11434.0
+	Ayuthaya	Ayuthaya	Regular	Ayuthaya	upem=2100	asc=2185.5	desc=657.3	lead=0.0	cap=1498.0	x=998.6	glyphs=967	w=18432.0
+	Baghdad	Baghdad	Regular	Baghdad Regular	upem=2048	asc=1880.0	desc=914.0	lead=0.0	cap=700.0	x=500.0	glyphs=277	w=15360.0
+	BanglaMN	Bangla MN	Regular	Bangla MN	upem=1800	asc=2156.1	desc=1590.6	lead=0.0	cap=1507.6	x=1161.7	glyphs=651	w=19213.7
+	BanglaMN-Bold	Bangla MN	Bold	Bangla MN Bold	upem=1800	asc=2156.1	desc=1590.6	lead=0.0	cap=1540.6	x=1163.9	glyphs=651	w=19698.3
+	BanglaSangamMN	Bangla Sangam MN	Regular	Bangla Sangam MN	upem=2048	asc=1664.0	desc=768.0	lead=240.0	cap=1356.0	x=1018.0	glyphs=652	w=14848.0
+	BanglaSangamMN-Bold	Bangla Sangam MN	Bold	Bangla Sangam MN Bold	upem=2048	asc=1664.0	desc=768.0	lead=240.0	cap=1356.0	x=1018.0	glyphs=652	w=14925.0
+	Baskerville	Baskerville	Regular	Baskerville	upem=2048	asc=1839.0	desc=504.0	lead=0.0	cap=1370.0	x=819.0	glyphs=1861	w=14381.0
+	Baskerville-Bold	Baskerville	Bold	Baskerville Bold	upem=2048	asc=1836.0	desc=522.0	lead=0.0	cap=1364.0	x=819.0	glyphs=1861	w=17066.0
+	Baskerville-BoldItalic	Baskerville	Bold Italic	Baskerville Bold Italic	upem=2048	asc=1802.0	desc=511.0	lead=0.0	cap=1356.0	x=857.0	glyphs=1804	w=16855.0
+	Baskerville-Italic	Baskerville	Italic	Baskerville Italic	upem=2048	asc=1804.0	desc=504.0	lead=0.0	cap=1380.0	x=847.0	glyphs=1804	w=11840.0
+	Baskerville-SemiBold	Baskerville	SemiBold	Baskerville SemiBold	upem=2048	asc=1835.0	desc=506.0	lead=0.0	cap=1374.0	x=819.0	glyphs=1861	w=16732.0
+	Baskerville-SemiBoldItalic	Baskerville	SemiBold Italic	Baskerville SemiBold Italic	upem=2048	asc=1849.0	desc=504.0	lead=0.0	cap=1356.0	x=848.0	glyphs=1804	w=16064.0
+	Beirut	Beirut	Regular	Beirut Regular	upem=2048	asc=1570.0	desc=563.0	lead=0.0	cap=1395.0	x=1046.0	glyphs=281	w=15240.0
+	BigCaslon-Medium	Big Caslon	Medium	Big Caslon Medium	upem=1000	asc=1912.8	desc=526.3	lead=36.9	cap=1484.8	x=978.9	glyphs=981	w=14796.8
+	BodoniOrnamentsITCTT	Bodoni Ornaments	Regular	Bodoni Ornaments	upem=1000	asc=1658.9	desc=391.2	lead=0.0	cap=1640.4	x=1652.7	glyphs=126	w=30435.3
+	BodoniSvtyTwoITCTT-Bold	Bodoni 72	Bold	Bodoni 72 Bold	upem=1000	asc=1890.3	desc=557.1	lead=0.0	cap=1429.5	x=892.9	glyphs=770	w=14524.4
+	BodoniSvtyTwoITCTT-Book	Bodoni 72	Book	Bodoni 72 Book	upem=1000	asc=1916.9	desc=544.8	lead=0.0	cap=1437.7	x=899.1	glyphs=1078	w=13377.5
+	BodoniSvtyTwoITCTT-BookIta	Bodoni 72	Book Italic	Bodoni 72 Book Italic	upem=1000	asc=1939.5	desc=598.0	lead=0.0	cap=1427.5	x=890.9	glyphs=770	w=13269.0
+	BodoniSvtyTwoOSITCTT-Bold	Bodoni 72 Oldstyle	Bold	Bodoni 72 Oldstyle Bold	upem=1000	asc=1890.3	desc=557.1	lead=0.0	cap=1429.5	x=892.9	glyphs=248	w=14524.4
+	BodoniSvtyTwoOSITCTT-Book	Bodoni 72 Oldstyle	Book	Bodoni 72 Oldstyle Book	upem=1000	asc=1916.9	desc=544.8	lead=0.0	cap=1437.7	x=899.1	glyphs=248	w=13377.5
+	BodoniSvtyTwoOSITCTT-BookIt	Bodoni 72 Oldstyle	Book Italic	Bodoni 72 Oldstyle Book Italic	upem=1000	asc=1939.5	desc=598.0	lead=0.0	cap=1427.5	x=890.9	glyphs=248	w=13269.0
+	BodoniSvtyTwoSCITCTT-Book	Bodoni 72 Smallcaps	Book	Bodoni 72 Smallcaps Book	upem=1000	asc=1916.9	desc=536.6	lead=0.0	cap=1437.7	x=940.0	glyphs=248	w=13897.7
+	BradleyHandITCTT-Bold	Bradley Hand	Bold	Bradley Hand Bold	upem=1000	asc=1740.8	desc=817.2	lead=0.0	cap=1112.1	x=1011.7	glyphs=1534	w=15937.5
+	BrushScriptMT	Brush Script MT	Italic	Brush Script MT Italic	upem=2048	asc=1820.0	desc=692.0	lead=0.0	cap=1311.0	x=738.0	glyphs=1104	w=10944.0
+	Chalkboard	Chalkboard	Regular	Chalkboard	upem=905	asc=2007.3	desc=579.3	lead=27.2	cap=1412.1	x=1027.4	glyphs=643	w=15372.4
+	Chalkboard-Bold	Chalkboard	Bold	Chalkboard Bold	upem=905	asc=2007.3	desc=579.3	lead=27.2	cap=1459.6	x=1077.2	glyphs=643	w=16051.3
+	ChalkboardSE-Bold	Chalkboard SE	Bold	Chalkboard SE Bold	upem=905	asc=2317.3	desc=579.3	lead=27.2	cap=1459.6	x=1079.4	glyphs=1086	w=16051.3
+	ChalkboardSE-Light	Chalkboard SE	Light	Chalkboard SE Light	upem=905	asc=2317.3	desc=579.3	lead=27.2	cap=1360.1	x=1027.4	glyphs=1086	w=15372.4
+	ChalkboardSE-Regular	Chalkboard SE	Regular	Chalkboard SE Regular	upem=905	asc=2317.3	desc=579.3	lead=27.2	cap=1360.1	x=1027.4	glyphs=1086	w=15372.4
+	Chalkduster	Chalkduster	Regular	Chalkduster	upem=905	asc=2007.3	desc=579.3	lead=27.2	cap=1461.9	x=1072.7	glyphs=805	w=19203.7
+	Charter-Black	Charter	Black	Charter Black	upem=2048	asc=2007.0	desc=492.0	lead=0.0	cap=1388.0	x=1024.0	glyphs=261	w=18439.0
+	Charter-BlackItalic	Charter	Black Italic	Charter Black Italic	upem=2048	asc=2007.0	desc=492.0	lead=0.0	cap=1389.0	x=1032.0	glyphs=261	w=18099.0
+	Charter-Bold	Charter	Bold	Charter Bold	upem=2048	asc=2007.0	desc=492.0	lead=0.0	cap=1389.0	x=1009.0	glyphs=2088	w=16414.0
+	Charter-BoldItalic	Charter	Bold Italic	Charter Bold Italic	upem=2048	asc=2007.0	desc=492.0	lead=0.0	cap=1387.0	x=1011.0	glyphs=2088	w=16059.0
+	Charter-Italic	Charter	Italic	Charter Italic	upem=2048	asc=2007.0	desc=492.0	lead=0.0	cap=1385.0	x=992.0	glyphs=2088	w=14764.0
+	Charter-Roman	Charter	Roman	Charter Roman	upem=2048	asc=2007.0	desc=492.0	lead=0.0	cap=1391.0	x=995.0	glyphs=2092	w=15415.0
+	Cochin	Cochin	Regular	Cochin	upem=1000	asc=1837.1	desc=512.0	lead=0.0	cap=1347.6	x=761.9	glyphs=1104	w=14942.2
+	Cochin-Bold	Cochin	Bold	Cochin Bold	upem=1000	asc=1871.9	desc=512.0	lead=0.0	cap=1343.5	x=774.1	glyphs=1104	w=15550.5
+	Cochin-BoldItalic	Cochin	Bold Italic	Cochin Bold Italic	upem=1000	asc=1873.9	desc=479.2	lead=0.0	cap=1339.4	x=802.8	glyphs=1108	w=14297.1
+	Cochin-Italic	Cochin	Italic	Cochin Italic	upem=1000	asc=1814.5	desc=479.2	lead=0.0	cap=1339.4	x=802.8	glyphs=1108	w=13004.8
+	ComicSansMS	Comic Sans MS	Regular	Comic Sans MS	upem=2048	asc=2257.0	desc=597.0	lead=0.0	cap=1534.0	x=1071.0	glyphs=587	w=16407.0
+	ComicSansMS-Bold	Comic Sans MS	Bold	Comic Sans MS Bold	upem=2048	asc=2257.0	desc=597.0	lead=0.0	cap=1534.0	x=1071.0	glyphs=587	w=16520.0
+	Copperplate	Copperplate	Regular	Copperplate	upem=1000	asc=1562.6	desc=507.9	lead=38.9	cap=1126.4	x=901.1	glyphs=1493	w=18208.8
+	Copperplate-Bold	Copperplate	Bold	Copperplate Bold	upem=1000	asc=1570.8	desc=507.9	lead=41.0	cap=1134.6	x=901.1	glyphs=1493	w=18663.4
+	Copperplate-Light	Copperplate	Light	Copperplate Light	upem=1000	asc=1556.5	desc=509.9	lead=38.9	cap=1118.2	x=901.1	glyphs=1493	w=18206.7
+	CorsivaHebrew	Corsiva Hebrew	Regular	Corsiva Hebrew	upem=2048	asc=1280.0	desc=630.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=189	w=15360.0
+	CorsivaHebrew-Bold	Corsiva Hebrew	Bold	Corsiva Hebrew Bold	upem=2048	asc=1280.0	desc=630.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=189	w=15360.0
+	CourierNewPS-BoldItalicMT	Courier New	Bold Italic	Courier New Bold Italic	upem=2048	asc=1705.0	desc=615.0	lead=0.0	cap=1212.0	x=908.0	glyphs=2277	w=18435.0
+	CourierNewPS-BoldMT	Courier New	Bold	Courier New Bold	upem=2048	asc=1705.0	desc=615.0	lead=0.0	cap=1212.0	x=908.0	glyphs=3151	w=18435.0
+	CourierNewPS-ItalicMT	Courier New	Italic	Courier New Italic	upem=2048	asc=1705.0	desc=615.0	lead=0.0	cap=1170.0	x=866.0	glyphs=2280	w=18435.0
+	CourierNewPSMT	Courier New	Regular	Courier New	upem=2048	asc=1705.0	desc=615.0	lead=0.0	cap=1170.0	x=866.0	glyphs=3151	w=18435.0
+	Damascus	Damascus	Regular	Damascus Regular	upem=2048	asc=1188.0	desc=860.0	lead=44.0	cap=1434.0	x=1024.0	glyphs=1637	w=15360.0
+	DamascusBold	Damascus	Bold	Damascus Bold	upem=2048	asc=1188.0	desc=860.0	lead=44.0	cap=1434.0	x=1024.0	glyphs=1637	w=15360.0
+	DamascusLight	Damascus	Light	Damascus Light	upem=2048	asc=1188.0	desc=860.0	lead=44.0	cap=1434.0	x=1024.0	glyphs=1637	w=15360.0
+	DamascusMedium	Damascus	Medium	Damascus Medium	upem=2048	asc=1188.0	desc=860.0	lead=44.0	cap=1434.0	x=1024.0	glyphs=1637	w=15360.0
+	DamascusSemiBold	Damascus	Semi Bold	Damascus Semi Bold	upem=2048	asc=1188.0	desc=860.0	lead=44.0	cap=1434.0	x=1024.0	glyphs=1637	w=15360.0
+	DecoTypeNaskh	DecoType Naskh	Regular	DecoType Naskh Regular	upem=1147	asc=2406.9	desc=1308.8	lead=0.0	cap=1249.9	x=892.8	glyphs=274	w=15373.4
+	DevanagariMT	Devanagari MT	Regular	Devanagari MT	upem=2048	asc=1895.0	desc=1398.0	lead=0.0	cap=1536.0	x=1024.0	glyphs=549	w=15360.0
+	DevanagariMT-Bold	Devanagari MT	Bold	Devanagari MT Bold	upem=2048	asc=1895.0	desc=1398.0	lead=0.0	cap=1536.0	x=1024.0	glyphs=549	w=15360.0
+	DevanagariSangamMN	Devanagari Sangam MN	Regular	Devanagari Sangam MN	upem=2048	asc=1900.0	desc=874.0	lead=280.0	cap=1292.0	x=922.0	glyphs=1409	w=14848.0
+	DevanagariSangamMN-Bold	Devanagari Sangam MN	Bold	Devanagari Sangam MN Bold	upem=2048	asc=1900.0	desc=874.0	lead=280.0	cap=1292.0	x=922.0	glyphs=1416	w=14925.0
+	Didot	Didot	Regular	Didot	upem=1000	asc=1927.2	desc=612.3	lead=49.2	cap=1476.6	x=892.9	glyphs=474	w=16003.1
+	Didot-Bold	Didot	Bold	Didot Bold	upem=1000	asc=1984.5	desc=602.1	lead=53.2	cap=1474.6	x=892.9	glyphs=1724	w=16461.8
+	Didot-Italic	Didot	Italic	Didot Italic	upem=1000	asc=1929.2	desc=593.9	lead=51.2	cap=1472.5	x=905.2	glyphs=406	w=14790.7
+	DINAlternate-Bold	DIN Alternate	Bold	DIN Alternate Bold	upem=2048	asc=1921.0	desc=463.0	lead=0.0	cap=1470.0	x=1470.0	glyphs=965	w=14788.0
+	DINCondensed-Bold	DIN Condensed	Bold	DIN Condensed Bold	upem=1000	asc=1458.2	desc=589.8	lead=409.6	cap=1458.2	x=1038.3	glyphs=1808	w=10809.3
+	DiwanKufi	Diwan Kufi	Regular	Diwan Kufi Regular	upem=2048	asc=2850.0	desc=1000.0	lead=0.0	cap=2533.0	x=1900.0	glyphs=302	w=15360.0
+	DiwanMishafi	Mishafi	Regular	Mishafi Regular	upem=2048	asc=1607.0	desc=1356.0	lead=0.0	cap=1428.0	x=1071.0	glyphs=4154	w=15360.0
+	DiwanMishafiGold	Mishafi Gold	Regular	Mishafi Gold Regular	upem=2048	asc=1607.0	desc=1356.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=2028	w=15360.0
+	DiwanThuluth	Diwan Thuluth	Regular	Diwan Thuluth Regular	upem=2048	asc=2071.0	desc=1439.0	lead=0.0	cap=1840.0	x=1380.0	glyphs=2397	w=15360.0
+	EuphemiaUCAS	Euphemia UCAS	Regular	Euphemia UCAS	upem=2048	asc=2237.0	desc=466.0	lead=84.0	cap=1588.0	x=1089.0	glyphs=977	w=15829.0
+	EuphemiaUCAS-Bold	Euphemia UCAS	Bold	Euphemia UCAS Bold	upem=2048	asc=2237.0	desc=466.0	lead=84.0	cap=1587.0	x=1089.0	glyphs=866	w=17475.0
+	EuphemiaUCAS-Italic	Euphemia UCAS	Italic	Euphemia UCAS Italic	upem=2048	asc=2237.0	desc=466.0	lead=84.0	cap=1588.0	x=1089.0	glyphs=866	w=15884.0
+	Farah	Farah	Regular	Farah Regular	upem=2048	asc=1545.0	desc=503.0	lead=0.0	cap=1373.0	x=1030.0	glyphs=301	w=15360.0
+	Farisi	Farisi	Regular	Farisi Regular	upem=2048	asc=2263.0	desc=2000.0	lead=0.0	cap=2011.0	x=1508.0	glyphs=1330	w=15360.0
+	Futura-Bold	Futura	Bold	Futura Bold	upem=1000	asc=2127.9	desc=532.5	lead=61.4	cap=1544.2	x=1050.6	glyphs=541	w=19044.4
+	Futura-CondensedExtraBold	Futura	Condensed ExtraBold	Futura Condensed ExtraBold	upem=2048	asc=2055.0	desc=553.0	lead=56.0	cap=1558.0	x=1093.0	glyphs=417	w=15650.0
+	Futura-CondensedMedium	Futura	Condensed Medium	Futura Condensed Medium	upem=2048	asc=2014.0	desc=448.0	lead=60.0	cap=1554.0	x=1044.0	glyphs=417	w=11048.0
+	Futura-Medium	Futura	Medium	Futura Medium	upem=2048	asc=2127.0	desc=532.0	lead=61.0	cap=1559.0	x=988.0	glyphs=429	w=15711.0
+	Futura-MediumItalic	Futura	Medium Italic	Futura Medium Italic	upem=2048	asc=2126.0	desc=539.0	lead=60.0	cap=1560.0	x=958.0	glyphs=419	w=15833.0
+	Galvji	Galvji	Regular	Galvji	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1078.0	glyphs=1039	w=17727.0
+	Galvji-Bold	Galvji	Bold	Galvji Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1103.0	glyphs=1043	w=17955.0
+	Galvji-BoldOblique	Galvji	Bold Oblique	Galvji Bold Oblique	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1103.0	glyphs=1039	w=18010.0
+	Galvji-Oblique	Galvji	Oblique	Galvji Oblique	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1078.0	glyphs=1039	w=16671.0
+	GB18030Bitmap	GB18030 Bitmap	Regular	GB18030 Bitmap	upem=2048	asc=2304.0	desc=256.0	lead=0.0	cap=2048.0	x=1536.0	glyphs=27542	w=30720.0
+	GeezaPro	Geeza Pro	Regular	Geeza Pro Regular	upem=2212	asc=1833.2	desc=677.7	lead=277.8	cap=1370.3	x=1005.5	glyphs=1705	w=13776.8
+	GeezaPro-Bold	Geeza Pro	Bold	Geeza Pro Bold	upem=2212	asc=1833.2	desc=677.7	lead=277.8	cap=1370.3	x=1016.6	glyphs=1753	w=13776.8
+	Geneva	Geneva	Regular	Geneva	upem=2048	asc=2048.0	desc=512.0	lead=171.0	cap=1552.0	x=1117.0	glyphs=3742	w=16862.0
+	Georgia	Georgia	Regular	Georgia	upem=2048	asc=1878.0	desc=449.0	lead=0.0	cap=1419.0	x=986.0	glyphs=1134	w=15891.0
+	Georgia-Bold	Georgia	Bold	Georgia Bold	upem=2048	asc=1878.0	desc=449.0	lead=0.0	cap=1419.0	x=992.0	glyphs=1134	w=18564.0
+	Georgia-BoldItalic	Georgia	Bold Italic	Georgia Bold Italic	upem=2048	asc=1878.0	desc=449.0	lead=0.0	cap=1419.0	x=1015.0	glyphs=1134	w=18981.0
+	Georgia-Italic	Georgia	Italic	Georgia Italic	upem=2048	asc=1878.0	desc=449.0	lead=0.0	cap=1419.0	x=1009.0	glyphs=1134	w=16325.0
+	GillSans	Gill Sans	Regular	Gill Sans	upem=2048	asc=1880.0	desc=472.0	lead=0.0	cap=1407.0	x=921.0	glyphs=423	w=14142.0
+	GillSans-Bold	Gill Sans	Bold	Gill Sans Bold	upem=2048	asc=1890.0	desc=481.0	lead=0.0	cap=1396.0	x=1027.0	glyphs=969	w=18144.0
+	GillSans-BoldItalic	Gill Sans	Bold Italic	Gill Sans Bold Italic	upem=2048	asc=1886.0	desc=481.0	lead=0.0	cap=1396.0	x=1027.0	glyphs=423	w=17069.0
+	GillSans-Italic	Gill Sans	Italic	Gill Sans Italic	upem=2048	asc=1862.0	desc=471.0	lead=0.0	cap=1406.0	x=934.0	glyphs=423	w=13128.0
+	GillSans-Light	Gill Sans	Light	Gill Sans Light	upem=2048	asc=1839.0	desc=488.0	lead=0.0	cap=1406.0	x=929.0	glyphs=969	w=13719.0
+	GillSans-LightItalic	Gill Sans	Light Italic	Gill Sans Light Italic	upem=2048	asc=1832.0	desc=488.0	lead=0.0	cap=1406.0	x=929.0	glyphs=423	w=12951.0
+	GillSans-SemiBold	Gill Sans	SemiBold	Gill Sans SemiBold	upem=2048	asc=1931.0	desc=512.0	lead=0.0	cap=1397.0	x=934.0	glyphs=413	w=15351.0
+	GillSans-SemiBoldItalic	Gill Sans	SemiBold Italic	Gill Sans SemiBold Italic	upem=2048	asc=1931.0	desc=512.0	lead=0.0	cap=1397.0	x=924.0	glyphs=417	w=14376.0
+	GillSans-UltraBold	Gill Sans	UltraBold	Gill Sans UltraBold	upem=2048	asc=2036.0	desc=516.0	lead=0.0	cap=1526.0	x=1209.0	glyphs=1322	w=22533.0
+	GranthaSangamMN-Bold	Grantha Sangam MN	Bold	Grantha Sangam MN Bold	upem=2048	asc=1780.0	desc=1760.0	lead=0.0	cap=1395.0	x=1018.0	glyphs=1522	w=15434.0
+	GranthaSangamMN-Regular	Grantha Sangam MN	Regular	Grantha Sangam MN Regular	upem=2048	asc=1780.0	desc=1760.0	lead=0.0	cap=1395.0	x=1018.0	glyphs=1522	w=15311.0
+	GujaratiMT	Gujarati MT	Regular	Gujarati MT	upem=2048	asc=1860.0	desc=1295.0	lead=0.0	cap=1536.0	x=1024.0	glyphs=465	w=15360.0
+	GujaratiMT-Bold	Gujarati MT	Bold	Gujarati MT Bold	upem=2048	asc=1860.0	desc=1295.0	lead=0.0	cap=1536.0	x=1024.0	glyphs=465	w=15360.0
+	GujaratiSangamMN	Gujarati Sangam MN	Regular	Gujarati Sangam MN	upem=1666	asc=2150.0	desc=716.7	lead=205.3	cap=1714.9	x=1251.4	glyphs=987	w=18252.5
+	GujaratiSangamMN-Bold	Gujarati Sangam MN	Bold	Gujarati Sangam MN Bold	upem=1666	asc=2150.0	desc=716.7	lead=205.3	cap=1714.9	x=1251.4	glyphs=988	w=18347.2
+	GurmukhiMN	Gurmukhi MN	Regular	Gurmukhi MN	upem=2048	asc=1946.0	desc=502.0	lead=600.0	cap=820.0	x=524.0	glyphs=377	w=16887.0
+	GurmukhiMN-Bold	Gurmukhi MN	Bold	Gurmukhi MN Bold	upem=2048	asc=1946.0	desc=502.0	lead=600.0	cap=820.0	x=524.0	glyphs=375	w=17313.0
+	GurmukhiSangamMN	Gurmukhi Sangam MN	Regular	Gurmukhi Sangam MN	upem=2048	asc=2045.0	desc=613.0	lead=0.0	cap=1395.0	x=1018.0	glyphs=377	w=14848.0
+	GurmukhiSangamMN-Bold	Gurmukhi Sangam MN	Bold	Gurmukhi Sangam MN Bold	upem=2048	asc=2045.0	desc=613.0	lead=0.0	cap=1395.0	x=1018.0	glyphs=376	w=14925.0
+	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+	Helvetica-Bold	Helvetica	Bold	Helvetica Bold	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1474.0	x=1090.0	glyphs=2252	w=16841.0
+	Helvetica-BoldOblique	Helvetica	Bold Oblique	Helvetica Bold Oblique	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1474.0	x=1105.0	glyphs=2196	w=16841.0
+	Helvetica-Light	Helvetica	Light	Helvetica Light	upem=1000	asc=1577.0	desc=471.0	lead=0.0	cap=1470.5	x=1073.2	glyphs=1484	w=15704.1
+	Helvetica-LightOblique	Helvetica	Light Oblique	Helvetica Light Oblique	upem=1000	asc=1577.0	desc=471.0	lead=0.0	cap=1470.5	x=1073.2	glyphs=1389	w=15704.1
+	Helvetica-Oblique	Helvetica	Oblique	Helvetica Oblique	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2196	w=15481.0
+	HelveticaNeue	Helvetica Neue	Regular	Helvetica Neue	upem=1000	asc=1949.7	desc=436.2	lead=57.3	cap=1462.3	x=1058.8	glyphs=2322	w=15704.1
+	HelveticaNeue-Bold	Helvetica Neue	Bold	Helvetica Neue Bold	upem=1000	asc=1996.8	desc=444.4	lead=59.4	cap=1462.3	x=1058.8	glyphs=2322	w=16799.7
+	HelveticaNeue-BoldItalic	Helvetica Neue	Bold Italic	Helvetica Neue Bold Italic	upem=1000	asc=1996.8	desc=444.4	lead=59.4	cap=1462.3	x=1058.8	glyphs=2141	w=16877.6
+	HelveticaNeue-CondensedBlack	Helvetica Neue	Condensed Black	Helvetica Neue Condensed Black	upem=1000	asc=1990.7	desc=464.9	lead=57.3	cap=1476.6	x=1122.3	glyphs=1042	w=14497.8
+	HelveticaNeue-CondensedBold	Helvetica Neue	Condensed Bold	Helvetica Neue Condensed Bold	upem=1000	asc=1968.1	desc=452.6	lead=57.3	cap=1476.6	x=1116.2	glyphs=1044	w=13908.0
+	HelveticaNeue-Italic	Helvetica Neue	Italic	Helvetica Neue Italic	upem=1000	asc=1959.9	desc=436.2	lead=57.3	cap=1462.3	x=1058.8	glyphs=2141	w=15587.3
+	HelveticaNeue-Light	Helvetica Neue	Light	Helvetica Neue Light	upem=1000	asc=1980.4	desc=436.2	lead=59.4	cap=1476.6	x=1071.1	glyphs=1277	w=15020.0
+	HelveticaNeue-LightItalic	Helvetica Neue	Light Italic	Helvetica Neue Light Italic	upem=1000	asc=1947.7	desc=436.2	lead=57.3	cap=1476.6	x=1071.1	glyphs=1167	w=15020.0
+	HelveticaNeue-Medium	Helvetica Neue	Medium	Helvetica Neue Medium	upem=1000	asc=1996.8	desc=444.4	lead=59.4	cap=1462.3	x=1058.8	glyphs=1264	w=16236.5
+	HelveticaNeue-MediumItalic	Helvetica Neue	Medium Italic	Helvetica Neue Medium Italic	upem=1000	asc=1996.8	desc=444.4	lead=59.4	cap=1462.3	x=1058.8	glyphs=1046	w=16234.5
+	HelveticaNeue-Thin	Helvetica Neue	Thin	Helvetica Neue Thin	upem=1000	asc=1980.4	desc=436.2	lead=59.4	cap=1462.3	x=1052.7	glyphs=1345	w=14385.2
+	HelveticaNeue-ThinItalic	Helvetica Neue	Thin Italic	Helvetica Neue Thin Italic	upem=1000	asc=1980.4	desc=436.2	lead=59.4	cap=1462.3	x=1052.7	glyphs=1093	w=14303.2
+	HelveticaNeue-UltraLight	Helvetica Neue	UltraLight	Helvetica Neue UltraLight	upem=1000	asc=1906.7	desc=436.2	lead=55.3	cap=1478.7	x=1065.0	glyphs=1270	w=13692.9
+	HelveticaNeue-UltraLightItalic	Helvetica Neue	UltraLight Italic	Helvetica Neue UltraLight Italic	upem=1000	asc=1906.7	desc=436.2	lead=55.3	cap=1478.7	x=1065.0	glyphs=1167	w=13692.9
+	Herculanum	Herculanum	Regular	Herculanum	upem=1000	asc=1628.2	desc=419.8	lead=0.0	cap=1280.0	x=1232.9	glyphs=386	w=19079.2
+	HiraginoSans-W0	Hiragino Sans	W0	Hiragino Sans W0	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1525.8	x=1065.0	glyphs=9511	w=16373.8
+	HiraginoSans-W1	Hiragino Sans	W1	Hiragino Sans W1	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1552.4	x=1099.8	glyphs=20339	w=16767.0
+	HiraginoSans-W2	Hiragino Sans	W2	Hiragino Sans W2	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1560.6	x=1108.0	glyphs=20339	w=17123.3
+	HiraginoSans-W3	Hiragino Sans	W3	Hiragino Sans W3	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1568.8	x=1116.2	glyphs=20339	w=17567.7
+	HiraginoSans-W4	Hiragino Sans	W4	Hiragino Sans W4	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1579.0	x=1126.4	glyphs=20339	w=18042.9
+	HiraginoSans-W5	Hiragino Sans	W5	Hiragino Sans W5	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1591.3	x=1136.6	glyphs=20339	w=18575.4
+	HiraginoSans-W6	Hiragino Sans	W6	Hiragino Sans W6	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1605.6	x=1151.0	glyphs=20339	w=19269.6
+	HiraginoSans-W7	Hiragino Sans	W7	Hiragino Sans W7	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1622.0	x=1169.4	glyphs=9511	w=20129.8
+	HiraginoSans-W8	Hiragino Sans	W8	Hiragino Sans W8	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1640.4	x=1185.8	glyphs=9511	w=21112.8
+	HiraginoSans-W9	Hiragino Sans	W9	Hiragino Sans W9	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1663.0	x=1208.3	glyphs=9511	w=22282.2
+	HiraginoSansGB-W3	Hiragino Sans GB	W3	Hiragino Sans GB W3	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1568.8	x=1116.2	glyphs=29352	w=17567.7
+	HiraginoSansGB-W6	Hiragino Sans GB	W6	Hiragino Sans GB W6	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1605.6	x=1151.0	glyphs=29352	w=19269.6
+	HiraMaruProN-W4	Hiragino Maru Gothic ProN	W4	Hiragino Maru Gothic ProN W4	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1579.0	x=1120.3	glyphs=20327	w=17229.8
+	HiraMinProN-W3	Hiragino Mincho ProN	W3	Hiragino Mincho ProN W3	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1521.7	x=1101.8	glyphs=20327	w=16541.7
+	HiraMinProN-W6	Hiragino Mincho ProN	W6	Hiragino Mincho ProN W6	upem=1000	asc=1802.2	desc=245.8	lead=1024.0	cap=1542.1	x=1110.0	glyphs=20327	w=17606.7
+	HoeflerText-Black	Hoefler Text	Black	Hoefler Text Black	upem=2000	asc=1476.6	desc=571.4	lead=0.0	cap=1413.1	x=907.3	glyphs=925	w=17748.0
+	HoeflerText-BlackItalic	Hoefler Text	Black Italic	Hoefler Text Black Italic	upem=2000	asc=1476.6	desc=571.4	lead=0.0	cap=1413.1	x=935.9	glyphs=1089	w=16855.0
+	HoeflerText-Italic	Hoefler Text	Italic	Hoefler Text Italic	upem=2000	asc=1476.6	desc=571.4	lead=0.0	cap=1412.1	x=901.1	glyphs=1074	w=13797.4
+	HoeflerText-Ornaments	Hoefler Text	Ornaments	Hoefler Text Ornaments	upem=2000	asc=1651.7	desc=426.0	lead=0.0	cap=1467.4	x=1100.8	glyphs=62	w=24576.0
+	HoeflerText-Regular	Hoefler Text	Regular	Hoefler Text	upem=2000	asc=1476.6	desc=571.4	lead=0.0	cap=1412.1	x=870.4	glyphs=1178	w=15210.5
+	Impact	Impact	Regular	Impact	upem=2048	asc=2066.0	desc=432.0	lead=0.0	cap=1636.0	x=1339.0	glyphs=666	w=14478.0
+	InaiMathi	InaiMathi	Regular	InaiMathi	upem=1000	asc=1740.8	desc=819.2	lead=0.0	cap=1357.8	x=1019.9	glyphs=404	w=13660.2
+	InaiMathi-Bold	InaiMathi	Bold	InaiMathi Bold	upem=1000	asc=1740.8	desc=819.2	lead=0.0	cap=1415.2	x=1019.9	glyphs=332	w=14686.2
+	ITFDevanagari-Bold	ITF Devanagari	Bold	ITF Devanagari Bold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1053	w=15360.0
+	ITFDevanagari-Book	ITF Devanagari	Book	ITF Devanagari Book	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1049	w=23070.7
+	ITFDevanagari-Demi	ITF Devanagari	Demi	ITF Devanagari Demi	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1049	w=23162.9
+	ITFDevanagari-Light	ITF Devanagari	Light	ITF Devanagari Light	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1053	w=15360.0
+	ITFDevanagari-Medium	ITF Devanagari	Medium	ITF Devanagari Medium	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1053	w=15360.0
+	ITFDevanagariMarathi-Bold	ITF Devanagari Marathi	Bold	ITF Devanagari Marathi Bold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1053	w=15360.0
+	ITFDevanagariMarathi-Book	ITF Devanagari Marathi	Book	ITF Devanagari Marathi Book	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1049	w=23070.7
+	ITFDevanagariMarathi-Demi	ITF Devanagari Marathi	Demi	ITF Devanagari Marathi Demi	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1049	w=23162.9
+	ITFDevanagariMarathi-Light	ITF Devanagari Marathi	Light	ITF Devanagari Marathi Light	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1053	w=15360.0
+	ITFDevanagariMarathi-Medium	ITF Devanagari Marathi	Medium	ITF Devanagari Marathi Medium	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1910.8	x=1433.6	glyphs=1053	w=15360.0
+	Kailasa	Kailasa	Regular	Kailasa Regular	upem=2600	asc=1729.0	desc=920.8	lead=0.0	cap=1076.0	x=1340.7	glyphs=1393	w=12099.0
+	Kailasa-Bold	Kailasa	Bold	Kailasa Bold	upem=2600	asc=1729.0	desc=920.8	lead=0.0	cap=1076.0	x=1340.7	glyphs=1393	w=12099.0
+	KannadaMN	Kannada MN	Regular	Kannada MN	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1325.0	x=1021.0	glyphs=565	w=16887.0
+	KannadaMN-Bold	Kannada MN	Bold	Kannada MN Bold	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1354.0	x=1023.0	glyphs=564	w=17313.0
+	KannadaSangamMN	Kannada Sangam MN	Regular	Kannada Sangam MN	upem=2048	asc=1992.0	desc=646.0	lead=695.0	cap=1395.0	x=1018.0	glyphs=564	w=14848.0
+	KannadaSangamMN-Bold	Kannada Sangam MN	Bold	Kannada Sangam MN Bold	upem=2048	asc=1992.0	desc=646.0	lead=695.0	cap=1395.0	x=1018.0	glyphs=564	w=14925.0
+	KefaIII-Bold	Kefa III	Bold	Kefa III Regular Bold	upem=1000	asc=2007.0	desc=450.6	lead=0.0	cap=1368.1	x=1001.5	glyphs=1169	w=16273.1
+	KefaIII-ExtraBold	Kefa III	ExtraBold	Kefa III Regular ExtraBold	upem=1000	asc=2007.0	desc=450.6	lead=0.0	cap=1368.1	x=1026.0	glyphs=1169	w=17414.1
+	KefaIII-Light	Kefa III	Light	Kefa III Regular Light	upem=1000	asc=2007.0	desc=450.6	lead=0.0	cap=1368.1	x=944.1	glyphs=1169	w=13609.0
+	KefaIII-Regular	Kefa III	Regular	Kefa III Regular Regular	upem=1000	asc=2007.0	desc=450.6	lead=0.0	cap=1368.1	x=968.7	glyphs=1169	w=14751.7
+	KhmerMN	Khmer MN	Regular	Khmer MN	upem=2048	asc=2020.0	desc=1693.0	lead=0.0	cap=1183.0	x=912.0	glyphs=718	w=14109.0
+	KhmerMN-Bold	Khmer MN	Bold	Khmer MN Bold	upem=2048	asc=2020.0	desc=1693.0	lead=0.0	cap=1210.0	x=914.0	glyphs=718	w=15202.0
+	KhmerSangamMN	Khmer Sangam MN	Regular	Khmer Sangam MN	upem=2048	asc=2294.0	desc=1393.0	lead=380.0	cap=700.0	x=500.0	glyphs=718	w=14872.0
+	KohinoorBangla-Bold	Kohinoor Bangla	Bold	Kohinoor Bangla Bold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1155.1	glyphs=886	w=17029.1
+	KohinoorBangla-Light	Kohinoor Bangla	Light	Kohinoor Bangla Light	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1108.0	glyphs=886	w=15695.9
+	KohinoorBangla-Medium	Kohinoor Bangla	Medium	Kohinoor Bangla Medium	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1128.4	glyphs=886	w=16281.6
+	KohinoorBangla-Regular	Kohinoor Bangla	Regular	Kohinoor Bangla	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1116.2	glyphs=886	w=15980.5
+	KohinoorBangla-Semibold	Kohinoor Bangla	Semibold	Kohinoor Bangla Semibold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1140.7	glyphs=886	w=16633.9
+	KohinoorDevanagari-Bold	Kohinoor Devanagari	Bold	Kohinoor Devanagari Bold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1321.0	x=1116.2	glyphs=1442	w=17029.1
+	KohinoorDevanagari-Light	Kohinoor Devanagari	Light	Kohinoor Devanagari Light	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1321.0	x=1116.2	glyphs=1442	w=15695.9
+	KohinoorDevanagari-Medium	Kohinoor Devanagari	Medium	Kohinoor Devanagari Medium	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1321.0	x=1116.2	glyphs=1442	w=16281.6
+	KohinoorDevanagari-Regular	Kohinoor Devanagari	Regular	Kohinoor Devanagari Regular	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1321.0	x=1116.2	glyphs=1442	w=15980.5
+	KohinoorDevanagari-Semibold	Kohinoor Devanagari	Semibold	Kohinoor Devanagari Semibold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1321.0	x=1116.2	glyphs=1442	w=16633.9
+	KohinoorGujarati-Bold	Kohinoor Gujarati	Bold	Kohinoor Gujarati Bold	upem=1000	asc=2150.4	desc=921.6	lead=0.0	cap=1910.8	x=1433.6	glyphs=705	w=15360.0
+	KohinoorGujarati-Light	Kohinoor Gujarati	Light	Kohinoor Gujarati Light	upem=1000	asc=2150.4	desc=921.6	lead=0.0	cap=1910.8	x=1433.6	glyphs=705	w=15360.0
+	KohinoorGujarati-Medium	Kohinoor Gujarati	Medium	Kohinoor Gujarati Medium	upem=1000	asc=2150.4	desc=921.6	lead=0.0	cap=1910.8	x=1433.6	glyphs=705	w=15360.0
+	KohinoorGujarati-Regular	Kohinoor Gujarati	Regular	Kohinoor Gujarati Regular	upem=1000	asc=2150.4	desc=921.6	lead=0.0	cap=1910.8	x=1433.6	glyphs=705	w=15360.0
+	KohinoorGujarati-Semibold	Kohinoor Gujarati	Semibold	Kohinoor Gujarati Semibold	upem=1000	asc=2150.4	desc=921.6	lead=0.0	cap=1910.8	x=1433.6	glyphs=705	w=15360.0
+	KohinoorTelugu-Bold	Kohinoor Telugu	Bold	Kohinoor Telugu Bold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1155.1	glyphs=1018	w=17029.1
+	KohinoorTelugu-Light	Kohinoor Telugu	Light	Kohinoor Telugu Light	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1108.0	glyphs=1018	w=15695.9
+	KohinoorTelugu-Medium	Kohinoor Telugu	Medium	Kohinoor Telugu Medium	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1128.4	glyphs=1018	w=16281.6
+	KohinoorTelugu-Regular	Kohinoor Telugu	Regular	Kohinoor Telugu	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1116.2	glyphs=1018	w=15980.5
+	KohinoorTelugu-Semibold	Kohinoor Telugu	Semibold	Kohinoor Telugu Semibold	upem=1000	asc=2150.4	desc=716.8	lead=204.8	cap=1435.6	x=1140.7	glyphs=1018	w=16633.9
+	Kokonor	Kokonor	Regular	Kokonor Regular	upem=2600	asc=2137.8	desc=1257.2	lead=33.1	cap=2146.5	x=-806.6	glyphs=1351	w=12099.0
+	Krungthep	Krungthep	Regular	Krungthep	upem=2560	asc=2069.6	desc=537.6	lead=0.0	cap=1536.0	x=1195.2	glyphs=843	w=19281.6
+	KufiStandardGK	KufiStandardGK	Regular	KufiStandardGK Regular	upem=2048	asc=1932.0	desc=956.0	lead=0.0	cap=700.0	x=500.0	glyphs=275	w=15360.0
+	LaoMN	Lao MN	Regular	Lao MN	upem=2048	asc=1825.0	desc=900.0	lead=87.0	cap=1325.0	x=1021.0	glyphs=269	w=16887.0
+	LaoMN-Bold	Lao MN	Bold	Lao MN Bold	upem=2048	asc=1825.0	desc=900.0	lead=87.0	cap=1354.0	x=1023.0	glyphs=269	w=17313.0
+	LaoSangamMN	Lao Sangam MN	Regular	Lao Sangam MN	upem=2048	asc=2052.0	desc=646.0	lead=0.0	cap=1395.0	x=1018.0	glyphs=269	w=14848.0
+	LucidaGrande	Lucida Grande	Regular	Lucida Grande	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1480.0	x=1086.0	glyphs=2826	w=17108.0
+	LucidaGrande-Bold	Lucida Grande	Bold	Lucida Grande Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1480.0	x=1098.0	glyphs=2826	w=18343.0
+	Luminari-Regular	Luminari	Regular	Luminari	upem=1000	asc=2013.2	desc=729.1	lead=0.0	cap=1433.6	x=1024.0	glyphs=1161	w=16717.8
+	MalayalamMN	Malayalam MN	Regular	Malayalam MN	upem=2048	asc=2056.0	desc=502.0	lead=359.0	cap=1325.0	x=1021.0	glyphs=470	w=16887.0
+	MalayalamMN-Bold	Malayalam MN	Bold	Malayalam MN Bold	upem=2048	asc=2056.0	desc=502.0	lead=359.0	cap=1354.0	x=1023.0	glyphs=470	w=17313.0
+	MalayalamSangamMN	Malayalam Sangam MN	Regular	Malayalam Sangam MN	upem=2048	asc=1664.0	desc=768.0	lead=240.0	cap=1395.0	x=1018.0	glyphs=468	w=14848.0
+	MalayalamSangamMN-Bold	Malayalam Sangam MN	Bold	Malayalam Sangam MN Bold	upem=2048	asc=1664.0	desc=768.0	lead=240.0	cap=1395.0	x=1018.0	glyphs=468	w=14925.0
+	MarkerFelt-Thin	Marker Felt	Thin	Marker Felt Thin	upem=1000	asc=1777.7	desc=446.5	lead=0.0	cap=1703.9	x=1177.6	glyphs=733	w=12963.8
+	MarkerFelt-Wide	Marker Felt	Wide	Marker Felt Wide	upem=1000	asc=1859.6	desc=485.4	lead=0.0	cap=1722.4	x=1253.4	glyphs=733	w=14581.8
+	Menlo-Bold	Menlo	Bold	Menlo Bold	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1495.0	x=1120.0	glyphs=2968	w=18495.0
+	Menlo-BoldItalic	Menlo	Bold Italic	Menlo Bold Italic	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1495.0	x=1120.0	glyphs=2363	w=18495.0
+	Menlo-Italic	Menlo	Italic	Menlo Italic	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1493.0	x=1120.0	glyphs=2490	w=18495.0
+	Menlo-Regular	Menlo	Regular	Menlo Regular	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1493.0	x=1120.0	glyphs=3157	w=18495.0
+	MicrosoftSansSerif	Microsoft Sans Serif	Regular	Microsoft Sans Serif	upem=2048	asc=1888.0	desc=430.0	lead=0.0	cap=1466.0	x=1061.0	glyphs=3053	w=15493.0
+	Monaco	Monaco	Regular	Monaco	upem=2048	asc=2048.0	desc=512.0	lead=171.0	cap=1552.0	x=1117.0	glyphs=1678	w=18435.0
+	MonotypeGurmukhi	Gurmukhi MT	Regular	Gurmukhi MT	upem=2048	asc=1770.0	desc=900.0	lead=0.0	cap=1536.0	x=1024.0	glyphs=187	w=23040.0
+	Mshtakan	Mshtakan	Regular	Mshtakan	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1536.0	x=1024.0	glyphs=178	w=15360.0
+	MshtakanBold	Mshtakan	Bold	Mshtakan Bold	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1536.0	x=1024.0	glyphs=178	w=15360.0
+	MshtakanBoldOblique	Mshtakan	BoldOblique	Mshtakan BoldOblique	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1536.0	x=1024.0	glyphs=178	w=15360.0
+	MshtakanOblique	Mshtakan	Oblique	Mshtakan Oblique	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1536.0	x=1024.0	glyphs=178	w=15360.0
+	MuktaMahee-Bold	Mukta Mahee	Bold	MuktaMahee Bold	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1292.3	x=976.9	glyphs=834	w=15792.1
+	MuktaMahee-ExtraBold	Mukta Mahee	ExtraBold	MuktaMahee ExtraBold	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1292.3	x=983.0	glyphs=834	w=16044.0
+	MuktaMahee-ExtraLight	Mukta Mahee	ExtraLight	MuktaMahee ExtraLight	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1290.2	x=958.5	glyphs=834	w=14235.6
+	MuktaMahee-Light	Mukta Mahee	Light	MuktaMahee Light	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1290.2	x=958.5	glyphs=834	w=14633.0
+	MuktaMahee-Medium	Mukta Mahee	Medium	MuktaMahee Medium	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1290.2	x=964.6	glyphs=834	w=15280.1
+	MuktaMahee-Regular	Mukta Mahee	Regular	MuktaMahee Regular	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1290.2	x=958.5	glyphs=834	w=15022.1
+	MuktaMahee-SemiBold	Mukta Mahee	SemiBold	MuktaMahee SemiBold	upem=1000	asc=2314.2	desc=1089.5	lead=0.0	cap=1290.2	x=970.8	glyphs=834	w=15538.2
+	Muna	Muna	Regular	Muna Regular	upem=2048	asc=1508.0	desc=686.0	lead=0.0	cap=1340.0	x=1005.0	glyphs=301	w=15360.0
+	MunaBlack	Muna	Black	Muna Black	upem=2048	asc=1508.0	desc=686.0	lead=0.0	cap=1340.0	x=1005.0	glyphs=301	w=15360.0
+	MunaBold	Muna	Bold	Muna Bold	upem=2048	asc=1508.0	desc=686.0	lead=0.0	cap=1340.0	x=1005.0	glyphs=301	w=15360.0
+	MyanmarMN	Myanmar MN	Regular	Myanmar MN	upem=2048	asc=2000.0	desc=900.0	lead=0.0	cap=1325.0	x=1021.0	glyphs=401	w=16887.0
+	MyanmarMN-Bold	Myanmar MN	Bold	Myanmar MN Bold	upem=2048	asc=2000.0	desc=900.0	lead=0.0	cap=1354.0	x=1023.0	glyphs=403	w=17313.0
+	MyanmarSangamMN	Myanmar Sangam MN	Regular	Myanmar Sangam MN	upem=2048	asc=1886.0	desc=1323.0	lead=-417.0	cap=1395.0	x=1018.0	glyphs=401	w=14848.0
+	MyanmarSangamMN-Bold	Myanmar Sangam MN	Bold	Myanmar Sangam MN Bold	upem=2048	asc=1886.0	desc=1323.0	lead=-417.0	cap=1395.0	x=1018.0	glyphs=401	w=14925.0
+	Nadeem	Nadeem	Regular	Nadeem Regular	upem=2048	asc=1880.0	desc=928.0	lead=0.0	cap=700.0	x=500.0	glyphs=283	w=15360.0
+	NewPeninimMT	New Peninim MT	Regular	New Peninim MT	upem=2048	asc=1489.0	desc=607.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=189	w=23040.0
+	NewPeninimMT-Bold	New Peninim MT	Bold	New Peninim MT Bold	upem=2048	asc=1489.0	desc=607.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=189	w=23040.0
+	NewPeninimMT-BoldInclined	New Peninim MT	Bold Inclined	New Peninim MT Bold Inclined	upem=2048	asc=1489.0	desc=607.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=189	w=23040.0
+	NewPeninimMT-Inclined	New Peninim MT	Inclined	New Peninim MT Inclined	upem=2048	asc=1489.0	desc=607.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=189	w=23040.0
+	Noteworthy-Bold	Noteworthy	Bold	Noteworthy Bold	upem=800	asc=2621.4	desc=655.4	lead=30.7	cap=1776.6	x=1100.8	glyphs=1201	w=15160.3
+	Noteworthy-Light	Noteworthy	Light	Noteworthy Light	upem=800	asc=2621.4	desc=655.4	lead=30.7	cap=1776.6	x=1100.8	glyphs=1201	w=13345.3
+	NotoNastaliqUrdu	Noto Nastaliq Urdu	Regular	Noto Nastaliq Urdu	upem=1000	asc=3899.4	desc=1220.6	lead=0.0	cap=1462.3	x=1097.7	glyphs=1138	w=27648.0
+	NotoNastaliqUrdu-Bold	Noto Nastaliq Urdu	Bold	Noto Nastaliq Urdu Bold	upem=1000	asc=3899.4	desc=1220.6	lead=0.0	cap=1462.3	x=1097.7	glyphs=1138	w=27648.0
+	NotoSansBatak-Regular	Noto Sans Batak	Regular	Noto Sans Batak Regular	upem=1000	asc=2189.3	desc=600.1	lead=0.0	cap=1462.3	x=1097.7	glyphs=91	w=15360.0
+	NotoSansKannada-Black	Noto Sans Kannada	Black	Noto Sans Kannada Black	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1175.6	glyphs=476	w=18401.3
+	NotoSansKannada-Bold	Noto Sans Kannada	Bold	Noto Sans Kannada Bold	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1130.5	glyphs=476	w=18401.3
+	NotoSansKannada-ExtraBold	Noto Sans Kannada	ExtraBold	Noto Sans Kannada ExtraBold	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1151.0	glyphs=476	w=18401.3
+	NotoSansKannada-ExtraLight	Noto Sans Kannada	ExtraLight	Noto Sans Kannada ExtraLight	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1110.0	glyphs=476	w=18401.3
+	NotoSansKannada-Light	Noto Sans Kannada	Light	Noto Sans Kannada Light	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1118.2	glyphs=476	w=18401.3
+	NotoSansKannada-Medium	Noto Sans Kannada	Medium	Noto Sans Kannada Medium	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1128.4	glyphs=476	w=18401.3
+	NotoSansKannada-Regular	Noto Sans Kannada	Regular	Noto Sans Kannada Regular	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1128.4	glyphs=476	w=18401.3
+	NotoSansKannada-SemiBold	Noto Sans Kannada	SemiBold	Noto Sans Kannada SemiBold	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1130.5	glyphs=476	w=18401.3
+	NotoSansKannada-Thin	Noto Sans Kannada	Thin	Noto Sans Kannada Thin	upem=1000	asc=1656.8	desc=1105.9	lead=0.0	cap=1413.1	x=1105.9	glyphs=476	w=18401.3
+	NotoSansMyanmar-Black	Noto Sans Myanmar	Black	Noto Sans Myanmar Black	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-Bold	Noto Sans Myanmar	Bold	Noto Sans Myanmar Bold	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-ExtraBold	Noto Sans Myanmar	ExtraBold	Noto Sans Myanmar ExtraBold	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-ExtraLight	Noto Sans Myanmar	ExtraLight	Noto Sans Myanmar ExtraLight	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-Light	Noto Sans Myanmar	Light	Noto Sans Myanmar Light	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-Medium	Noto Sans Myanmar	Medium	Noto Sans Myanmar Medium	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-Regular	Noto Sans Myanmar	Regular	Noto Sans Myanmar Regular	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-SemiBold	Noto Sans Myanmar	SemiBold	Noto Sans Myanmar SemiBold	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansMyanmar-Thin	Noto Sans Myanmar	Thin	Noto Sans Myanmar Thin	upem=1000	asc=2711.6	desc=1761.3	lead=0.0	cap=1462.3	x=1097.7	glyphs=614	w=18432.0
+	NotoSansNKo-Regular	Noto Sans NKo	Regular	Noto Sans NKo Regular	upem=1000	asc=2189.3	desc=600.1	lead=0.0	cap=1462.3	x=1050.6	glyphs=184	w=18432.0
+	NotoSansOriya	Noto Sans Oriya	Regular	Noto Sans Oriya	upem=2048	asc=1878.0	desc=990.0	lead=0.0	cap=1346.0	x=1346.0	glyphs=671	w=18435.0
+	NotoSansOriya-Bold	Noto Sans Oriya	Bold	Noto Sans Oriya Bold	upem=2048	asc=1878.0	desc=990.0	lead=0.0	cap=1346.0	x=1346.0	glyphs=671	w=18435.0
+	NotoSansSyriac-Regular	Noto Sans Syriac	Regular	Noto Sans Syriac Regular Regular	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_Black	Noto Sans Syriac	Black	Noto Sans Syriac Regular Black	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_Bold	Noto Sans Syriac	Bold	Noto Sans Syriac Regular Bold	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_ExtraBold	Noto Sans Syriac	ExtraBold	Noto Sans Syriac Regular ExtraBold	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_ExtraLight	Noto Sans Syriac	ExtraLight	Noto Sans Syriac Regular ExtraLight	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_Light	Noto Sans Syriac	Light	Noto Sans Syriac Regular Light	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_Medium	Noto Sans Syriac	Medium	Noto Sans Syriac Regular Medium	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_SemiBold	Noto Sans Syriac	SemiBold	Noto Sans Syriac Regular SemiBold	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansSyriac-Regular_Thin	Noto Sans Syriac	Thin	Noto Sans Syriac Regular Thin	upem=1000	asc=1896.4	desc=995.3	lead=0.0	cap=1462.3	x=1132.5	glyphs=288	w=18432.0
+	NotoSansTagalog-Regular	Noto Sans Tagalog	Regular	Noto Sans Tagalog Regular	upem=1000	asc=2189.3	desc=600.1	lead=0.0	cap=1462.3	x=1097.7	glyphs=35	w=18432.0
+	NotoSerifMyanmar-Black	Noto Serif Myanmar	Black	Noto Serif Myanmar Black	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-Bold	Noto Serif Myanmar	Bold	Noto Serif Myanmar Bold	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-ExtraBold	Noto Serif Myanmar	ExtraBold	Noto Serif Myanmar ExtraBold	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-ExtraLight	Noto Serif Myanmar	ExtraLight	Noto Serif Myanmar ExtraLight	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-Light	Noto Serif Myanmar	Light	Noto Serif Myanmar Light	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-Medium	Noto Serif Myanmar	Medium	Noto Serif Myanmar Medium	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-Regular	Noto Serif Myanmar	Regular	Noto Serif Myanmar Regular	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-SemiBold	Noto Serif Myanmar	SemiBold	Noto Serif Myanmar SemiBold	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	NotoSerifMyanmar-Thin	Noto Serif Myanmar	Thin	Noto Serif Myanmar Thin	upem=1000	asc=2537.5	desc=2580.5	lead=0.0	cap=1462.3	x=1097.7	glyphs=741	w=18432.0
+	Optima-Bold	Optima	Bold	Optima Bold	upem=1000	asc=1886.2	desc=548.9	lead=51.2	cap=1415.2	x=993.3	glyphs=268	w=15439.9
+	Optima-BoldItalic	Optima	Bold Italic	Optima Bold Italic	upem=1000	asc=1906.7	desc=534.5	lead=51.2	cap=1407.0	x=985.1	glyphs=268	w=15478.8
+	Optima-ExtraBlack	Optima	ExtraBlack	Optima ExtraBlack	upem=1000	asc=1968.1	desc=536.6	lead=53.2	cap=1474.6	x=1077.2	glyphs=268	w=17707.0
+	Optima-Italic	Optima	Italic	Optima Italic	upem=1000	asc=1890.3	desc=536.6	lead=51.2	cap=1409.0	x=970.8	glyphs=268	w=15171.6
+	Optima-Regular	Optima	Regular	Optima Regular	upem=1000	asc=1882.1	desc=548.9	lead=51.2	cap=1415.2	x=978.9	glyphs=268	w=15136.8
+	OriyaMN	Oriya MN	Regular	Oriya MN	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1325.0	x=1021.0	glyphs=489	w=16887.0
+	OriyaMN-Bold	Oriya MN	Bold	Oriya MN Bold	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1354.0	x=1023.0	glyphs=489	w=17313.0
+	OriyaSangamMN	Oriya Sangam MN	Regular	Oriya Sangam MN	upem=1747	asc=2150.0	desc=716.3	lead=205.2	cap=1635.4	x=1193.4	glyphs=489	w=17406.2
+	OriyaSangamMN-Bold	Oriya Sangam MN	Bold	Oriya Sangam MN Bold	upem=1747	asc=2150.0	desc=716.3	lead=205.2	cap=1635.4	x=1193.4	glyphs=489	w=17496.5
+	Palatino-Bold	Palatino	Bold	Palatino Bold	upem=2048	asc=1685.0	desc=568.0	lead=0.0	cap=1401.0	x=965.0	glyphs=1755	w=16612.0
+	Palatino-BoldItalic	Palatino	Bold Italic	Palatino Bold Italic	upem=2048	asc=1685.0	desc=568.0	lead=0.0	cap=1401.0	x=977.0	glyphs=1762	w=15894.0
+	Palatino-Italic	Palatino	Italic	Palatino Italic	upem=2048	asc=1685.0	desc=568.0	lead=0.0	cap=1419.0	x=976.0	glyphs=1825	w=14489.0
+	Palatino-Roman	Palatino	Regular	Palatino	upem=2048	asc=1685.0	desc=568.0	lead=0.0	cap=1423.0	x=965.0	glyphs=1756	w=16114.0
+	Papyrus	Papyrus	Regular	Papyrus	upem=2048	asc=1925.0	desc=1235.0	lead=0.0	cap=1372.0	x=915.0	glyphs=952	w=15674.0
+	Papyrus-Condensed	Papyrus	Condensed	Papyrus Condensed	upem=2048	asc=1925.0	desc=1235.0	lead=0.0	cap=1372.0	x=915.0	glyphs=952	w=10813.0
+	PartyLetPlain	Party LET	Plain	Party LET Plain	upem=2048	asc=1365.0	desc=1024.0	lead=0.0	cap=1323.0	x=575.0	glyphs=749	w=8976.0
+	Phosphate-Inline	Phosphate	Inline	Phosphate Inline	upem=1000	asc=1925.1	desc=532.5	lead=102.4	cap=1366.0	x=976.9	glyphs=1154	w=17653.8
+	Phosphate-Solid	Phosphate	Solid	Phosphate Solid	upem=1000	asc=1925.1	desc=532.5	lead=102.4	cap=1366.0	x=976.9	glyphs=1154	w=17653.8
+	PingFangHK-Light	PingFang HK	Light	PingFang HK Light	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15862.2
+	PingFangHK-Medium	PingFang HK	Medium	PingFang HK Medium	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16566.3
+	PingFangHK-Regular	PingFang HK	Regular	PingFang HK Regular	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16214.2
+	PingFangHK-Semibold	PingFang HK	Semibold	PingFang HK Semibold	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=17020.0
+	PingFangHK-Thin	PingFang HK	Thin	PingFang HK Thin	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15627.5
+	PingFangHK-Ultralight	PingFang HK	Ultralight	PingFang HK Ultralight	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15392.8
+	PingFangMO-Light	PingFang MO	Light	PingFang MO Light	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15862.2
+	PingFangMO-Medium	PingFang MO	Medium	PingFang MO Medium	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16566.3
+	PingFangMO-Regular	PingFang MO	Regular	PingFang MO Regular	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16214.2
+	PingFangMO-Semibold	PingFang MO	Semibold	PingFang MO Semibold	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=17020.0
+	PingFangMO-Thin	PingFang MO	Thin	PingFang MO Thin	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15627.5
+	PingFangMO-Ultralight	PingFang MO	Ultralight	PingFang MO Ultralight	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15392.8
+	PingFangSC-Light	PingFang SC	Light	PingFang SC Light	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15862.2
+	PingFangSC-Medium	PingFang SC	Medium	PingFang SC Medium	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16566.3
+	PingFangSC-Regular	PingFang SC	Regular	PingFang SC Regular	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16214.2
+	PingFangSC-Semibold	PingFang SC	Semibold	PingFang SC Semibold	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=17020.0
+	PingFangSC-Thin	PingFang SC	Thin	PingFang SC Thin	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15627.5
+	PingFangSC-Ultralight	PingFang SC	Ultralight	PingFang SC Ultralight	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15392.8
+	PingFangTC-Light	PingFang TC	Light	PingFang TC Light	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15862.2
+	PingFangTC-Medium	PingFang TC	Medium	PingFang TC Medium	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16566.3
+	PingFangTC-Regular	PingFang TC	Regular	PingFang TC Regular	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=16214.2
+	PingFangTC-Semibold	PingFang TC	Semibold	PingFang TC Semibold	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=17020.0
+	PingFangTC-Thin	PingFang TC	Thin	PingFang TC Thin	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15627.5
+	PingFangTC-Ultralight	PingFang TC	Ultralight	PingFang TC Ultralight	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1761.3	x=1228.8	glyphs=47098	w=15392.8
+	PlantagenetCherokee	Plantagenet Cherokee	Regular	Plantagenet Cherokee	upem=1000	asc=1427.5	desc=583.7	lead=151.6	cap=1400.8	x=942.1	glyphs=314	w=16025.6
+	PTMono-Bold	PT Mono	Bold	PT Mono Bold	upem=1000	asc=1812.5	desc=481.3	lead=0.0	cap=1433.6	x=1024.0	glyphs=810	w=18432.0
+	PTMono-Regular	PT Mono	Regular	PT Mono	upem=1000	asc=1812.5	desc=481.3	lead=0.0	cap=1433.6	x=1024.0	glyphs=810	w=18432.0
+	PTSans-Bold	PT Sans	Bold	PT Sans Bold	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=718	w=15034.4
+	PTSans-BoldItalic	PT Sans	Bold Italic	PT Sans Bold Italic	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=719	w=14260.2
+	PTSans-Caption	PT Sans Caption	Regular	PT Sans Caption	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=718	w=17475.6
+	PTSans-CaptionBold	PT Sans Caption	Bold	PT Sans Caption Bold	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=718	w=17365.0
+	PTSans-Italic	PT Sans	Italic	PT Sans Italic	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=719	w=14194.7
+	PTSans-Narrow	PT Sans Narrow	Regular	PT Sans Narrow	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=718	w=12124.2
+	PTSans-NarrowBold	PT Sans Narrow	Bold	PT Sans Narrow Bold	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=718	w=12468.2
+	PTSans-Regular	PT Sans	Regular	PT Sans	upem=1000	asc=1843.2	desc=565.2	lead=243.7	cap=1433.6	x=1024.0	glyphs=718	w=15065.1
+	PTSerif-Bold	PT Serif	Bold	PT Serif Bold	upem=1000	asc=2084.9	desc=565.2	lead=0.0	cap=1433.6	x=1024.0	glyphs=720	w=17047.6
+	PTSerif-BoldItalic	PT Serif	Bold Italic	PT Serif Bold Italic	upem=1000	asc=2084.9	desc=565.2	lead=0.0	cap=1433.6	x=1042.4	glyphs=720	w=15958.0
+	PTSerif-Caption	PT Serif Caption	Regular	PT Serif Caption	upem=1000	asc=2084.9	desc=565.2	lead=0.0	cap=1433.6	x=1075.2	glyphs=719	w=17823.7
+	PTSerif-CaptionItalic	PT Serif Caption	Italic	PT Serif Caption Italic	upem=1000	asc=2084.9	desc=565.2	lead=0.0	cap=1433.6	x=1075.2	glyphs=720	w=16574.5
+	PTSerif-Italic	PT Serif	Italic	PT Serif Italic	upem=1000	asc=2084.9	desc=565.2	lead=0.0	cap=1433.6	x=1038.3	glyphs=720	w=14923.8
+	PTSerif-Regular	PT Serif	Regular	PT Serif	upem=1000	asc=2084.9	desc=565.2	lead=0.0	cap=1433.6	x=1024.0	glyphs=720	w=15829.0
+	Raanana	Raanana	Regular	Raanana	upem=2048	asc=1466.0	desc=582.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=208	w=23040.0
+	RaananaBold	Raanana	Bold	Raanana Bold	upem=2048	asc=1466.0	desc=582.0	lead=0.0	cap=-1.0	x=-1.0	glyphs=208	w=20175.0
+	Rockwell-Bold	Rockwell	Bold	Rockwell Bold	upem=2048	asc=1391.0	desc=657.0	lead=410.0	cap=1507.0	x=1051.0	glyphs=623	w=19020.0
+	Rockwell-BoldItalic	Rockwell	Bold Italic	Rockwell Bold Italic	upem=2048	asc=1391.0	desc=657.0	lead=410.0	cap=1507.0	x=1051.0	glyphs=623	w=18420.0
+	Rockwell-Italic	Rockwell	Italic	Rockwell Italic	upem=2048	asc=1391.0	desc=657.0	lead=410.0	cap=1507.0	x=1051.0	glyphs=623	w=16957.0
+	Rockwell-Regular	Rockwell	Regular	Rockwell	upem=2048	asc=1391.0	desc=657.0	lead=410.0	cap=1507.0	x=1051.0	glyphs=623	w=17746.0
+	Sana	Sana	Regular	Sana Regular	upem=2048	asc=1528.0	desc=520.0	lead=0.0	cap=1358.0	x=1018.0	glyphs=301	w=15360.0
+	Sathu	Sathu	Regular	Sathu	upem=1274	asc=1850.3	desc=649.4	lead=0.0	cap=1551.3	x=1117.2	glyphs=1071	w=16859.8
+	SavoyeLetPlain	Savoye LET	Plain	Savoye LET Plain:1.0	upem=2048	asc=1410.0	desc=1024.0	lead=0.0	cap=1354.0	x=610.0	glyphs=1105	w=9072.0
+	ShreeDev0714	Shree Devanagari 714	Regular	Shree Devanagari 714	upem=805	asc=1892.8	desc=875.2	lead=272.2	cap=1526.5	x=1101.6	glyphs=563	w=15353.6
+	ShreeDev0714-Bold	Shree Devanagari 714	Bold	Shree Devanagari 714 Bold	upem=805	asc=1892.8	desc=875.2	lead=272.2	cap=1546.8	x=1139.8	glyphs=563	w=15521.6
+	ShreeDev0714-BoldItalic	Shree Devanagari 714	Bold Italic	Shree Devanagari 714 Bold Italic	upem=805	asc=1892.8	desc=875.2	lead=272.2	cap=1546.8	x=1139.8	glyphs=563	w=15521.6
+	ShreeDev0714-Italic	Shree Devanagari 714	Italic	Shree Devanagari 714 Italic	upem=805	asc=1892.8	desc=875.2	lead=272.2	cap=1526.5	x=1101.6	glyphs=563	w=15353.6
+	SignPainter-HouseScript	SignPainter	HouseScript	SignPainter-HouseScript	upem=1000	asc=1433.6	desc=409.6	lead=139.3	cap=1433.6	x=1024.0	glyphs=1097	w=10741.8
+	SignPainter-HouseScriptSemibold	SignPainter	HouseScript Semibold	SignPainter-HouseScript Semibold	upem=1000	asc=1433.6	desc=409.6	lead=139.3	cap=1433.6	x=1024.0	glyphs=1341	w=10782.7
+	Silom	Silom	Regular	Silom	upem=1000	asc=1964.0	desc=647.2	lead=0.0	cap=1536.0	x=1194.0	glyphs=867	w=19290.1
+	SinhalaMN	Sinhala MN	Regular	Sinhala MN	upem=2048	asc=1825.0	desc=575.0	lead=0.0	cap=1325.0	x=1021.0	glyphs=735	w=16889.0
+	SinhalaMN-Bold	Sinhala MN	Bold	Sinhala MN Bold	upem=2048	asc=1825.0	desc=575.0	lead=0.0	cap=1354.0	x=1023.0	glyphs=736	w=17314.0
+	SinhalaSangamMN	Sinhala Sangam MN	Regular	Sinhala Sangam MN	upem=2048	asc=2102.0	desc=646.0	lead=259.0	cap=1395.0	x=1018.0	glyphs=736	w=14845.0
+	SinhalaSangamMN-Bold	Sinhala Sangam MN	Bold	Sinhala Sangam MN Bold	upem=2048	asc=2102.0	desc=646.0	lead=259.0	cap=1395.0	x=1018.0	glyphs=736	w=14924.0
+	Skia-Regular	Skia	Regular	Skia Regular	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1357.0	x=1036.0	glyphs=591	w=16108.0
+	Skia-Regular_Black	Skia	Black	Skia Black	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1358.0	x=1059.0	glyphs=591	w=18621.0
+	Skia-Regular_Black-Condensed	Skia	Black Condensed	Skia Black Condensed	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1350.0	x=1051.0	glyphs=591	w=14248.0
+	Skia-Regular_Black-Extended	Skia	Black Extended	Skia Black Extended	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1358.0	x=1070.0	glyphs=591	w=22495.0
+	Skia-Regular_Bold	Skia	Bold	Skia Bold	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1357.0	x=1046.0	glyphs=591	w=17195.0
+	Skia-Regular_Condensed	Skia	Condensed	Skia Condensed	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1354.0	x=1033.0	glyphs=591	w=10310.0
+	Skia-Regular_Extended	Skia	Extended	Skia Extended	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1357.0	x=1033.0	glyphs=591	w=19972.0
+	Skia-Regular_Light	Skia	Light	Skia Light	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1357.0	x=1029.0	glyphs=591	w=14827.0
+	Skia-Regular_Light-Condensed	Skia	Light Condensed	Skia Light Condensed	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1348.0	x=1024.0	glyphs=591	w=7480.0
+	Skia-Regular_Light-Extended	Skia	Light Extended	Skia Light Extended	upem=2048	asc=1591.0	desc=457.0	lead=0.0	cap=1357.0	x=1025.0	glyphs=591	w=18689.0
+	SnellRoundhand	Snell Roundhand	Regular	Snell Roundhand	upem=1000	asc=1919.0	desc=663.6	lead=0.0	cap=1478.7	x=737.3	glyphs=2254	w=12961.8
+	SnellRoundhand-Black	Snell Roundhand	Black	Snell Roundhand Black	upem=1000	asc=1919.0	desc=663.6	lead=0.0	cap=1507.3	x=761.9	glyphs=2240	w=15890.4
+	SnellRoundhand-Bold	Snell Roundhand	Bold	Snell Roundhand Bold	upem=1000	asc=1919.0	desc=663.6	lead=0.0	cap=1478.7	x=753.7	glyphs=2242	w=14520.3
+	STHeitiSC-Light	Heiti SC	Light	Heiti SC Light	upem=1000	asc=1761.3	desc=286.7	lead=61.4	cap=1593.3	x=1210.4	glyphs=52268	w=16953.3
+	STHeitiSC-Medium	Heiti SC	Medium	Heiti SC Medium	upem=1000	asc=1761.3	desc=286.7	lead=61.4	cap=1470.5	x=1087.5	glyphs=51835	w=16953.3
+	STHeitiTC-Light	Heiti TC	Light	Heiti TC Light	upem=1000	asc=1761.3	desc=286.7	lead=61.4	cap=1593.3	x=1210.4	glyphs=52268	w=16953.3
+	STHeitiTC-Medium	Heiti TC	Medium	Heiti TC Medium	upem=1000	asc=1761.3	desc=286.7	lead=61.4	cap=1470.5	x=1087.5	glyphs=51835	w=16953.3
+	STIXTwoMath-Regular	STIX Two Math	Regular	STIX Two Math Regular	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=968.7	glyphs=6760	w=15159.3
+	STIXTwoText	STIX Two Text	Regular	STIX Two Text Regular	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=968.7	glyphs=2221	w=15159.3
+	STIXTwoText_Bold	STIX Two Text	Bold	STIX Two Text Bold	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=968.7	glyphs=2221	w=16902.1
+	STIXTwoText_Medium	STIX Two Text	Medium	STIX Two Text Medium	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=968.7	glyphs=2221	w=15709.7
+	STIXTwoText_SemiBold	STIX Two Text	SemiBold	STIX Two Text SemiBold	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=968.7	glyphs=2221	w=16260.1
+	STIXTwoText-Italic	STIX Two Text	Italic	STIX Two Text Italic Italic	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=956.4	glyphs=2238	w=14596.1
+	STIXTwoText-Italic_Bold-Italic	STIX Two Text	Bold Italic	STIX Two Text Italic Bold Italic	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=956.4	glyphs=2238	w=16218.1
+	STIXTwoText-Italic_Medium-Italic	STIX Two Text	Medium Italic	STIX Two Text Italic Medium Italic	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=956.4	glyphs=2238	w=15108.3
+	STIXTwoText-Italic_SemiBold-Italic	STIX Two Text	SemiBold Italic	STIX Two Text Italic SemiBold Italic	upem=1000	asc=1560.6	desc=487.4	lead=512.0	cap=1345.5	x=956.4	glyphs=2238	w=15620.5
+	STSong	STSong	Regular	STSong	upem=1000	asc=1761.3	desc=286.7	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14725.1
+	STSongti-SC-Black	Songti SC	Black	Songti SC Black	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=8535	w=14682.1
+	STSongti-SC-Bold	Songti SC	Bold	Songti SC Bold	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14663.7
+	STSongti-SC-Light	Songti SC	Light	Songti SC Light	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14725.1
+	STSongti-SC-Regular	Songti SC	Regular	Songti SC Regular	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14643.2
+	STSongti-TC-Bold	Songti TC	Bold	Songti TC Bold	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14663.7
+	STSongti-TC-Light	Songti TC	Light	Songti TC Light	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14725.1
+	STSongti-TC-Regular	Songti TC	Regular	Songti TC Regular	upem=1000	asc=2170.9	desc=696.3	lead=0.0	cap=1423.4	x=913.4	glyphs=43033	w=14643.2
+	SukhumvitSet-Bold	Sukhumvit Set	Bold	Sukhumvit Set Bold	upem=1000	asc=2258.9	desc=970.8	lead=20.5	cap=1390.6	x=989.2	glyphs=375	w=15679.5
+	SukhumvitSet-Light	Sukhumvit Set	Light	Sukhumvit Set Light	upem=1000	asc=2258.9	desc=970.8	lead=20.5	cap=1390.6	x=989.2	glyphs=375	w=15157.2
+	SukhumvitSet-Medium	Sukhumvit Set	Medium	Sukhumvit Set Medium	upem=1000	asc=2258.9	desc=970.8	lead=20.5	cap=1390.6	x=989.2	glyphs=375	w=15261.7
+	SukhumvitSet-SemiBold	Sukhumvit Set	Semi Bold	Sukhumvit Set Semi Bold	upem=1000	asc=2258.9	desc=970.8	lead=20.5	cap=1390.6	x=989.2	glyphs=375	w=15470.6
+	SukhumvitSet-Text	Sukhumvit Set	Text	Sukhumvit Set Text	upem=1000	asc=2258.9	desc=970.8	lead=20.5	cap=1390.6	x=989.2	glyphs=375	w=15157.2
+	SukhumvitSet-Thin	Sukhumvit Set	Thin	Sukhumvit Set Thin	upem=1000	asc=2258.9	desc=970.8	lead=20.5	cap=1390.6	x=989.2	glyphs=375	w=14901.2
+	Symbol	Symbol	Regular	Symbol	upem=2048	asc=1436.0	desc=612.0	lead=0.0	cap=1276.0	x=957.0	glyphs=200	w=18435.0
+	Tahoma	Tahoma	Regular	Tahoma	upem=2048	asc=2049.0	desc=423.0	lead=0.0	cap=1489.0	x=1117.0	glyphs=3301	w=15393.0
+	Tahoma-Bold	Tahoma	Bold	Tahoma Bold	upem=2048	asc=2049.0	desc=423.0	lead=0.0	cap=1489.0	x=1123.0	glyphs=3301	w=17808.0
+	TamilMN	Tamil MN	Regular	Tamil MN	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1325.0	x=1021.0	glyphs=333	w=16887.0
+	TamilMN-Bold	Tamil MN	Bold	Tamil MN Bold	upem=2048	asc=1825.0	desc=576.0	lead=87.0	cap=1354.0	x=1023.0	glyphs=333	w=17313.0
+	TamilSangamMN	Tamil Sangam MN	Regular	Tamil Sangam MN	upem=2048	asc=1550.0	desc=717.0	lead=-210.0	cap=1395.0	x=1018.0	glyphs=1522	w=15311.0
+	TamilSangamMN-Bold	Tamil Sangam MN	Bold	Tamil Sangam MN Bold	upem=2048	asc=1550.0	desc=717.0	lead=-210.0	cap=1395.0	x=1018.0	glyphs=1522	w=15434.0
+	TeluguMN	Telugu MN	Regular	Telugu MN	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1325.0	x=1021.0	glyphs=726	w=16887.0
+	TeluguMN-Bold	Telugu MN	Bold	Telugu MN Bold	upem=2048	asc=1825.0	desc=575.0	lead=87.0	cap=1354.0	x=1023.0	glyphs=726	w=17313.0
+	TeluguSangamMN	Telugu Sangam MN	Regular	Telugu Sangam MN	upem=1900	asc=2021.1	desc=1269.8	lead=28.0	cap=1503.7	x=1097.3	glyphs=725	w=16004.6
+	TeluguSangamMN-Bold	Telugu Sangam MN	Bold	Telugu Sangam MN Bold	upem=1900	asc=2021.1	desc=1269.8	lead=28.0	cap=1503.7	x=1097.3	glyphs=725	w=16087.6
+	Thonburi	Thonburi	Regular	Thonburi	upem=2560	asc=2215.2	desc=467.2	lead=136.8	cap=1552.0	x=1116.8	glyphs=2927	w=16862.4
+	Thonburi-Bold	Thonburi	Bold	Thonburi Bold	upem=2560	asc=2215.2	desc=467.2	lead=136.8	cap=1552.0	x=1116.8	glyphs=2927	w=17070.4
+	Thonburi-Light	Thonburi	Light	Thonburi Light	upem=2560	asc=2215.2	desc=467.2	lead=136.8	cap=1552.0	x=1116.8	glyphs=2927	w=16862.4
+	TimesNewRomanPS-BoldItalicMT	Times New Roman	Bold Italic	Times New Roman Bold Italic	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1356.0	x=899.0	glyphs=2499	w=14792.0
+	TimesNewRomanPS-BoldMT	Times New Roman	Bold	Times New Roman Bold	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1356.0	x=935.0	glyphs=3380	w=15360.0
+	TimesNewRomanPS-ItalicMT	Times New Roman	Italic	Times New Roman Italic	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1356.0	x=881.0	glyphs=2499	w=14221.0
+	TimesNewRomanPSMT	Times New Roman	Regular	Times New Roman	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1356.0	x=916.0	glyphs=3380	w=14333.0
+	Trattatello	Trattatello	Regular	Trattatello	upem=1000	asc=2355.2	desc=1355.8	lead=0.0	cap=1148.9	x=892.9	glyphs=1732	w=11423.7
+	Trebuchet-BoldItalic	Trebuchet MS	Bold Italic	Trebuchet MS Bold Italic	upem=2048	asc=1923.0	desc=455.0	lead=0.0	cap=1478.0	x=1081.0	glyphs=582	w=16595.0
+	TrebuchetMS	Trebuchet MS	Regular	Trebuchet MS	upem=2048	asc=1923.0	desc=455.0	lead=0.0	cap=1478.0	x=1081.0	glyphs=581	w=15520.0
+	TrebuchetMS-Bold	Trebuchet MS	Bold	Trebuchet MS Bold	upem=2048	asc=1923.0	desc=455.0	lead=0.0	cap=1478.0	x=1081.0	glyphs=581	w=16242.0
+	TrebuchetMS-Italic	Trebuchet MS	Italic	Trebuchet MS Italic	upem=2048	asc=1923.0	desc=455.0	lead=0.0	cap=1478.0	x=1081.0	glyphs=582	w=15738.0
+	Verdana	Verdana	Regular	Verdana	upem=2048	asc=2059.0	desc=430.0	lead=0.0	cap=1489.0	x=1117.0	glyphs=913	w=17610.0
+	Verdana-Bold	Verdana	Bold	Verdana Bold	upem=2048	asc=2059.0	desc=430.0	lead=0.0	cap=1489.0	x=1123.0	glyphs=913	w=19860.0
+	Verdana-BoldItalic	Verdana	Bold Italic	Verdana Bold Italic	upem=2048	asc=2059.0	desc=430.0	lead=0.0	cap=1489.0	x=1123.0	glyphs=913	w=19856.0
+	Verdana-Italic	Verdana	Italic	Verdana Italic	upem=2048	asc=2059.0	desc=430.0	lead=0.0	cap=1489.0	x=1117.0	glyphs=913	w=17606.0
+	Waseem	Waseem	Regular	Waseem Regular	upem=2048	asc=1827.0	desc=1131.0	lead=0.0	cap=1624.0	x=1218.0	glyphs=546	w=15360.0
+	WaseemLight	Waseem	Light	Waseem Light	upem=2048	asc=1827.0	desc=1131.0	lead=0.0	cap=1624.0	x=1218.0	glyphs=546	w=15360.0
+	Webdings	Webdings	Regular	Webdings	upem=2048	asc=1638.0	desc=410.0	lead=0.0	cap=1461.0	x=1018.0	glyphs=227	w=29816.0
+	Wingdings-Regular	Wingdings	Regular	Wingdings	upem=2048	asc=1841.0	desc=432.0	lead=0.0	cap=1562.0	x=1480.0	glyphs=226	w=26568.0
+	Wingdings2	Wingdings 2	Regular	Wingdings 2	upem=2048	asc=1727.0	desc=432.0	lead=0.0	cap=1403.0	x=1480.0	glyphs=220	w=27721.0
+	Wingdings3	Wingdings 3	Regular	Wingdings 3	upem=2048	asc=1900.0	desc=432.0	lead=0.0	cap=1480.0	x=1480.0	glyphs=211	w=26406.0
+	ZapfDingbatsITC	Zapf Dingbats	Regular	Zapf Dingbats	upem=2048	asc=1667.0	desc=362.0	lead=0.0	cap=1481.0	x=1111.0	glyphs=208	w=15360.0
+	Zapfino	Zapfino	Regular	Zapfino	upem=400	asc=3840.0	desc=3077.1	lead=0.0	cap=2273.3	x=1126.4	glyphs=1462	w=19778.6
+.AppleSystemUIFont	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+.SF NS	TimesNewRomanPSMT	Times New Roman	Regular	Times New Roman	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1356.0	x=916.0	glyphs=3380	w=14333.0
+SF Pro	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+SF Pro Text	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+SF Pro Display	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+SF Mono	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+Helvetica	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+Helvetica-Bold	Helvetica-Bold	Helvetica	Bold	Helvetica Bold	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1474.0	x=1090.0	glyphs=2252	w=16841.0
+Helvetica Neue	HelveticaNeue	Helvetica Neue	Regular	Helvetica Neue	upem=1000	asc=1949.7	desc=436.2	lead=57.3	cap=1462.3	x=1058.8	glyphs=2322	w=15704.1
+Menlo	Menlo-Regular	Menlo	Regular	Menlo Regular	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1493.0	x=1120.0	glyphs=3157	w=18495.0
+Menlo-Regular	Menlo-Regular	Menlo	Regular	Menlo Regular	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1493.0	x=1120.0	glyphs=3157	w=18495.0
+Menlo-Bold	Menlo-Bold	Menlo	Bold	Menlo Bold	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1495.0	x=1120.0	glyphs=2968	w=18495.0
+Monaco	Monaco	Monaco	Regular	Monaco	upem=2048	asc=2048.0	desc=512.0	lead=171.0	cap=1552.0	x=1117.0	glyphs=1678	w=18435.0
+Lucida Grande	LucidaGrande	Lucida Grande	Regular	Lucida Grande	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1480.0	x=1086.0	glyphs=2826	w=17108.0
+Geneva	Geneva	Geneva	Regular	Geneva	upem=2048	asc=2048.0	desc=512.0	lead=171.0	cap=1552.0	x=1117.0	glyphs=3742	w=16862.0
+Courier	Courier	Courier	Regular	Courier	upem=2048	asc=1544.0	desc=504.0	lead=0.0	cap=1202.0	x=935.0	glyphs=1343	w=18435.0
+Courier New	CourierNewPSMT	Courier New	Regular	Courier New	upem=2048	asc=1705.0	desc=615.0	lead=0.0	cap=1170.0	x=866.0	glyphs=3151	w=18435.0
+Times	Times-Roman	Times	Regular	Times Roman	upem=2048	asc=1536.0	desc=512.0	lead=0.0	cap=1355.0	x=929.0	glyphs=1443	w=14333.0
+Times New Roman	TimesNewRomanPSMT	Times New Roman	Regular	Times New Roman	upem=2048	asc=1825.0	desc=443.0	lead=87.0	cap=1356.0	x=916.0	glyphs=3380	w=14333.0
+Arial	ArialMT	Arial	Regular	Arial	upem=2048	asc=1854.0	desc=434.0	lead=67.0	cap=1467.0	x=1062.0	glyphs=3381	w=15481.0
+Verdana	Verdana	Verdana	Regular	Verdana	upem=2048	asc=2059.0	desc=430.0	lead=0.0	cap=1489.0	x=1117.0	glyphs=913	w=17610.0
+Georgia	Georgia	Georgia	Regular	Georgia	upem=2048	asc=1878.0	desc=449.0	lead=0.0	cap=1419.0	x=986.0	glyphs=1134	w=15891.0
+Palatino	Palatino-Roman	Palatino	Regular	Palatino	upem=2048	asc=1685.0	desc=568.0	lead=0.0	cap=1423.0	x=965.0	glyphs=1756	w=16114.0
+Optima	Optima-Regular	Optima	Regular	Optima Regular	upem=1000	asc=1882.1	desc=548.9	lead=51.2	cap=1415.2	x=978.9	glyphs=268	w=15136.8
+Avenir	Avenir-Book	Avenir	Book	Avenir Book	upem=1000	asc=2048.0	desc=749.6	lead=0.0	cap=1450.0	x=958.5	glyphs=388	w=15736.8
+New York	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+Apple Color Emoji	AppleColorEmoji	Apple Color Emoji	Regular	Apple Color Emoji	upem=800	asc=2048.0	desc=640.0	lead=0.0	cap=2048.0	x=1280.0	glyphs=3844	w=30720.0
+Apple Symbols	AppleSymbols	Apple Symbols	Regular	Apple Symbols	upem=2048	asc=1365.0	desc=512.0	lead=171.0	cap=1119.0	x=804.0	glyphs=4400	w=11973.0
+LastResort	LastResort	.LastResort	Regular	.LastResort	upem=2048	asc=1950.0	desc=494.0	lead=0.0	cap=1640.0	x=1640.0	glyphs=7	w=33795.0
+DejaVuSansMono	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+Inter	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+NoSuchFont	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+ui-0	Helvetica	Helvetica	Regular	Helvetica	upem=2048	asc=1577.0	desc=471.0	lead=0.0	cap=1469.0	x=1071.0	glyphs=2252	w=15481.0
+ui-1	Menlo-Regular	Menlo	Regular	Menlo Regular	upem=2048	asc=1901.0	desc=483.0	lead=0.0	cap=1493.0	x=1120.0	glyphs=3157	w=18495.0
+ui-2	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-3	.SFNS-Bold	.AppleSystemUIFont	Bold	System Font Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1072.0	glyphs=2943	w=16317.0
+ui-4	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-5	.SFNS-Bold	.AppleSystemUIFont	Bold	System Font Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1072.0	glyphs=2943	w=16317.0
+ui-6	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-7	.SFNS-Bold	.AppleSystemUIFont	Bold	System Font Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1072.0	glyphs=2943	w=16317.0
+ui-8	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-9	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-10	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-11	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-12	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-13	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-14	.Keyboard	.Keyboard	Regular	.Keyboard	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1480.0	x=1086.0	glyphs=211	w=17112.0
+ui-15	.SFNS-Bold	.AppleSystemUIFont	Bold	System Font Bold	upem=2048	asc=1980.0	desc=432.0	lead=108.6	cap=1443.0	x=1072.0	glyphs=2943	w=16317.0
+ui-16	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-17	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-18	.SFNS-Bold	.AppleSystemUIFont	Bold	System Font Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1072.0	glyphs=2943	w=16317.0
+ui-19	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-20	.SFNS-Bold	.AppleSystemUIFont	Bold	System Font Bold	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1072.0	glyphs=2943	w=16317.0
+ui-21	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-22	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-23	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-24	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-25	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-26	.SFNS-Regular	.AppleSystemUIFont	Regular	System Font Regular	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2943	w=14891.0
+ui-27	.SFNS-RegularItalic	.AppleSystemUIFont	Regular Italic	System Font Regular Italic Regular Italic	upem=2048	asc=1980.0	desc=432.0	lead=0.0	cap=1443.0	x=1040.0	glyphs=2109	w=14992.0
