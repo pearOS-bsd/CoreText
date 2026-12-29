@@ -72,6 +72,7 @@ struct __CTFont {
 };
 CTFontRef ct_font_new(ct_face *face, CGFloat size, const CGAffineTransform *m, CFDictionaryRef attrs);
 CTFontRef ct_font_default(void);
+void ct_text_style_metrics(struct __CTFont *f);
 CTFontRef ct_font_fallback(CTFontRef font, hb_codepoint_t c);   /* retained; NULL when no font has it */
 double ct_font_advance(CTFontRef font, CGGlyph g);
 void ct_font_draw(CTFontRef font, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx);

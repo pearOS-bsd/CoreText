@@ -1,6 +1,6 @@
 /* Differential test of CoreText: the same program, built against Apple's library and against ours, reads the same
  * font files and prints what the API answers; the two outputs are compared (tools/cmp.py).
- * usage: ct_test section FONTDIR     sections: font line rtl frame system
+ * usage: ct_test section FONTDIR     sections: font line rtl frame system extra
  * FONTDIR: the upstream/ directory of the pearOS fonts repository.  BSD-2-Clause. */
 #include <CoreText/CoreText.h>
 #include <CoreFoundation/CoreFoundation.h>
@@ -265,6 +265,65 @@ static void system_report(void)
     }
 }
 
+/* the calls of src/CTExtra.c that have an answer independent of Apple's own fonts */
+extern bool CTFontGetLanguageAwareOutsets(CTFontRef, CGFloat *, CGFloat *, CGFloat *, CGFloat *);
+extern bool CTFontHasExuberatedLineHeight(CTFontRef);
+extern CGFloat CTFontGetWeight(CTFontRef);
+extern bool CTIsExuberatedLanguage(CFStringRef);
+extern bool CTFontGetClippingMetrics(CTFontRef, CGFloat *, CGFloat *);
+extern CFCharacterSetRef CTFontCopySystemUIFontExcessiveLineHeightCharacterSet(void);
+extern CGFloat CTFontDescriptorGetTextStyleSize(CFStringRef, CFTypeRef, uint32_t, CGFloat *, CGFloat *);
+extern CTFontDescriptorRef CTFontDescriptorCreateWithTextStyle(CFStringRef, CFStringRef, CFStringRef);
+extern const CFStringRef kCTUIFontTextStyleBody, kCTUIFontTextStyleHeadline, kCTUIFontTextStyleTitle1, kCTUIFontTextStyleCaption2, kCTUIFontTextStyleShortBody;
+
+static void extra_report(void)
+{
+    static const char *const files[] = { "inter/Inter-Regular.ttf", "inter/InterVariable.ttf", "source-serif-4/SourceSerif4-Regular.ttf", "noto-sans-arabic/NotoSansArabic-Regular.ttf" };
+    for (unsigned i = 0; i < 4; i++) {
+        CTFontRef f = load(files[i], 20);
+        printf("## extra %s\n", files[i]);
+        CGFloat a = 0, b = 0, c = 0, d = 0;
+        bool o = CTFontGetLanguageAwareOutsets(f, &a, &b, &c, &d);
+        printf("outsets %d %.5f %.5f %.5f %.5f\n", o, N(a), N(b), N(c), N(d));
+        o = CTFontGetClippingMetrics(f, &a, &b);
+        printf("clip %d %.5f %.5f exub %d\n", o, N(a), N(b), CTFontHasExuberatedLineHeight(f));
+        CFArrayRef axes = CTFontCopyVariationAxes(f);
+        for (CFIndex k = 0; axes && k < CFArrayGetCount(axes); k++) {
+            CFDictionaryRef x = CFArrayGetValueAtIndex(axes, k);
+            double v[4] = { 0 };
+            CFStringRef keys[4] = { kCTFontVariationAxisIdentifierKey, kCTFontVariationAxisMinimumValueKey, kCTFontVariationAxisDefaultValueKey, kCTFontVariationAxisMaximumValueKey };
+            for (int j = 0; j < 4; j++) CFNumberGetValue(CFDictionaryGetValue(x, keys[j]), kCFNumberDoubleType, &v[j]);
+            printf("axis %.0f %.3f %.3f %.3f ", v[0], v[1], v[2], v[3]);
+            ps("name", CFDictionaryGetValue(x, kCTFontVariationAxisNameKey));
+        }
+        CFDictionaryRef var = CTFontCopyVariation(f);
+        printf("variation=%ld features=%d table=%d,%d\n", var ? (long)CFDictionaryGetCount(var) : -1L, CTFontCopyFeatureSettings(f) != NULL,
+               CTFontHasTable(f, 'GSUB'), CTFontHasTable(f, 'zzzz'));
+        CFAttributedStringRef s = astr("office AV", f, NULL);
+        CTLineRef l = CTLineCreateWithAttributedString(s);
+        CTLineEnumerateCaretOffsets(l, ^(double off, CFIndex at, bool leading, bool *stop) { printf("caret %.4f %ld %d\n", off, (long)at, leading); });
+        CGGlyph g[4];
+        CTFontGetGlyphsForCharacters(f, (const UniChar[]){ 'H', 'i', '.', 'W' }, g, 4);
+        CGSize t[4];
+        CTFontGetVerticalTranslationsForGlyphs(f, g, t, 4);
+        for (int k = 0; k < 4; k++) printf("vert %.4f %.4f\n", N(t[k].width), N(t[k].height));
+    }
+    printf("## extra text styles\n");
+    const CFStringRef styles[] = { kCTUIFontTextStyleBody, kCTUIFontTextStyleHeadline, kCTUIFontTextStyleTitle1, kCTUIFontTextStyleCaption2, kCTUIFontTextStyleShortBody };
+    for (int i = 0; i < 5; i++) {
+        CGFloat w = 0, lh = 0, size = CTFontDescriptorGetTextStyleSize(styles[i], NULL, 3, &w, &lh);
+        printf("style %.2f %.3f %.2f\n", N(size), N(w), N(lh));
+        CTFontRef f = CTFontCreateWithFontDescriptor(CTFontDescriptorCreateWithTextStyle(styles[i], NULL, NULL), 0, NULL);
+        printf("font size %.2f weight %.3f lead %.4f\n", N(CTFontGetSize(f)), N(CTFontGetWeight(f)), N(CTFontGetLeading(f)));
+    }
+    static const char *const langs[] = { "en", "ar", "th", "ja", "vi", "he", "my", "zh-Hans", "ur" };
+    for (int i = 0; i < 9; i++) printf("exuberated %s %d\n", langs[i], CTIsExuberatedLanguage(S(langs[i])));
+    CFCharacterSetRef set = CTFontCopySystemUIFontExcessiveLineHeightCharacterSet();
+    long members = 0, sum = 0;
+    for (long c = 0; c < 0x20000; c++) if (CFCharacterSetIsLongCharacterMember(set, c)) { members++; sum += c; }
+    printf("excessive %ld %ld\n", members, sum);
+}
+
 int main(int argc, char **argv)
 {
     if (argc < 3) return 2;
@@ -306,6 +365,7 @@ int main(int argc, char **argv)
         line_report("devanagari", "\xe0\xa4\xa8\xe0\xa4\xae\xe0\xa4\xb8\xe0\xa5\x8d\xe0\xa4\xa4\xe0\xa5\x87 \xe0\xa4\xb9\xe0\xa4\xbf\xe0\xa4\x82\xe0\xa4\xa6\xe0\xa5\x80", d, NULL);
     } else if (!strcmp(sec, "frame")) frames();
     else if (!strcmp(sec, "system")) system_report();
+    else if (!strcmp(sec, "extra")) extra_report();
     else return 2;
     return 0;
 }

@@ -97,6 +97,7 @@ CTFontRef ct_font_new(ct_face *face, CGFloat size, const CGAffineTransform *m, C
     hb_font_set_scale(f->hb, f->upem * CT_UNIT, f->upem * CT_UNIT);
     set_variations(f);
     metrics(f);
+    ct_text_style_metrics(f);
     return f;
 }
 void ct_font_fin(void *o)
