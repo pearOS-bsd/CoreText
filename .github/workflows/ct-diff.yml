@@ -1,0 +1,22 @@
+name: coretext-diff
+# The same test program runs against Apple's CoreText (the macOS runner's) and against ours, on the same font files.
+on:
+  push:
+    paths: ['src/**', 'test/**', 'tools/**', 'upstream/harfbuzz/**', 'Makefile', '.github/workflows/ct-diff.yml']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: pearOS-bsd/fonts, path: pearfonts }
+      - run: sh tools/diff-run.sh "$PWD/pearfonts/upstream"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'ct-diff-${{ matrix.os }}', path: build/diff }

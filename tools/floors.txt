@@ -1,0 +1,5 @@
+font 94
+line 80
+rtl 63
+frame 98
+system 85
