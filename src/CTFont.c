@@ -98,6 +98,10 @@ CTFontRef ct_font_new(ct_face *face, CGFloat size, const CGAffineTransform *m, C
     set_variations(f);
     metrics(f);
     ct_text_style_metrics(f);
+    CGPoint o;
+    CGFloat k = ct_font_image_scale(f, &o);      /* the emoji font's line grows with its pictures */
+    f->ascent *= k;
+    f->descent *= k;
     return f;
 }
 void ct_font_fin(void *o)
