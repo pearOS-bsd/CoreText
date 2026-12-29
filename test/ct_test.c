@@ -285,6 +285,9 @@ int main(int argc, char **argv)
         line_report("nl", "one\n", f, NULL);
         line_report("combining", "e\xcc\x81 a\xcc\x8a x\xcc\x81y", f, NULL);
         line_report("empty", "", f, NULL);
+        line_report("para", "Second paragraph: ", f, NULL);
+        line_report("quick", "The quick brown f", f, NULL);
+        line_report("words", "well-known hyphen-ated words and supercalifragilisticexpialidocious,", f, NULL);
         double k = 2;
         CFNumberRef n = CFNumberCreate(NULL, kCFNumberDoubleType, &k);
         CFDictionaryRef d = one(kCTKernAttributeName, n);

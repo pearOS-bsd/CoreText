@@ -115,6 +115,7 @@ struct __CTLine {
     CFIndex glyph_count;
 };
 CTLineRef ct_line_make(CFAttributedStringRef s, CFRange r);
+CTLineRef ct_line_broken(CFAttributedStringRef s, CFRange r);   /* a line of a typesetter */
 
 struct __CTTypesetter {
     ct_cfbase base;

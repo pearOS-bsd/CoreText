@@ -462,17 +462,14 @@ CTFontRef ct_font_fallback(CTFontRef font, hb_codepoint_t c)
         {0x0e00, 0x0e7f, "Thonburi"}, {0x3040, 0x30ff, "HiraginoSans-W3"}, {0xac00, 0xd7af, "AppleSDGothicNeo-Regular"}, {0x3000, 0x9fff, "PingFangSC-Regular"},
         {0x1f300, 0x1faff, "AppleColorEmoji"}, {0x2700, 0x27bf, "ZapfDingbatsITC"}, {0x2000, 0x2bff, "AppleSymbols"}, {0x1d400, 0x1d7ff, "STIXTwoMath-Regular"},
     };
-    ct_face *f = NULL;
+    ct_face *f = NULL, *l = last_resort();
+    if (l && ct_face_has(l, c)) f = l;
     for (unsigned i = 0; i < sizeof pref / sizeof pref[0] && !f; i++) {
         if (c < pref[i].lo || c > pref[i].hi) continue;
         CFStringRef n = CFStringCreateWithCString(NULL, pref[i].name, kCFStringEncodingUTF8);
         ct_face *x = ct_face_by_name(n);
         CFRelease(n);
         if (x && ct_face_has(x, c)) f = x;
-    }
-    if (!f) {
-        ct_face *l = last_resort();
-        if (l && ct_face_has(l, c)) f = l;
     }
     if (!f) {
         CFArrayRef a = ct_faces_all();

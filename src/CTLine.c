@@ -81,7 +81,7 @@ static void shape(seg *s, const UniChar *text, CFIndex length, hb_script_t scrip
     char tag[32];
     if (lang && CFStringGetCString(lang, tag, sizeof tag, kCFStringEncodingASCII)) hb_buffer_set_language(b, hb_language_from_string(tag, -1));
     else hb_buffer_set_language(b, hb_language_from_string("en", -1));
-    hb_buffer_set_cluster_level(b, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS);
+    hb_buffer_set_cluster_level(b, HB_BUFFER_CLUSTER_LEVEL_CHARACTERS);
     hb_feature_t feat[40];
     unsigned nf = 0;
     ct_features_from_attributes(f->attrs, feat, &nf, 32);
@@ -555,6 +555,38 @@ CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncati
     return l;
 }
 
+/* A line that ends inside a word keeps the paragraph's shaping there (Apple cuts the glyphs of the typesetter's
+ * run: the last letter stays kerned with the one after the break).  Left-to-right text only. */
+CTLineRef ct_line_broken(CFAttributedStringRef str, CFRange r)
+{
+    CFStringRef s = CFAttributedStringGetString(str);
+    CFIndex length = CFStringGetLength(s), hi = r.location + r.length;
+    CFCharacterSetRef ws = CFCharacterSetGetPredefined(kCFCharacterSetWhitespaceAndNewline);
+    if (r.length <= 0 || hi >= length || CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, hi - 1))
+        || CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, hi)))
+        return ct_line_make(str, r);
+    /* the text up to the end of the word after the break is enough context */
+    CFIndex end = hi;
+    while (end < length && !CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, end))) end++;
+    CTLineRef wide = ct_line_make(str, CFRangeMake(r.location, end - r.location));
+    int boundary = 0, plain = !wide->rtl;
+    for (CFIndex i = 0; i < CFArrayGetCount(wide->runs); i++) {
+        CTRunRef run = CFArrayGetValueAtIndex(wide->runs, i);
+        if (run->status & (kCTRunStatusRightToLeft | kCTRunStatusNonMonotonic)) plain = 0;
+        for (CFIndex k = 0; k < run->count; k++) if (run->indices[k] == hi) boundary = 1;
+    }
+    if (!plain || !boundary) { CFRelease(wide); return ct_line_make(str, r); }
+    struct __CTLine *l = ct_new(CT_LINE, sizeof *l);
+    l->string = CFRetain(str);
+    l->runs = CFArrayCreateMutable(NULL, 0, &kCFTypeArrayCallBacks);
+    l->range = r;
+    double x = 0;
+    for (CFIndex i = 0; i < CFArrayGetCount(wide->runs); i++) take(l, slice(CFArrayGetValueAtIndex(wide->runs, i), r.location, hi, &x));
+    l->width = x;
+    CFRelease(wide);
+    return l;
+}
+
 CTLineRef CTLineCreateJustifiedLine(CTLineRef line, CGFloat justificationFactor, double justificationWidth)
 {
     if (!line) return NULL;
@@ -591,9 +623,9 @@ CTLineRef CTLineCreateJustifiedLine(CTLineRef line, CGFloat justificationFactor,
         for (CFIndex k = 0; k < run->count; k++) {
             run->positions[k].x += shift;
             CFIndex at = run->indices[k];
-            if (at >= end) continue;
             double add = 0;
-            if (CFStringGetCharacterAtIndex(s, at) == ' ') add = per_unit * (at + 1 < end && CFStringGetCharacterAtIndex(s, at + 1) == ' ' ? 2 : 1);
+            if (at >= end) add = -run->advances[k].width;   /* trailing white space hangs no more */
+            else if (CFStringGetCharacterAtIndex(s, at) == ' ') add = per_unit * (at + 1 < end && CFStringGetCharacterAtIndex(s, at + 1) == ' ' ? 2 : 1);
             else if (at != end - 1 && CFStringGetCharacterAtIndex(s, at + 1) != ' ') add = per_letter;
             run->advances[k].width += add;
             shift += add;

@@ -60,7 +60,7 @@ static CFIndex suggest(struct __CTTypesetter *t, CFIndex start, double width, in
     for (; i < para_end; i++) {
         w += t->widths[i];
         /* white space may hang past the margin */
-        if (w > width + 1e-6 && !CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, i))) break;
+        if (w > width + 1e-6 && (by_cluster || !CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, i)))) break;
     }
     if (i >= para_end) return para_end - start;
     /* unit i does not fit */
@@ -96,7 +96,13 @@ CFIndex CTTypesetterSuggestClusterBreakWithOffset(CTTypesetterRef t, CFIndex sta
     return suggest((struct __CTTypesetter *)t, startIndex, width, 1);
 }
 CFIndex CTTypesetterSuggestClusterBreak(CTTypesetterRef t, CFIndex startIndex, double width) { return suggest((struct __CTTypesetter *)t, startIndex, width, 1); }
-CTLineRef CTTypesetterCreateLineWithOffset(CTTypesetterRef t, CFRange stringRange, double offset) { return t ? ct_line_make(t->string, stringRange) : NULL; }
+CTLineRef CTTypesetterCreateLineWithOffset(CTTypesetterRef t, CFRange stringRange, double offset)
+{
+    if (!t) return NULL;
+    CFIndex length = ((const struct __CTTypesetter *)t)->length;
+    if (stringRange.length <= 0) stringRange.length = length - stringRange.location;
+    return ct_line_broken(t->string, stringRange);
+}
 CTLineRef CTTypesetterCreateLine(CTTypesetterRef t, CFRange stringRange) { return CTTypesetterCreateLineWithOffset(t, stringRange, 0); }
 
 /* ---- frames ---- */
@@ -161,13 +167,24 @@ static CFIndex layout(CTTypesetterRef ts, CFRange range, double width, double he
             len = suggest((struct __CTTypesetter *)ts, at, room, para.break_mode == kCTLineBreakByCharWrapping);
             if (at + len > end) len = end - at;
             if (len <= 0) break;
-            line = ct_line_make(str, CFRangeMake(at, len));
+            line = ct_line_broken(str, CFRangeMake(at, len));
         } else {
             CFIndex e = at;
             while (e < end && !is_break_char(CFStringGetCharacterAtIndex(s, e))) e++;
             if (e < end) e++;
             len = e - at;
             line = ct_line_make(str, CFRangeMake(at, len));
+            /* measured: Apple's framesetter keeps the whole paragraph when clipping and cuts it when truncating */
+            if (para.break_mode >= kCTLineBreakByTruncatingHead && line->width - line->trailing > room) {
+                CFDictionaryRef a = CFAttributedStringGetAttributes(str, at, NULL);
+                CFAttributedStringRef es = CFAttributedStringCreate(NULL, CFSTR("\u2026"), a);
+                CTLineRef tok = CTLineCreateWithAttributedString(es);
+                CTLineRef cut = CTLineCreateTruncatedLine(line, room, para.break_mode == kCTLineBreakByTruncatingHead ? kCTLineTruncationStart
+                                : para.break_mode == kCTLineBreakByTruncatingMiddle ? kCTLineTruncationMiddle : kCTLineTruncationEnd, tok);
+                CFRelease(tok);
+                CFRelease(es);
+                if (cut) { CFRelease(line); line = cut; }
+            }
         }
         double asc = floor(line->ascent + 0.5), desc = floor(line->descent + 0.5), lead = floor(line->leading + 0.5), h = asc + desc;
         if (para.line_height_multiple > 0) h *= para.line_height_multiple;
@@ -192,7 +209,7 @@ static CFIndex layout(CTTypesetterRef ts, CFRange range, double width, double he
         p[n].x = x;
         p[n].y = baseline;
         n++;
-        double w = indent + line->width - line->trailing;
+        double w = indent + line->width - line->trailing + (para.tail_indent < 0 ? -para.tail_indent : 0);
         if (w > widest) widest = w;
         y = baseline + desc;
         double spacing = para.line_spacing + para.spacing_adjust;
