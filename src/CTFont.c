@@ -500,3 +500,61 @@ CTFontRef CTFontCreateForString(CTFontRef currentFont, CFStringRef string, CFRan
 {
     return CTFontCreateForStringWithLanguage(currentFont, string, range, NULL);
 }
+
+CGFloat CTFontGetWeight(CTFontRef f)
+{
+    CFDictionaryRef t = f ? CTFontCopyTraits(f) : NULL;
+    double w = 0;
+    if (t) { CFNumberGetValue(CFDictionaryGetValue(t, kCTFontWeightTrait), kCFNumberDoubleType, &w); CFRelease(t); }
+    return w;
+}
+
+/* the CGFont of a font that is the only face of its file; CoreGraphics takes no face index */
+CGFontRef CTFontCopyGraphicsFont(CTFontRef f, CTFontDescriptorRef *attributes)
+{
+    if (attributes) *attributes = NULL;
+    if (!f) return NULL;
+    CGFontRef r = CGFontCreateWithFontName(f->face->ps);
+    if (!r) {
+        hb_blob_t *b = hb_face_reference_blob(f->face->face);
+        unsigned n;
+        const char *p = hb_blob_get_data(b, &n);
+        CFDataRef d = n ? CFDataCreate(NULL, (const UInt8 *)p, n) : NULL;
+        CGDataProviderRef pr = d ? CGDataProviderCreateWithCFData(d) : NULL;
+        if (pr) { r = CGFontCreateWithDataProvider(pr); CGDataProviderRelease(pr); }
+        if (d) CFRelease(d);
+        hb_blob_destroy(b);
+    }
+    return r;
+}
+CTFontRef CTFontCreateWithGraphicsFont(CGFontRef graphicsFont, CGFloat size, const CGAffineTransform *matrix, CTFontDescriptorRef attributes)
+{
+    if (!graphicsFont) return NULL;
+    CFStringRef n = CGFontCopyPostScriptName(graphicsFont);
+    ct_face *face = n ? ct_face_by_name(n) : NULL;
+    if (n) CFRelease(n);
+    return face ? ct_font_new(face, size, matrix, attributes ? attributes->attrs : NULL) : NULL;
+}
+
+CFArrayRef CTFontCopyDefaultCascadeListForLanguages(CTFontRef font, CFArrayRef languagePrefList)
+{
+    static const hb_codepoint_t sample[] = { 'A', 0x5d0, 0x627, 0x915, 0xe01, 0x3042, 0x4e00, 0xac00, 0x1f600, 0x2192, 0x2713 };
+    if (!font) return NULL;
+    CFMutableArrayRef a = CFArrayCreateMutable(NULL, 0, &kCFTypeArrayCallBacks);
+    ct_face *seen[12];
+    int n = 0;
+    for (unsigned i = 0; i < sizeof sample / sizeof sample[0]; i++) {
+        CTFontRef f = ct_font_fallback(font, sample[i]);
+        if (!f) continue;
+        int k = 0;
+        while (k < n && seen[k] != f->face) k++;
+        if (k == n) {
+            seen[n++] = f->face;
+            CTFontDescriptorRef d = CTFontCopyFontDescriptor(f);
+            CFArrayAppendValue(a, d);
+            CFRelease(d);
+        }
+        CFRelease(f);
+    }
+    return a;
+}

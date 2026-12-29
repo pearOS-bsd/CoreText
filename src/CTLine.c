@@ -707,3 +707,19 @@ void CTRunDraw(CTRunRef r, CGContextRef context, CFRange range)
     CGContextRestoreGState(context);
     free(p);
 }
+
+CTLineRef CTLineCreateWithString(CFStringRef string, CTFontRef font, CFDictionaryRef attributes)
+{
+    if (!string) return NULL;
+    CFMutableDictionaryRef d = attributes ? CFDictionaryCreateMutableCopy(NULL, 0, attributes)
+                                          : CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    if (font) CFDictionarySetValue(d, kCTFontAttributeName, font);
+    CFAttributedStringRef a = CFAttributedStringCreate(NULL, string, d);
+    CTLineRef l = CTLineCreateWithAttributedString(a);
+    CFRelease(a);
+    CFRelease(d);
+    return l;
+}
+bool CTLineIsRightToLeft(CTLineRef line) { return line && line->rtl; }
+CGRect CTLineGetDefaultBounds(CTLineRef line) { return CTLineGetBoundsWithOptions(line, 0); }
+CTFontRef CTRunGetFont(CTRunRef run) { return run ? run->font : NULL; }

@@ -2,7 +2,7 @@
 """macOS only: print src/CTConstants.c, the public CoreText constants with the values the system's library has.
 The names come from the SDK headers, the values are read at run time (dlsym), nothing is copied from Apple's files.
 usage: gen-constants.py > src/CTConstants.c.  BSD-2-Clause."""
-import glob, os, re, subprocess, tempfile
+import glob, os, re, subprocess, sys, tempfile
 
 sdk = subprocess.check_output(["xcrun", "--show-sdk-path"], text=True).strip()
 strings, floats, other = [], [], []
@@ -10,7 +10,14 @@ for f in sorted(glob.glob(sdk + "/System/Library/Frameworks/CoreText.framework/H
     t = re.sub(r"/\*.*?\*/|//[^\n]*", "", open(f, errors="replace").read(), flags=re.S)
     for m in re.finditer(r"(?:CT_EXPORT|extern)\s+(?:const\s+)?(CFStringRef|CGFloat|double|float|CFNotificationName)\s+(?:const\s+)?(?:_Nonnull\s+|_Nullable\s+)?(kCT\w+)", t):
         (strings if m.group(1) in ("CFStringRef", "CFNotificationName") else floats).append(m.group(2))
-strings = sorted(set(strings))
+# constants the Mac's programs import that the headers do not declare (argument: imports-rank.tsv)
+for line in open(sys.argv[1]) if len(sys.argv) > 1 else []:
+    n = line.split("\t")[0]
+    if n.startswith("kCTFontWeight") and not n.endswith(("Attribute", "Trait")):
+        floats.append(n)
+    elif n.startswith(("kCT",)) and re.search(r"(Category|TextStyle|Design|Attribute|Key|Name|Notification|Trait)", n):
+        strings.append(n)
+strings = sorted(set(strings) - set(floats))
 floats = sorted(set(floats))
 src = """#include <dlfcn.h>
 #include <CoreFoundation/CoreFoundation.h>
@@ -21,7 +28,7 @@ int main(void)
     void *h = dlopen("/System/Library/Frameworks/CoreText.framework/CoreText", RTLD_NOW);
 """
 for n in strings:
-    src += '    { CFStringRef *p = dlsym(h, "%s"); if (p) { char b[512]; CFStringGetCString(*p, b, sizeof b, kCFStringEncodingUTF8); printf("s %s %%s\\n", b); } }\n' % (n, n)
+    src += '    { CFStringRef *p = dlsym(h, "%s"); if (p && *p && CFGetTypeID(*p) == CFStringGetTypeID()) { char b[512]; CFStringGetCString(*p, b, sizeof b, kCFStringEncodingUTF8); printf("s %s %%s\\n", b); } }\n' % (n, n)
 for n in floats:
     src += '    { CGFloat *p = dlsym(h, "%s"); if (p) printf("f %s %%.17g\\n", (double)*p); }\n' % (n, n)
 src += "    return 0;\n}\n"

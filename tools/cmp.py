@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Compare the two outputs of test/ct_test.c line by line.  usage: cmp.py apple.txt ours.txt [name] [--show N] [--tol T]
-Lines are aligned by difflib; numbers may differ by T (default 0.002).  Exit status 0 always; the counts are printed.
+Lines are aligned by difflib; numbers may differ by T (default 0.002).  The counts are printed; with --min P the exit
+status is 1 when fewer than P percent of the lines are equal.
 BSD-2-Clause."""
 import difflib, re, sys
 
 args = sys.argv[1:]
-show, tol = 0, 0.002
+show, tol, floor = 0, 0.002, 0
+if "--min" in args:
+    i = args.index("--min"); floor = float(args[i + 1]); del args[i:i + 2]
 if "--show" in args:
     i = args.index("--show"); show = int(args[i + 1]); del args[i:i + 2]
 if "--tol" in args:
@@ -44,3 +47,4 @@ print("%s: %d/%d lines equal" % (args[2] if len(args) > 2 else args[0], same, to
 for i, x, y in diffs[:show]:
     head = next((a[k] for k in range(min(i, len(a) - 1), -1, -1) if a[k].startswith("##")), "")
     print("  [%s] apple: %s\n  [%s]  ours: %s" % (head[3:], x, " " * len(head[3:]), y))
+sys.exit(1 if 100 * same < floor * total else 0)

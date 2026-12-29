@@ -402,3 +402,11 @@ static CFArrayRef names(int family)
 }
 CFArrayRef CTFontManagerCopyAvailableFontFamilyNames(void) { return names(1); }
 CFArrayRef CTFontManagerCopyAvailablePostScriptNames(void) { return names(0); }
+
+CTFontDescriptorRef CTFontDescriptorCreateWithAttributesAndOptions(CFDictionaryRef attributes, CFOptionFlags options) { return ct_desc_new(attributes, NULL); }
+
+CTFontSymbolicTraits CTFontDescriptorGetSymbolicTraits(CTFontDescriptorRef descriptor)
+{
+    ct_face *f = ct_desc_resolve(descriptor);
+    return f ? (CTFontSymbolicTraits)traits_of(f) : 0;
+}
