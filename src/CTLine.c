@@ -24,7 +24,7 @@ void ct_run_fin(void *o)
     struct __CTRun *r = o;
     if (r->font) CFRelease(r->font);
     if (r->attrs) CFRelease(r->attrs);
-    free(r->glyphs); free(r->positions); free(r->advances); free(r->indices); free(r->kern);
+    free(r->glyphs); free(r->positions); free(r->advances); free(r->indices); free(r->kern); free(r->shift);
 }
 
 /* ---- shaping ---- */
@@ -106,7 +106,7 @@ static void shape(seg *s, const UniChar *text, CFIndex length, hb_script_t scrip
         g->index = info[i].cluster;
         g->x = pos[i].x_offset * f->scale;
         g->y = pos[i].y_offset * f->scale;
-        g->adv = pos[i].x_advance * f->scale + (isnan(kern) ? 0 : kern) + tracking;
+        g->adv = ct_font_advance_units(f, g->g, pos[i].x_advance) * f->scale + (isnan(kern) ? 0 : kern) + tracking;
         UniChar c = text[info[i].cluster];
         if (is_break_char(c) || c == '\t') {
             hb_codepoint_t sp = 0;
@@ -210,6 +210,7 @@ static void add_run(struct __CTLine *l, seg **s, CFIndex count, double *x, const
     double base_offset = number(first->attrs, kCTBaselineOffsetAttributeName, 0);
     CTRunDelegateRef deleg = first->attrs ? (CTRunDelegateRef)CFDictionaryGetValue(first->attrs, kCTRunDelegateAttributeName) : NULL;
     r->kern = calloc(n + 1, sizeof *r->kern);
+    r->shift = calloc(n + 1, sizeof *r->shift);
     CFIndex out = 0;
     double start_x = *x;
     for (CFIndex k = 0; k < count; k++) {
@@ -231,6 +232,9 @@ static void add_run(struct __CTLine *l, seg **s, CFIndex count, double *x, const
             } else if (!deleg && !is_break_char(c)) r->kern[out] = adv - ct_font_advance(first->font, g->g);
             r->glyphs[out] = g->g;
             r->indices[out] = g->index;
+            r->shift[out] = g->x;
+            /* a private bit of Apple's: OpenType positioning moved a glyph off the pen */
+            if ((g->x != 0 || g->y != 0) && hb_ot_layout_has_positioning(hb_font_get_face(first->font->hb))) r->status |= 1 << 4;
             r->positions[out] = CGPointMake(*x + g->x, g->y + base_offset);
             *x += adv;
         }
@@ -409,9 +413,12 @@ double CTLineGetOffsetForStringIndex(CTLineRef l, CFIndex index, CGFloat *second
             for (CFIndex k = 0; k < r->count; k++) {
                 CFIndex c = r->indices[k];
                 if (c > index && c < next) next = c;
-                double at = r->positions[k].x - (k ? r->kern[k - 1] / 2 : 0);
-                if (c <= index && c > best) { best = c; bx = at; bw = r->advances[k].width; brtl = (r->status & kCTRunStatusRightToLeft) != 0; }
-                else if (c == best && c >= 0) { if (at < bx) bx = at; bw += r->advances[k].width; }
+                int back = (r->status & kCTRunStatusRightToLeft) != 0;
+                /* half of a kern belongs to each side of it; right to left, the edges are the pen's */
+                double at = back ? r->positions[k].x - r->shift[k] : r->positions[k].x - (k ? r->kern[k - 1] / 2 : 0);
+                double wide = back ? ct_font_advance(r->font, r->glyphs[k]) + r->kern[k] / 2 : r->advances[k].width;
+                if (c <= index && c > best) { best = c; bx = at; bw = wide; brtl = back; }
+                else if (c == best && c >= 0) { if (at < bx) bx = at; bw += wide; }
             }
         }
         if (index >= l->range.location + l->range.length) off = l->rtl ? 0 : l->width;
@@ -459,6 +466,7 @@ static struct __CTRun *slice(CTRunRef r, CFIndex lo, CFIndex hi, double *x)
     o->advances = calloc(n, sizeof *o->advances);
     o->indices = calloc(n, sizeof *o->indices);
     o->kern = calloc(n, sizeof *o->kern);
+    o->shift = calloc(n, sizeof *o->shift);
     o->font = (CTFontRef)CFRetain(r->font);
     o->attrs = CFRetain(r->attrs);
     o->status = r->status;
@@ -471,6 +479,7 @@ static struct __CTRun *slice(CTRunRef r, CFIndex lo, CFIndex hi, double *x)
         o->indices[k] = r->indices[i];
         o->advances[k] = r->advances[i];
         o->kern[k] = r->kern[i];
+        o->shift[k] = r->shift[i];
         o->positions[k] = CGPointMake(*x, r->positions[i].y);
         *x += r->advances[i].width;
         k++;
@@ -552,6 +561,7 @@ CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncati
                 if (!t) continue;
                 for (CFIndex k = 0; k < t->count; k++) t->indices[k] = head;
                 t->range = CFRangeMake(head, cut);
+                if (line->rtl && type != kCTLineTruncationMiddle) t->status |= kCTRunStatusRightToLeft;
                 take(l, t);
             }
             placed = 1;

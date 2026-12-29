@@ -97,6 +97,11 @@ CTFontRef ct_font_new(ct_face *face, CGFloat size, const CGAffineTransform *m, C
     hb_font_set_scale(f->hb, f->upem * CT_UNIT, f->upem * CT_UNIT);
     set_variations(f);
     metrics(f);
+    ct_text_style_metrics(f);
+    CGPoint o;
+    CGFloat k = ct_font_image_scale(f, &o);      /* the emoji font's line grows with its pictures */
+    f->ascent *= k;
+    f->descent *= k;
     return f;
 }
 void ct_font_fin(void *o)
@@ -349,7 +354,8 @@ CFStringRef CTFontCopyNameForGlyph(CTFontRef f, CGGlyph glyph)
     return CFStringCreateWithCString(NULL, s, kCFStringEncodingUTF8);
 }
 
-double ct_font_advance(CTFontRef f, CGGlyph g) { return hb_font_get_glyph_h_advance(f->hb, g) * f->scale; }
+int ct_font_advance_units(CTFontRef, CGGlyph, int);
+double ct_font_advance(CTFontRef f, CGGlyph g) { return ct_font_advance_units(f, g, hb_font_get_glyph_h_advance(f->hb, g)) * f->scale; }
 
 double CTFontGetAdvancesForGlyphs(CTFontRef f, CTFontOrientation orientation, const CGGlyph *glyphs, CGSize *advances, CFIndex count)
 {
@@ -372,6 +378,11 @@ CGRect CTFontGetBoundingRectsForGlyphs(CTFontRef f, CTFontOrientation orientatio
         CGRect r = CGRectZero;
         if (hb_font_get_glyph_extents(f->hb, glyphs[i], &e))
             r = CGRectMake(e.x_bearing * f->scale, (e.y_bearing + e.height) * f->scale, e.width * f->scale, -e.height * f->scale);
+        if (r.size.width != 0 && f->face->color) {
+            CGPoint o;
+            CGFloat k = ct_font_image_scale(f, &o);
+            r = CGRectMake(o.x + r.origin.x * k, o.y + r.origin.y * k, r.size.width * k, r.size.height * k);
+        }
         if (!CGAffineTransformIsIdentity(f->matrix) && r.size.width != 0) r = CGRectApplyAffineTransform(r, f->matrix);
         if (boundingRects) boundingRects[i] = r;
         if (r.size.width > 0 && r.size.height > 0) all = CGRectUnion(all, r);
@@ -417,6 +428,38 @@ static void make_funcs(void)
     hb_draw_funcs_set_close_path_func(funcs, cl, NULL, NULL);
 }
 
+/* Apple's emoji are not drawn at the font's size: below 24 points the pictures are larger than the em, set a little
+ * to the right and below the baseline, and the advance is a whole number of points (measured on macOS 26.7.2 at the
+ * sizes 1..30).  Returns 0 for any other font. */
+static int emoji_metrics(CGFloat size, double *image, double *advance, double *x, double *y)
+{
+    static const double adv[] = { 0, 1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 22, 23, 23, 23, 24, 24, 25, 26, 26 };
+    static const double left[] = { 0, .003, .013, .028, .050, .078, .113, .153, .200, .259, .288, .316, .345, .374, .402, .431, .460,
+                                   .441, .420, .409, .385, .360, .345, .294, .252, .213, .156, .108, .056, 0 };
+    *image = size <= 16 ? 1.25 * size : size <= 24 ? size / 2 + 12 : size;
+    *y = size <= 16 ? -size / 4 : size <= 24 ? size / 8 - 6 : -size / 8;
+    int i = size < 29 ? (int)size : 29;
+    double t = size < 29 ? size - i : 0;
+    *x = size < 29 ? left[i] + (left[i + 1] - left[i]) * t : 0;
+    *advance = size >= 26 ? size : floor(adv[(int)size] + (adv[(int)size + 1] - adv[(int)size]) * (size - (int)size) + 0.01);
+    return 1;
+}
+static int is_emoji(const struct __CTFont *f) { return f->face->color && CFStringHasSuffix(f->face->ps, CFSTR("AppleColorEmoji")); }
+CGFloat ct_font_image_scale(CTFontRef f, CGPoint *origin)
+{
+    double image, advance, x, y;
+    *origin = CGPointZero;
+    if (!is_emoji(f) || !emoji_metrics(f->size, &image, &advance, &x, &y)) return 1;
+    *origin = CGPointMake(x, y);
+    return image / f->size;
+}
+/* the advance in units of the hb font: the emoji font's own for every other font */
+int ct_font_advance_units(CTFontRef f, CGGlyph g, int units)
+{
+    double image, advance, x, y;
+    if (!is_emoji(f) || units != (int)(f->upem * CT_UNIT) || !emoji_metrics(f->size, &image, &advance, &x, &y)) return units;
+    return (int)lrint(advance / f->scale);
+}
 CGPathRef CTFontCreatePathForGlyph(CTFontRef f, CGGlyph glyph, const CGAffineTransform *matrix)
 {
     if (!f) return NULL;
@@ -430,13 +473,110 @@ CGPathRef CTFontCreatePathForGlyph(CTFontRef f, CGGlyph glyph, const CGAffineTra
 }
 
 /* positions are in text space: the context's text matrix places them, as CGContextShowGlyphsAtPositions does */
+/* Glyphs are rasterised by CoreGraphics itself where it can: the same smoothing and weight as any Mac text, which
+ * filled outlines do not have.  The CGFont is made once per face; a face in a collection is rebuilt as a font of
+ * its own, since CoreGraphics takes no face index. */
+static CGFontRef face_graphics_font(ct_face *face)
+{
+    static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+    static struct { ct_face *face; CGFontRef font; } *made;
+    static unsigned count, room;
+    pthread_mutex_lock(&lock);
+    for (unsigned i = 0; i < count; i++)
+        if (made[i].face == face) { CGFontRef r = made[i].font; pthread_mutex_unlock(&lock); return r; }
+    hb_blob_t *b = hb_face_reference_blob(face->face);
+    unsigned n;
+    const char *bytes = hb_blob_get_data(b, &n);
+    if (n < 4 || !memcmp(bytes, "ttcf", 4)) {
+        hb_face_t *one = hb_face_builder_create();
+        hb_tag_t tags[128];
+        unsigned total = 128;
+        hb_face_get_table_tags(face->face, 0, &total, tags);
+        for (unsigned i = 0; i < total && i < 128; i++) {
+            hb_blob_t *t = hb_face_reference_table(face->face, tags[i]);
+            hb_face_builder_add_table(one, tags[i], t);
+            hb_blob_destroy(t);
+        }
+        hb_blob_destroy(b);
+        b = hb_face_reference_blob(one);
+        hb_face_destroy(one);
+        bytes = hb_blob_get_data(b, &n);
+    }
+    CGFontRef r = NULL;
+    if (n) {
+        CFDataRef d = CFDataCreate(NULL, (const UInt8 *)bytes, n);
+        CGDataProviderRef pr = CGDataProviderCreateWithCFData(d);
+        r = CGFontCreateWithDataProvider(pr);
+        CGDataProviderRelease(pr);
+        CFRelease(d);
+    }
+    hb_blob_destroy(b);
+    if (count == room) made = realloc(made, sizeof *made * (room = room ? room * 2 : 16));
+    made[count].face = face;
+    made[count++].font = r;
+    pthread_mutex_unlock(&lock);
+    return r;
+}
+
+/* the CGFont at the font's variation, retained */
+static CGFontRef drawing_font(CTFontRef f)
+{
+    CGFontRef base = face_graphics_font(f->face);
+    if (!base) return NULL;
+    CFArrayRef axes = hb_ot_var_has_data(f->face->face) ? CGFontCopyVariationAxes(base) : NULL;
+    if (!axes) return CGFontRetain(base);
+    CFMutableDictionaryRef d = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    unsigned n;
+    const float *v = hb_font_get_var_coords_design(f->hb, &n);
+    for (CFIndex i = 0; i < CFArrayGetCount(axes) && i < n; i++) {
+        CFStringRef name = CFDictionaryGetValue(CFArrayGetValueAtIndex(axes, i), kCGFontVariationAxisName);
+        double x = v[i];
+        CFNumberRef num = CFNumberCreate(NULL, kCFNumberDoubleType, &x);
+        if (name) CFDictionarySetValue(d, name, num);
+        CFRelease(num);
+    }
+    CGFontRef r = CGFontCreateCopyWithVariations(base, d);
+    CFRelease(d);
+    CFRelease(axes);
+    return r ? r : CGFontRetain(base);
+}
+
+static int draw_with_graphics(CTFontRef f, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx)
+{
+    if (f->face->color || !count) return 0;
+    CGFontRef cg = drawing_font(f);
+    if (!cg) return 0;
+    CGPoint *p = malloc(count * sizeof *p);
+    CGAffineTransform back = CGAffineTransformInvert(f->matrix), text = CGContextGetTextMatrix(ctx);
+    for (size_t i = 0; i < count; i++) p[i] = CGPointApplyAffineTransform(positions[i], back);
+    CGContextSaveGState(ctx);
+    CGContextConcatCTM(ctx, text);
+    CGContextSetTextMatrix(ctx, f->matrix);
+    CGContextSetFont(ctx, cg);
+    CGContextSetFontSize(ctx, f->size);
+    CGContextShowGlyphsAtPositions(ctx, glyphs, p, count);
+    CGContextRestoreGState(ctx);
+    CGContextSetTextMatrix(ctx, text);
+    CGFontRelease(cg);
+    free(p);
+    return 1;
+}
+
 void ct_font_draw(CTFontRef f, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx)
 {
+    if (f && ctx && draw_with_graphics(f, glyphs, positions, count, ctx)) return;
     if (!f || !ctx) return;
     CGContextSaveGState(ctx);
     CGContextConcatCTM(ctx, CGContextGetTextMatrix(ctx));
     CGContextBeginPath(ctx);
     for (size_t i = 0; i < count; i++) {
+        if (f->face->color) {
+            /* colour glyphs are painted one by one, between the outlines */
+            CGContextFillPath(ctx);
+            CGPoint o = CGPointZero;
+            CGFloat k = ct_font_image_scale(f, &o);
+            if (ct_font_draw_color(f, glyphs[i], CGPointMake(positions[i].x + o.x, positions[i].y + o.y), k, ctx)) continue;
+        }
         CGAffineTransform t = CGAffineTransformMakeTranslation(positions[i].x, positions[i].y);
         CGPathRef p = CTFontCreatePathForGlyph(f, glyphs[i], &t);
         if (p) { CGContextAddPath(ctx, p); CGPathRelease(p); }
