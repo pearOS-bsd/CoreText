@@ -45,6 +45,27 @@ static int weight_class(double t)
     return best;
 }
 
+/* OS/2 sFamilyClass; fonts that leave it 0: by PANOSE, then by the families macOS knows without either */
+static int family_class(const ct_face *f)
+{
+    if (f->family_class) return f->family_class;
+    hb_blob_t *b = hb_face_reference_table(f->face, HB_TAG('O', 'S', '/', '2'));
+    unsigned n;
+    const uint8_t *t = (const uint8_t *)hb_blob_get_data(b, &n);
+    int family = n > 33 ? t[32] : 0, serif = n > 33 ? t[33] : 0;
+    hb_blob_destroy(b);
+    if (family == 2 && serif >= 11) return 8;
+    static const struct { const char *name; int cls; } known[] = { {"Helvetica", 8}, {"Times", 1}, {"Palatino", 1}, {"Courier", 5},
+        {"Didot", 3}, {"Monaco", 8}, {"Optima", 8} };
+    for (unsigned i = 0; i < sizeof known / sizeof known[0]; i++) {
+        CFStringRef k = CFStringCreateWithCString(NULL, known[i].name, kCFStringEncodingUTF8);
+        bool is = CFStringHasPrefix(f->family, k);
+        CFRelease(k);
+        if (is) return known[i].cls;
+    }
+    return 0;
+}
+
 static uint32_t traits_of(const ct_face *f)
 {
     uint32_t t = 0;
@@ -52,10 +73,10 @@ static uint32_t traits_of(const ct_face *f)
     if (f->bold) t |= kCTFontBoldTrait;
     if (f->width_class > 5) t |= kCTFontExpandedTrait;
     if (f->width_class < 5) t |= kCTFontCondensedTrait;
-    if (f->mono) t |= kCTFontMonoSpaceTrait;
+    if (f->mono || CFStringHasPrefix(f->family, CFSTR("Courier")) || CFEqual(f->family, CFSTR("Monaco"))) t |= kCTFontMonoSpaceTrait;
     if (f->color) t |= kCTFontColorGlyphsTrait;
     static const uint8_t map[16] = { 0, 1, 2, 3, 4, 5, 0, 7, 8, 9, 10, 0, 12, 0, 0, 0 };
-    t |= (uint32_t)map[(f->family_class >> 4) & 15] << kCTFontClassMaskShift;
+    t |= (uint32_t)map[family_class(f) & 15] << kCTFontClassMaskShift;
     return t;
 }
 

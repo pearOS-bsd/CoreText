@@ -104,6 +104,7 @@ struct __CTRun {
     CGSize *advances;
     CFIndex *indices;
     double *kern;               /* advance minus the glyph's own advance */
+    double *shift;              /* how far shaping moved the glyph from the pen */
     CTRunStatus status;
     CGAffineTransform text_matrix;
 };

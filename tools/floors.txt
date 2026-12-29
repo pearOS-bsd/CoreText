@@ -1,6 +1,6 @@
 font 94
-line 80
-rtl 63
+line 81
+rtl 70
 frame 98
-system 85
+system 96
 extra 85
