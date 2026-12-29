@@ -473,8 +473,98 @@ CGPathRef CTFontCreatePathForGlyph(CTFontRef f, CGGlyph glyph, const CGAffineTra
 }
 
 /* positions are in text space: the context's text matrix places them, as CGContextShowGlyphsAtPositions does */
+/* Glyphs are rasterised by CoreGraphics itself where it can: the same smoothing and weight as any Mac text, which
+ * filled outlines do not have.  The CGFont is made once per face; a face in a collection is rebuilt as a font of
+ * its own, since CoreGraphics takes no face index. */
+static CGFontRef face_graphics_font(ct_face *face)
+{
+    static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+    static struct { ct_face *face; CGFontRef font; } *made;
+    static unsigned count, room;
+    pthread_mutex_lock(&lock);
+    for (unsigned i = 0; i < count; i++)
+        if (made[i].face == face) { CGFontRef r = made[i].font; pthread_mutex_unlock(&lock); return r; }
+    hb_blob_t *b = hb_face_reference_blob(face->face);
+    unsigned n;
+    const char *bytes = hb_blob_get_data(b, &n);
+    if (n < 4 || !memcmp(bytes, "ttcf", 4)) {
+        hb_face_t *one = hb_face_builder_create();
+        hb_tag_t tags[128];
+        unsigned total = 128;
+        hb_face_get_table_tags(face->face, 0, &total, tags);
+        for (unsigned i = 0; i < total && i < 128; i++) {
+            hb_blob_t *t = hb_face_reference_table(face->face, tags[i]);
+            hb_face_builder_add_table(one, tags[i], t);
+            hb_blob_destroy(t);
+        }
+        hb_blob_destroy(b);
+        b = hb_face_reference_blob(one);
+        hb_face_destroy(one);
+        bytes = hb_blob_get_data(b, &n);
+    }
+    CGFontRef r = NULL;
+    if (n) {
+        CFDataRef d = CFDataCreate(NULL, (const UInt8 *)bytes, n);
+        CGDataProviderRef pr = CGDataProviderCreateWithCFData(d);
+        r = CGFontCreateWithDataProvider(pr);
+        CGDataProviderRelease(pr);
+        CFRelease(d);
+    }
+    hb_blob_destroy(b);
+    if (count == room) made = realloc(made, sizeof *made * (room = room ? room * 2 : 16));
+    made[count].face = face;
+    made[count++].font = r;
+    pthread_mutex_unlock(&lock);
+    return r;
+}
+
+/* the CGFont at the font's variation, retained */
+static CGFontRef drawing_font(CTFontRef f)
+{
+    CGFontRef base = face_graphics_font(f->face);
+    if (!base) return NULL;
+    CFArrayRef axes = hb_ot_var_has_data(f->face->face) ? CGFontCopyVariationAxes(base) : NULL;
+    if (!axes) return CGFontRetain(base);
+    CFMutableDictionaryRef d = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    unsigned n;
+    const float *v = hb_font_get_var_coords_design(f->hb, &n);
+    for (CFIndex i = 0; i < CFArrayGetCount(axes) && i < n; i++) {
+        CFStringRef name = CFDictionaryGetValue(CFArrayGetValueAtIndex(axes, i), kCGFontVariationAxisName);
+        double x = v[i];
+        CFNumberRef num = CFNumberCreate(NULL, kCFNumberDoubleType, &x);
+        if (name) CFDictionarySetValue(d, name, num);
+        CFRelease(num);
+    }
+    CGFontRef r = CGFontCreateCopyWithVariations(base, d);
+    CFRelease(d);
+    CFRelease(axes);
+    return r ? r : CGFontRetain(base);
+}
+
+static int draw_with_graphics(CTFontRef f, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx)
+{
+    if (f->face->color || !count) return 0;
+    CGFontRef cg = drawing_font(f);
+    if (!cg) return 0;
+    CGPoint *p = malloc(count * sizeof *p);
+    CGAffineTransform back = CGAffineTransformInvert(f->matrix), text = CGContextGetTextMatrix(ctx);
+    for (size_t i = 0; i < count; i++) p[i] = CGPointApplyAffineTransform(positions[i], back);
+    CGContextSaveGState(ctx);
+    CGContextConcatCTM(ctx, text);
+    CGContextSetTextMatrix(ctx, f->matrix);
+    CGContextSetFont(ctx, cg);
+    CGContextSetFontSize(ctx, f->size);
+    CGContextShowGlyphsAtPositions(ctx, glyphs, p, count);
+    CGContextRestoreGState(ctx);
+    CGContextSetTextMatrix(ctx, text);
+    CGFontRelease(cg);
+    free(p);
+    return 1;
+}
+
 void ct_font_draw(CTFontRef f, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx)
 {
+    if (f && ctx && draw_with_graphics(f, glyphs, positions, count, ctx)) return;
     if (!f || !ctx) return;
     CGContextSaveGState(ctx);
     CGContextConcatCTM(ctx, CGContextGetTextMatrix(ctx));
