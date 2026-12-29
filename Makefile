@@ -28,7 +28,7 @@ $(OUT)/libpearCT.a: $(OBJS)
 # the framework under Apple's install name; nothing installs it yet
 $(OUT)/CoreText.framework: $(OBJS)
 	mkdir -p $@/Versions/A
-	$(CC) $(COMMON) -dynamiclib -install_name /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText \
+	$(CC) $(COMMON) -dynamiclib -Wl,-exported_symbol,_CT* -Wl,-exported_symbol,_kCT* -install_name /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText \
 	  -compatibility_version 1.0.0 -current_version 900.0.0 $(OBJS) $(LIBS) -o $@/Versions/A/CoreText
 	ln -sfh A $@/Versions/Current
 	ln -sfh Versions/Current/CoreText $@/CoreText
