@@ -519,6 +519,12 @@ CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncati
         CFRange c = CFStringGetRangeOfComposedCharactersAtIndex(s, tail - 1);
         double w = 0;
         for (CFIndex i = c.location; i < tail; i++) w += adv[i - from];
+        /* white space at the end of the line takes no room */
+        if (CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetWhitespaceAndNewline), CFStringGetCharacterAtIndex(s, c.location))) {
+            CFIndex e = tail;
+            while (e < to && CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetWhitespaceAndNewline), CFStringGetCharacterAtIndex(s, e))) e++;
+            if (e == to) w = 0;
+        }
         if (used + w > troom) break;
         used += w;
         tail = c.location;
@@ -599,6 +605,7 @@ CTLineRef CTLineCreateJustifiedLine(CTLineRef line, CGFloat justificationFactor,
      * but the last does; a stretch of more than half an em per space also opens the letters (approximate). */
     double units = 0;
     CFIndex letters = 0;
+    if (CFStringFindWithOptions(s, CFSTR("\t"), l->range, 0, NULL)) return r;    /* tab stops keep their places */
     for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) {
         CTRunRef run = CFArrayGetValueAtIndex(l->runs, i);
         for (CFIndex k = 0; k < run->count; k++) {
@@ -632,6 +639,7 @@ CTLineRef CTLineCreateJustifiedLine(CTLineRef line, CGFloat justificationFactor,
         }
     }
     l->width += shift;
+    l->trailing = 0;
     return r;
 }
 

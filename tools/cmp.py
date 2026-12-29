@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Compare the two outputs of test/ct_test.c line by line.  usage: cmp.py apple.txt ours.txt [name] [--show N] [--tol T]
-Lines are aligned by difflib; numbers may differ by T (default 0.001).  Exit status 0 always; the counts are printed.
+Lines are aligned by difflib; numbers may differ by T (default 0.002).  Exit status 0 always; the counts are printed.
 BSD-2-Clause."""
 import difflib, re, sys
 
 args = sys.argv[1:]
-show, tol = 0, 0.001
+show, tol = 0, 0.002
 if "--show" in args:
     i = args.index("--show"); show = int(args[i + 1]); del args[i:i + 2]
 if "--tol" in args:

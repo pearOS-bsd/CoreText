@@ -154,10 +154,10 @@ CTFontRef CTFontCreateUIFontForLanguage(CTFontUIFontType uiType, CGFloat size, C
 {
     static const struct { const char *name; float size; } ui[28] = {
         {"Helvetica", 12}, {"Menlo-Regular", 10}, {".SFNS-Regular", 13}, {".SFNS-Bold", 13}, {".SFNS-Regular", 11}, {".SFNS-Bold", 11},
-        {".SFNS-Regular", 9}, {".SFNS-Bold", 9}, {".SFNS-Regular", 9}, {".SFNS-Regular", 13}, {".SFNS-Regular", 10}, {".SFNS-Regular", 12},
-        {".SFNS-Regular", 13}, {".SFNS-Regular", 13}, {".Keyboard", 13}, {".SFNS-Bold", 13}, {".SFNS-Regular", 12}, {".SFNS-Regular", 12},
-        {".SFNS-Bold", 12}, {".SFNS-Regular", 10}, {".SFNS-Bold", 10}, {".SFNS-Regular", 12}, {".SFNS-Regular", 13}, {".SFNS-Regular", 11},
-        {".SFNS-Regular", 9}, {".SFNS-Regular", 11}, {".SFNS-Regular", 11}, {".SFNS-RegularItalic", 13},
+        {".SFNS-Regular", 9}, {".SFNS-Bold", 9}, {".SFNS-Regular", 12}, {".SFNS-Regular", 13}, {".SFNS-Regular", 10}, {".SFNS-Regular", 13},
+        {".SFNS-Regular", 13}, {".SFNS-Regular", 13}, {".Keyboard", 13}, {".SFNS-Bold", 13}, {".SFNS-Regular", 13}, {".SFNS-Regular", 11},
+        {".SFNS-Bold", 13}, {".SFNS-Regular", 9}, {".SFNS-Bold", 9}, {".SFNS-Regular", 11}, {".SFNS-Regular", 10}, {".SFNS-Regular", 13},
+        {".SFNS-Regular", 11}, {".SFNS-Regular", 11}, {".SFNS-Regular", 12}, {".SFNS-RegularItalic", 13},
     };
     if ((int)uiType < 0 || (int)uiType > 27) return NULL;
     CFStringRef n = CFStringCreateWithCString(NULL, ui[uiType].name, kCFStringEncodingUTF8);
@@ -165,6 +165,8 @@ CTFontRef CTFontCreateUIFontForLanguage(CTFontUIFontType uiType, CGFloat size, C
     CFRelease(n);
     struct __CTFont *r = (struct __CTFont *)ct_font_new(f ? f : last_resort(), size != 0 ? size : ui[uiType].size, NULL, NULL);
     if (r) r->ui_type = uiType;
+    /* the one type with a line gap of its own: 108.6 units of 2048 */
+    if (r && uiType == 15) r->leading = r->size * 108.6 / 2048;
     return r;
 }
 
