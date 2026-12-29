@@ -76,7 +76,9 @@ void ct_text_style_metrics(struct __CTFont *f);
 CTFontRef ct_font_fallback(CTFontRef font, hb_codepoint_t c);   /* retained; NULL when no font has it */
 double ct_font_advance(CTFontRef font, CGGlyph g);
 void ct_font_draw(CTFontRef font, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx);
-const CGPathElement *ct_dummy(void);
+CGFloat ct_font_image_scale(CTFontRef f, CGPoint *origin);
+int ct_font_advance_units(CTFontRef f, CGGlyph g, int units);
+int ct_font_draw_color(CTFontRef f, CGGlyph g, CGPoint at, CGFloat scale, CGContextRef c);
 
 /* paragraph settings */
 typedef struct {

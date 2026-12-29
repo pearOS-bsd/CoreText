@@ -308,6 +308,19 @@ static void extra_report(void)
         CTFontGetVerticalTranslationsForGlyphs(f, g, t, 4);
         for (int k = 0; k < 4; k++) printf("vert %.4f %.4f\n", N(t[k].width), N(t[k].height));
     }
+    printf("## extra emoji\n");
+    const double sizes[] = { 8, 12, 13, 17, 20, 24, 26, 48 };
+    for (int i = 0; i < 8; i++) {
+        CTFontRef f = CTFontCreateWithName(CFSTR("AppleColorEmoji"), sizes[i], NULL);
+        CGGlyph g[2];
+        CTFontGetGlyphsForCharacters(f, (const UniChar[]){ 0xd83d, 0xde00 }, g, 2);
+        CGSize a;
+        CTFontGetAdvancesForGlyphs(f, kCTFontOrientationHorizontal, g, &a, 1);
+        CTLineRef l = CTLineCreateWithAttributedString(astr("\xf0\x9f\x98\x80", f, NULL));
+        printf("emoji %.0f adv %.4f line %.4f asc %.4f\n", sizes[i], N(a.width), N(CTLineGetTypographicBounds(l, NULL, NULL, NULL)), N(CTFontGetAscent(f)));
+        CGRect r = CTFontGetBoundingRectsForGlyphs(f, kCTFontOrientationHorizontal, g, NULL, 1);
+        pr("emoji box", r);
+    }
     printf("## extra text styles\n");
     const CFStringRef styles[] = { kCTUIFontTextStyleBody, kCTUIFontTextStyleHeadline, kCTUIFontTextStyleTitle1, kCTUIFontTextStyleCaption2, kCTUIFontTextStyleShortBody };
     for (int i = 0; i < 5; i++) {

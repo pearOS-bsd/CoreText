@@ -350,7 +350,8 @@ CFStringRef CTFontCopyNameForGlyph(CTFontRef f, CGGlyph glyph)
     return CFStringCreateWithCString(NULL, s, kCFStringEncodingUTF8);
 }
 
-double ct_font_advance(CTFontRef f, CGGlyph g) { return hb_font_get_glyph_h_advance(f->hb, g) * f->scale; }
+int ct_font_advance_units(CTFontRef, CGGlyph, int);
+double ct_font_advance(CTFontRef f, CGGlyph g) { return ct_font_advance_units(f, g, hb_font_get_glyph_h_advance(f->hb, g)) * f->scale; }
 
 double CTFontGetAdvancesForGlyphs(CTFontRef f, CTFontOrientation orientation, const CGGlyph *glyphs, CGSize *advances, CFIndex count)
 {
@@ -373,6 +374,11 @@ CGRect CTFontGetBoundingRectsForGlyphs(CTFontRef f, CTFontOrientation orientatio
         CGRect r = CGRectZero;
         if (hb_font_get_glyph_extents(f->hb, glyphs[i], &e))
             r = CGRectMake(e.x_bearing * f->scale, (e.y_bearing + e.height) * f->scale, e.width * f->scale, -e.height * f->scale);
+        if (r.size.width != 0 && f->face->color) {
+            CGPoint o;
+            CGFloat k = ct_font_image_scale(f, &o);
+            r = CGRectMake(o.x + r.origin.x * k, o.y + r.origin.y * k, r.size.width * k, r.size.height * k);
+        }
         if (!CGAffineTransformIsIdentity(f->matrix) && r.size.width != 0) r = CGRectApplyAffineTransform(r, f->matrix);
         if (boundingRects) boundingRects[i] = r;
         if (r.size.width > 0 && r.size.height > 0) all = CGRectUnion(all, r);
@@ -418,6 +424,38 @@ static void make_funcs(void)
     hb_draw_funcs_set_close_path_func(funcs, cl, NULL, NULL);
 }
 
+/* Apple's emoji are not drawn at the font's size: below 24 points the pictures are larger than the em, set a little
+ * to the right and below the baseline, and the advance is a whole number of points (measured on macOS 26.7.2 at the
+ * sizes 1..30).  Returns 0 for any other font. */
+static int emoji_metrics(CGFloat size, double *image, double *advance, double *x, double *y)
+{
+    static const double adv[] = { 0, 1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 22, 23, 23, 23, 24, 24, 25, 26, 26 };
+    static const double left[] = { 0, .003, .013, .028, .050, .078, .113, .153, .200, .259, .288, .316, .345, .374, .402, .431, .460,
+                                   .441, .420, .409, .385, .360, .345, .294, .252, .213, .156, .108, .056, 0 };
+    *image = size <= 16 ? 1.25 * size : size <= 24 ? size / 2 + 12 : size;
+    *y = size <= 16 ? -size / 4 : size <= 24 ? size / 8 - 6 : -size / 8;
+    int i = size < 29 ? (int)size : 29;
+    double t = size < 29 ? size - i : 0;
+    *x = size < 29 ? left[i] + (left[i + 1] - left[i]) * t : 0;
+    *advance = size >= 26 ? size : floor(adv[(int)size] + (adv[(int)size + 1] - adv[(int)size]) * (size - (int)size) + 0.01);
+    return 1;
+}
+static int is_emoji(const struct __CTFont *f) { return f->face->color && CFStringHasSuffix(f->face->ps, CFSTR("AppleColorEmoji")); }
+CGFloat ct_font_image_scale(CTFontRef f, CGPoint *origin)
+{
+    double image, advance, x, y;
+    *origin = CGPointZero;
+    if (!is_emoji(f) || !emoji_metrics(f->size, &image, &advance, &x, &y)) return 1;
+    *origin = CGPointMake(x, y);
+    return image / f->size;
+}
+/* the advance in units of the hb font: the emoji font's own for every other font */
+int ct_font_advance_units(CTFontRef f, CGGlyph g, int units)
+{
+    double image, advance, x, y;
+    if (!is_emoji(f) || units != (int)(f->upem * CT_UNIT) || !emoji_metrics(f->size, &image, &advance, &x, &y)) return units;
+    return (int)lrint(advance / f->scale);
+}
 CGPathRef CTFontCreatePathForGlyph(CTFontRef f, CGGlyph glyph, const CGAffineTransform *matrix)
 {
     if (!f) return NULL;
@@ -438,6 +476,13 @@ void ct_font_draw(CTFontRef f, const CGGlyph *glyphs, const CGPoint *positions, 
     CGContextConcatCTM(ctx, CGContextGetTextMatrix(ctx));
     CGContextBeginPath(ctx);
     for (size_t i = 0; i < count; i++) {
+        if (f->face->color) {
+            /* colour glyphs are painted one by one, between the outlines */
+            CGContextFillPath(ctx);
+            CGPoint o = CGPointZero;
+            CGFloat k = ct_font_image_scale(f, &o);
+            if (ct_font_draw_color(f, glyphs[i], CGPointMake(positions[i].x + o.x, positions[i].y + o.y), k, ctx)) continue;
+        }
         CGAffineTransform t = CGAffineTransformMakeTranslation(positions[i].x, positions[i].y);
         CGPathRef p = CTFontCreatePathForGlyph(f, glyphs[i], &t);
         if (p) { CGContextAddPath(ctx, p); CGPathRelease(p); }

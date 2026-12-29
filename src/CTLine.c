@@ -106,7 +106,7 @@ static void shape(seg *s, const UniChar *text, CFIndex length, hb_script_t scrip
         g->index = info[i].cluster;
         g->x = pos[i].x_offset * f->scale;
         g->y = pos[i].y_offset * f->scale;
-        g->adv = pos[i].x_advance * f->scale + (isnan(kern) ? 0 : kern) + tracking;
+        g->adv = ct_font_advance_units(f, g->g, pos[i].x_advance) * f->scale + (isnan(kern) ? 0 : kern) + tracking;
         UniChar c = text[info[i].cluster];
         if (is_break_char(c) || c == '\t') {
             hb_codepoint_t sp = 0;
