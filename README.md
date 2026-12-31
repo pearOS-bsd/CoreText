@@ -30,14 +30,15 @@ number may differ by 0.002.  macOS 26.7.2, x86_64:
 
 | section | equal lines | what differs |
 |---|---|---|
-| font (OFL fonts, static and variable) | 363 / 380 | glyph boxes of the variable font by a few thousandths of a point |
-| line | 1177 / 1425 | justification that stretches a space past half an em (also with a ligature) |
-| rtl (Hebrew, Arabic, Devanagari) | 326 / 456 | **no kashida justification**, mark-dependent line bounds |
+| font (OFL fonts, static and variable) | 364 / 380 | glyph boxes of the variable font by half a font unit |
+| line | 1411 / 1423 | carets of a kerned pair with ligatures or kerning set by attribute, six single lines of truncation and carets |
+| rtl (Hebrew, Arabic, Devanagari) | 400 / 456 | **no kashida justification**, token placement and width in some mixed-direction cuts, Devanagari clusters |
 | frame | 134 / 134 | |
-| system (the Mac's fonts by name, 28 UI fonts) | 355 / 364 | Courier's cap and x height, Monaco widths, one status bit |
-| extra (line heights, text styles, outsets, axes, carets, emoji) | 124 / 144 | advance rounding of the variable font |
+| system (the Mac's fonts by name, 28 UI fonts) | 361 / 364 | widths of two of Apple's variable fonts, one status bit |
+| extra (line heights, text styles, outsets, axes, carets, emoji) | 143 / 144 | one vertical translation |
+| asking, objects, justify | all | |
 
-The two test programs also run on pearOS (live system with the Mac cache disk) with the same counts.
+The pearOS live system gave the same counts as macOS in earlier rounds; this round was run on macOS only.
 
 `tools/floors.txt` holds the percentages CI requires.
 

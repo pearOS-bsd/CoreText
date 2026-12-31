@@ -96,6 +96,7 @@ CTFontRef ct_font_new(ct_face *face, CGFloat size, const CGAffineTransform *m, C
     f->hb = hb_font_create(face->face);
     hb_font_set_scale(f->hb, f->upem * CT_UNIT, f->upem * CT_UNIT);
     set_variations(f);
+    f->hb = ct_variation_font(f->hb);
     metrics(f);
     ct_text_style_metrics(f);
     CGPoint o;
