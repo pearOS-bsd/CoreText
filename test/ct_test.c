@@ -1,6 +1,6 @@
 /* Differential test of CoreText: the same program, built against Apple's library and against ours, reads the same
  * font files and prints what the API answers; the two outputs are compared (tools/cmp.py).
- * usage: ct_test section FONTDIR     sections: font line rtl frame system extra
+ * usage: ct_test section FONTDIR     sections: font line rtl frame system extra asking objects justify
  * FONTDIR: the upstream/ directory of the pearOS fonts repository.  BSD-2-Clause. */
 #include <CoreText/CoreText.h>
 #include <CoreFoundation/CoreFoundation.h>
@@ -155,6 +155,25 @@ static void line_report(const char *tag, const char *text, CTFontRef f, CFDictio
     CFRelease(e);
     CFRelease(l);
     CFRelease(a);
+}
+
+static void justify_report(void)
+{
+    CTFontRef serif = load("source-serif-4/SourceSerif4-Regular.ttf", 18), big = load("source-serif-4/SourceSerif4-Regular.ttf", 36),
+              sans = load("inter/Inter-Regular.ttf", 13);
+    const struct { CTFontRef f; const char *text; double extra; } c[] = {
+        { serif, "xx xx xx", 2 }, { serif, "xx xx xx", 18 }, { serif, "xx xx xx", 30 }, { serif, "xx xx xx", 100 },
+        { serif, "xx xx xx", -5 }, { serif, "xx xx xx", -20 }, { big, "xx xx", 40 }, { big, "xx xx", 100 }, { sans, "xx xx", 40 },
+        { serif, "xx", 40 }, { serif, "x x", 40 }, { serif, "office fit", 20 }, { serif, "office fit", 100 }, { serif, "xx  xx", 40 },
+        { serif, " xx xx  ", 40 }, { serif, "a.b, c-d\te f", 40 }, { serif, "xx\xc2\xa0xx xx", 40 }, { serif, "x\xcc\x81y zz", 40 },
+    };
+    for (unsigned i = 0; i < sizeof c / sizeof c[0]; i++) {
+        CTLineRef l = CTLineCreateWithAttributedString(astr(c[i].text, c[i].f, NULL));
+        CTLineRef j = CTLineCreateJustifiedLine(l, 1, CTLineGetTypographicBounds(l, NULL, NULL, NULL) + c[i].extra);
+        printf("## justify %u %+.0f\n", i, c[i].extra);
+        if (j) { line_print(j); CFRelease(j); } else printf("null\n");
+        CFRelease(l);
+    }
 }
 
 static CFDictionaryRef one(CFStringRef k, CFTypeRef v)
@@ -504,6 +523,7 @@ int main(int argc, char **argv)
         line_report("mixed-rtl", "\xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d abc 123 \xd7\x90", h, NULL);
         line_report("devanagari", "\xe0\xa4\xa8\xe0\xa4\xae\xe0\xa4\xb8\xe0\xa5\x8d\xe0\xa4\xa4\xe0\xa5\x87 \xe0\xa4\xb9\xe0\xa4\xbf\xe0\xa4\x82\xe0\xa4\xa6\xe0\xa5\x80", d, NULL);
     } else if (!strcmp(sec, "frame")) frames();
+    else if (!strcmp(sec, "justify")) justify_report();
     else if (!strcmp(sec, "system")) system_report();
     else if (!strcmp(sec, "extra")) extra_report();
     else if (!strcmp(sec, "asking")) asking_report();

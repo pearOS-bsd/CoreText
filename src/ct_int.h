@@ -75,6 +75,7 @@ CTFontRef ct_font_default(void);
 void ct_text_style_metrics(struct __CTFont *f);
 CTFontRef ct_font_fallback(CTFontRef font, hb_codepoint_t c);   /* retained; NULL when no font has it */
 double ct_font_advance(CTFontRef font, CGGlyph g);
+hb_font_t *ct_variation_font(hb_font_t *font);      /* takes the reference */
 void ct_font_draw(CTFontRef font, const CGGlyph *glyphs, const CGPoint *positions, size_t count, CGContextRef ctx);
 CGFloat ct_font_image_scale(CTFontRef f, CGPoint *origin);
 int ct_font_advance_units(CTFontRef f, CGGlyph g, int units);
@@ -103,6 +104,7 @@ struct __CTRun {
     CGPoint *positions;         /* relative to the line's origin */
     CGSize *advances;
     CFIndex *indices;
+    double opened;              /* width justification gave its ligatures beyond their reported advances */
     double *kern;               /* advance minus the glyph's own advance */
     double *shift;              /* how far shaping moved the glyph from the pen */
     CTRunStatus status;

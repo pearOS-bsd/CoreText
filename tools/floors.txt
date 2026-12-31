@@ -1,8 +1,9 @@
-font 94
-line 81
-rtl 70
+font 95
+line 98
+rtl 86
 frame 98
-system 96
-extra 85
+system 98
+extra 98
 asking 100
 objects 100
+justify 100

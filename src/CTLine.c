@@ -89,7 +89,7 @@ static void shape(seg *s, const UniChar *text, CFIndex length, hb_script_t scrip
     if (kern == 0) feat[nf++] = (hb_feature_t){ HB_TAG('k', 'e', 'r', 'n'), 0, 0, (unsigned)-1 };
     double tracking = number(s->attrs, kCTTrackingAttributeName, 0);
     double lig = number(s->attrs, kCTLigatureAttributeName, 1);
-    if (lig == 0 || tracking != 0 || (!isnan(kern) && kern != 0)) {
+    if (lig == 0 || tracking != 0) {      /* a kern value of its own keeps the ligatures */
         feat[nf++] = (hb_feature_t){ HB_TAG('l', 'i', 'g', 'a'), 0, 0, (unsigned)-1 };
         feat[nf++] = (hb_feature_t){ HB_TAG('c', 'l', 'i', 'g'), 0, 0, (unsigned)-1 };
     }
@@ -382,6 +382,7 @@ CGRect CTLineGetImageBounds(CTLineRef l, CGContextRef context)
     if (!l) return CGRectNull;
     CGRect all = CGRectNull;
     for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) all = CGRectUnion(all, run_image_bounds(CFArrayGetValueAtIndex(l->runs, i), CFRangeMake(0, 0)));
+    if (!l->glyph_count) return CGRectZero;
     if (context && !CGRectIsNull(all)) {
         CGPoint p = CGContextGetTextPosition(context);
         all = CGRectOffset(all, p.x, p.y);
@@ -415,7 +416,9 @@ double CTLineGetOffsetForStringIndex(CTLineRef l, CFIndex index, CGFloat *second
                 if (c > index && c < next) next = c;
                 int back = (r->status & kCTRunStatusRightToLeft) != 0;
                 /* half of a kern belongs to each side of it; right to left, the edges are the pen's */
-                double at = back ? r->positions[k].x - r->shift[k] : r->positions[k].x - (k ? r->kern[k - 1] / 2 : 0);
+                /* left to right: half way between the end of the previous glyph's own advance and this glyph */
+                double at = back ? r->positions[k].x - r->shift[k] : r->positions[k].x;
+                if (!back && k && r->kern[k - 1] != 0) at = (at + r->positions[k - 1].x + ct_font_advance(r->font, r->glyphs[k - 1])) / 2;
                 double wide = back ? ct_font_advance(r->font, r->glyphs[k]) + r->kern[k] / 2 : r->advances[k].width;
                 if (c <= index && c > best) { best = c; bx = at; bw = wide; brtl = back; }
                 else if (c == best && c >= 0) { if (at < bx) bx = at; bw += wide; }
@@ -423,7 +426,15 @@ double CTLineGetOffsetForStringIndex(CTLineRef l, CFIndex index, CGFloat *second
         }
         if (index >= l->range.location + l->range.length) off = l->rtl ? 0 : l->width;
         else if (best >= 0) {
-            double part = next > best ? (double)(index - best) / (next - best) : 0;
+            CFStringRef str = CFAttributedStringGetString(l->string);
+            CFIndex before = 0, all = 0;
+            for (CFIndex i = best; i < next;) {
+                CFRange c = CFStringGetRangeOfComposedCharactersAtIndex(str, i);
+                before += i < index;
+                all++;
+                i = c.location + c.length > i ? c.location + c.length : i + 1;
+            }
+            double part = all ? (double)before / all : 0;
             off = brtl ? bx + bw * (1 - part) : bx + bw * part;
         }
     }
@@ -433,14 +444,14 @@ double CTLineGetOffsetForStringIndex(CTLineRef l, CFIndex index, CGFloat *second
 
 CFIndex CTLineGetStringIndexForPosition(CTLineRef l, CGPoint position)
 {
-    if (!l || !l->range.length) return l ? l->range.location : kCFNotFound;
+    if (!l || !l->range.length) return kCFNotFound;
     CFStringRef s = CFAttributedStringGetString(l->string);
     CFIndex end = l->range.location + l->range.length, best = l->range.location;
     double d = INFINITY;
     for (CFIndex i = l->range.location; i <= end; i++) {
         if (i < end && i > l->range.location && CFStringGetRangeOfComposedCharactersAtIndex(s, i).location != i) continue;
         double o = fabs(CTLineGetOffsetForStringIndex(l, i, NULL) - position.x);
-        if (o < d) { d = o; best = i; }
+        if (o < d || (i == end && o <= d && position.x > l->width)) { d = o; best = i; }
     }
     return best;
 }
@@ -513,7 +524,8 @@ static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType ty
         for (CFIndex k = 0; k < r->count; k++) adv[r->indices[k] - from] += r->advances[k].width;
     }
     /* [from, head) and [tail, to) stay; in the middle each side has half of the room */
-    double room = width - tw;
+    /* a cut that reaches the end of the line lets its trailing white space hang out of the width (measured) */
+    double room = width - tw + (type == kCTLineTruncationStart ? 0 : line->trailing);
     double hroom = type == kCTLineTruncationStart ? 0 : type == kCTLineTruncationEnd ? room : room / 2;
     double troom = type == kCTLineTruncationStart ? room : type == kCTLineTruncationEnd ? 0 : room / 2;
     CFIndex head = from, tail = to;
@@ -552,16 +564,23 @@ static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType ty
     l->runs = CFArrayCreateMutable(NULL, 0, &kCFTypeArrayCallBacks);
     l->range = line->range;
     l->rtl = line->rtl;
-    /* in visual order the token stands where the removed glyphs began */
+    /* In visual order the token stands where the removed character next to what is kept was: the first removed one
+     * for a cut at the end, the last removed one otherwise (measured on mixed-direction lines). */
     double x = 0;
     int placed = 0;
+    CFIndex anchor = type == kCTLineTruncationEnd ? head : tail - 1;
+    /* the token's range leaves out a line break that ends the line */
     CFIndex cut = tail - head;
-    for (int part = 0; part < 2; part++) {
-        CFIndex lo = (part == 0) != (line->rtl != 0) ? from : tail, hi = (part == 0) != (line->rtl != 0) ? head : to;
-        for (CFIndex i = 0; i < CFArrayGetCount(line->runs); i++) take(l, slice(CFArrayGetValueAtIndex(line->runs, i), lo, hi, &x));
-        if (!placed && token) {
-            for (CFIndex i = 0; i < CFArrayGetCount(token->runs); i++) {
-                struct __CTRun *t = slice(CFArrayGetValueAtIndex(token->runs, i), 0, LONG_MAX, &x);
+    if (tail == to && cut > 1 && CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetNewline), CFStringGetCharacterAtIndex(s, to - 1))) cut--;
+    for (CFIndex i = 0; i < CFArrayGetCount(line->runs); i++) {
+        CTRunRef r = CFArrayGetValueAtIndex(line->runs, i);
+        int back = (r->status & kCTRunStatusRightToLeft) != 0, here = 0;
+        for (CFIndex k = 0; k < r->count; k++) here |= r->indices[k] == anchor;
+        here |= anchor >= r->range.location && anchor < r->range.location + r->range.length;
+        take(l, slice(r, back ? tail : from, back ? to : head, &x));
+        if (here && !placed && token) {
+            for (CFIndex j = 0; j < CFArrayGetCount(token->runs); j++) {
+                struct __CTRun *t = slice(CFArrayGetValueAtIndex(token->runs, j), 0, LONG_MAX, &x);
                 if (!t) continue;
                 for (CFIndex k = 0; k < t->count; k++) t->indices[k] = head;
                 t->range = CFRangeMake(head, cut);
@@ -570,7 +589,9 @@ static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType ty
             }
             placed = 1;
         }
+        take(l, slice(r, back ? from : tail, back ? head : to, &x));
     }
+    l->trailing = type != kCTLineTruncationEnd && tail < to ? line->trailing : 0;
     l->width = x;
     return l;
 }
@@ -690,50 +711,91 @@ CTLineRef ct_line_broken(CFAttributedStringRef str, CFRange r)
     return l;
 }
 
+/* What a glyph is to justification: a space, the end of a letter that may open, or neither.  A cluster opens after its
+ * last glyph, and only when what follows it is not a space (a tab is not one). */
+enum { J_NONE, J_SPACE, J_SPACES, J_LETTER, J_LIGATURE };
+static int is_stretch_space(UniChar c) { return c == ' ' || c == 0xa0; }
+static int justify_kind(CFStringRef s, CTRunRef run, CFIndex k, CFIndex start, CFIndex end)
+{
+    CFIndex at = run->indices[k], next = end, prev = run->range.location - 1;
+    if (at >= end) return J_NONE;
+    if (is_stretch_space(CFStringGetCharacterAtIndex(s, at))) return at + 1 < end && is_stretch_space(CFStringGetCharacterAtIndex(s, at + 1)) ? J_SPACES : J_SPACE;
+    int back = (run->status & kCTRunStatusRightToLeft) != 0;
+    if (back ? k > 0 && run->indices[k - 1] == at : k + 1 < run->count && run->indices[k + 1] == at) return J_NONE;
+    for (CFIndex i = 0; i < run->count; i++) {
+        CFIndex x = run->indices[i];
+        if (x > at && x < next) next = x;
+        if (x < at && x > prev) prev = x;
+    }
+    if (next == end && run->range.location + run->range.length < end) next = run->range.location + run->range.length;
+    CFRange c = CFStringGetRangeOfComposedCharactersAtIndex(s, at);
+    if (back) {
+        /* right to left the letter opens towards what stands to its right, the character before it */
+        if (prev < start || is_stretch_space(CFStringGetCharacterAtIndex(s, prev))) return J_NONE;
+    } else if (next >= end || next < c.location + c.length || is_stretch_space(CFStringGetCharacterAtIndex(s, next))) {
+        return J_NONE;
+    }
+    return next > c.location + c.length ? J_LIGATURE : J_LETTER;
+}
+
+/* Measured on macOS 26.7.2: spaces take the extra width first, half an em each (a space before another space, a whole
+ * em); what is left opens the letters as well, a space growing by half an em and half a letter's share.  A letter grows
+ * by at most 37/128 em.  Shrinking is the same with -11/256 em per space and at most 11/128 em per letter.  A ligature
+ * opens like one letter and reports half of that in its advance.  Only what follows the last tab moves. */
 CTLineRef CTLineCreateJustifiedLine(CTLineRef line, CGFloat justificationFactor, double justificationWidth)
 {
     if (!line) return NULL;
     CTLineRef r = ct_line_make(line->string, line->range);
     struct __CTLine *l = (struct __CTLine *)r;
     CFStringRef s = CFAttributedStringGetString(l->string);
-    CFIndex end = l->range.location + l->range.length;
-    while (end > l->range.location && CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetWhitespaceAndNewline), CFStringGetCharacterAtIndex(s, end - 1))) end--;
-    /* Spaces take the extra width (in a row of spaces the first has twice the share); without spaces every glyph
-     * but the last does; a stretch of more than half an em per space also opens the letters (approximate). */
-    double units = 0;
-    CFIndex letters = 0;
-    if (CFStringFindWithOptions(s, CFSTR("\t"), l->range, 0, NULL)) return r;    /* tab stops keep their places */
+    CFIndex start = l->range.location, end = start + l->range.length;
+    while (end > start && CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetWhitespaceAndNewline), CFStringGetCharacterAtIndex(s, end - 1))) end--;
+    for (CFIndex i = end; i > start; i--) if (CFStringGetCharacterAtIndex(s, i - 1) == '\t') { start = i; break; }
+    double singles = 0, doubles = 0, letters = 0;
     for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) {
         CTRunRef run = CFArrayGetValueAtIndex(l->runs, i);
         for (CFIndex k = 0; k < run->count; k++) {
-            CFIndex at = run->indices[k];
-            if (at >= end) continue;
-            if (CFStringGetCharacterAtIndex(s, at) == ' ') units += at + 1 < end && CFStringGetCharacterAtIndex(s, at + 1) == ' ' ? 2 : 1;
-            else if (at != end - 1 && CFStringGetCharacterAtIndex(s, at + 1) != ' ') letters++;
+            if (run->indices[k] < start) continue;
+            int kind = justify_kind(s, run, k, start, end);
+            singles += kind == J_SPACE;
+            doubles += kind == J_SPACES;
+            letters += kind >= J_LETTER;
         }
     }
     double extra = (justificationWidth - (l->width - l->trailing)) * justificationFactor;
-    double per_letter = 0;
     CTFontRef font = CFArrayGetCount(l->runs) ? ((CTRunRef)CFArrayGetValueAtIndex(l->runs, 0))->font : NULL;
-    if (units == 0) per_letter = letters ? extra / letters : 0;
-    else if (font && extra / units > font->size / 2 && letters) {
-        per_letter = extra / (letters + 4 * units);
-        if (per_letter > font->size * 0.2890625) per_letter = font->size * 0.2890625;
+    double size = font ? font->size : 0, per = size * (extra > 0 ? 0.5 : -11.0 / 256), most = size * (extra > 0 ? 37.0 / 128 : 11.0 / 128);
+    double units = singles + 2 * doubles, y = 0, one = 0, two = 0;
+    if (!units) y = letters ? extra / letters : 0;
+    else if (letters && fabs(extra) > fabs(units * per)) {
+        y = (extra - units * per) / (letters + singles / 2);
+        if (fabs(y) > most) y = copysign(most, y);
     }
-    double per_unit = units ? (extra - per_letter * letters) / units : 0;
+    if (units) {
+        double share = singles * (per + y / 2) + doubles * 2 * per, k = share ? (extra - y * letters) / share : 0;
+        one = y ? (per + y / 2) * k : extra / units;
+        two = y ? 2 * per * k : 2 * extra / units;
+    }
     double shift = 0;
     for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) {
         struct __CTRun *run = (struct __CTRun *)CFArrayGetValueAtIndex(l->runs, i);
+        double *add = calloc(run->count + 1, sizeof *add), *told = calloc(run->count + 1, sizeof *told);
+        for (CFIndex k = 0; k < run->count; k++) {
+            if (run->indices[k] >= end) add[k] = told[k] = -run->advances[k].width;   /* trailing white space hangs no more */
+            else if (run->indices[k] >= start) {
+                int kind = justify_kind(s, run, k, start, end);
+                add[k] = kind == J_SPACE ? one : kind == J_SPACES ? two : kind >= J_LETTER ? y : 0;
+                told[k] = kind == J_LIGATURE ? y / 2 : add[k];
+            }
+        }
         for (CFIndex k = 0; k < run->count; k++) {
             run->positions[k].x += shift;
-            CFIndex at = run->indices[k];
-            double add = 0;
-            if (at >= end) add = -run->advances[k].width;   /* trailing white space hangs no more */
-            else if (CFStringGetCharacterAtIndex(s, at) == ' ') add = per_unit * (at + 1 < end && CFStringGetCharacterAtIndex(s, at + 1) == ' ' ? 2 : 1);
-            else if (at != end - 1 && CFStringGetCharacterAtIndex(s, at + 1) != ' ') add = per_letter;
-            run->advances[k].width += add;
-            shift += add;
+            run->advances[k].width += told[k];
+            run->opened += add[k] - told[k];
+            shift += add[k];
         }
+        free(add);
+        free(told);
     }
     l->width += shift;
     l->trailing = 0;
@@ -770,6 +832,7 @@ double CTRunGetTypographicBounds(CTRunRef r, CFRange range, CGFloat *ascent, CGF
     CFIndex n = clip(r, &range);
     double w = 0;
     for (CFIndex i = 0; i < n; i++) w += r->advances[range.location + i].width;
+    if (n && n == r->count) w += r->opened;
     return w;
 }
 
