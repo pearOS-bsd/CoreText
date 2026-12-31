@@ -12,7 +12,7 @@ extern CFTypeRef ct_cf_create(CFAllocatorRef, CFTypeID, CFIndex, unsigned char *
 
 #define FIN(n, f) static void n(CFTypeRef o) { f((void *)o); }
 FIN(fin_font, ct_font_fin) FIN(fin_desc, ct_desc_fin) FIN(fin_coll, ct_collection_fin) FIN(fin_ps, ct_pstyle_fin) FIN(fin_line, ct_line_fin)
-FIN(fin_run, ct_run_fin) FIN(fin_tset, ct_typesetter_fin) FIN(fin_fset, ct_framesetter_fin) FIN(fin_frame, ct_frame_fin) FIN(fin_deleg, ct_rundelegate_fin) FIN(fin_tab, ct_texttab_fin)
+FIN(fin_run, ct_run_fin) FIN(fin_tset, ct_typesetter_fin) FIN(fin_fset, ct_framesetter_fin) FIN(fin_frame, ct_frame_fin) FIN(fin_deleg, ct_rundelegate_fin) FIN(fin_tab, ct_texttab_fin) FIN(fin_glyph, ct_glyphinfo_fin)
 
 static const ct_cfclass classes[CT_CLASSES] = {
     [CT_FONT] = { .className = "CTFont", .finalize = fin_font, .equal = ct_font_equal, .hash = ct_font_hash },
@@ -26,6 +26,7 @@ static const ct_cfclass classes[CT_CLASSES] = {
     [CT_FRAME] = { .className = "CTFrame", .finalize = fin_frame },
     [CT_RUNDELEGATE] = { .className = "CTRunDelegate", .finalize = fin_deleg },
     [CT_TEXTTAB] = { .className = "CTTextTab", .finalize = fin_tab },
+    [CT_GLYPHINFO] = { .className = "CTGlyphInfo", .finalize = fin_glyph },
 };
 static CFTypeID ids[CT_CLASSES];
 static pthread_once_t once = PTHREAD_ONCE_INIT;

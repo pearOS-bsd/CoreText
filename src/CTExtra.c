@@ -1,6 +1,8 @@
 /* CoreText of pearOS: the calls programs import besides the basic ones: line heights, text styles, outsets,
  * variation axes, collections, matching and small queries.  The private ones have no public header: their
  * signatures are WebKit's (CoreTextSPI.h) or were read from the call they forward to.  BSD-2-Clause. */
+#include <limits.h>
+#include <unistd.h>
 #include <dispatch/dispatch.h>
 #include <Block.h>
 #include "ct_int.h"
@@ -470,4 +472,91 @@ void CTFontManagerEnableSystemVisibleFonts(void) {}
 void CTFontGetVerticalTranslationsForGlyphs(CTFontRef font, const CGGlyph glyphs[], CGSize translations[], CFIndex count)
 {
     for (CFIndex i = 0; font && i < count; i++) translations[i] = CGSizeMake(-ct_font_advance(font, glyphs[i]) / 2, -font->ascent);
+}
+
+CGFloat CTFontGetDefaultAscent(CTFontRef f) { return CTFontGetAscent(f); }
+
+/* the text a glyph stands for: the lowest character the cmap maps to it; "" when none does */
+CFStringRef CTFontCopyStringForGlyph(CTFontRef f, CGGlyph g)
+{
+    CFStringRef out = NULL;
+    if (f) {
+        hb_set_t *all = hb_set_create();
+        hb_face_collect_unicodes(hb_font_get_face(f->hb), all);
+        hb_codepoint_t c = HB_SET_VALUE_INVALID, glyph;
+        while (!out && hb_set_next(all, &c))
+            if (hb_font_get_nominal_glyph(f->hb, c, &glyph) && glyph == g) {
+                uint32_t u = CFSwapInt32HostToLittle(c);
+                out = CFStringCreateWithBytes(NULL, (const UInt8 *)&u, 4, kCFStringEncodingUTF32LE, false);
+            }
+        hb_set_destroy(all);
+    }
+    return out ? out : CFSTR("");
+}
+
+/* a name of the font's name table in the first of the languages that has it, else in English; the PostScript name
+ * answers no language */
+CFStringRef CTFontCopyLocalizedNameByIDWithLanguages(CTFontRef f, uint16_t id, CFArrayRef languages, CFStringRef *actual)
+{
+    if (actual) *actual = NULL;
+    if (!f) return NULL;
+    hb_face_t *face = hb_font_get_face(f->hb);
+    CFIndex n = languages ? CFArrayGetCount(languages) : 0;
+    for (CFIndex i = 0; i <= n; i++) {
+        char tag[64] = "en";
+        if (i < n) CFStringGetCString(CFArrayGetValueAtIndex(languages, i), tag, sizeof tag, kCFStringEncodingUTF8);
+        unsigned size = 0;
+        hb_language_t lang = hb_language_from_string(tag, -1);
+        unsigned len = hb_ot_name_get_utf8(face, id, lang, &size, NULL);
+        if (!len) continue;
+        char *b = malloc(len + 1);
+        size = len + 1;
+        hb_ot_name_get_utf8(face, id, lang, &size, b);
+        CFStringRef s = CFStringCreateWithCString(NULL, b, kCFStringEncodingUTF8);
+        free(b);
+        if (actual && id != 6) *actual = CFStringCreateWithCString(NULL, tag, kCFStringEncodingUTF8);
+        return s;
+    }
+    return NULL;
+}
+
+/* ---- glyph info made from a glyph: it has no name and no character collection ---- */
+struct __CTGlyphInfo { ct_cfbase base; CGGlyph glyph; };
+void ct_glyphinfo_fin(void *o) { (void)o; }
+CFTypeID CTGlyphInfoGetTypeID(void) { return ct_typeid(CT_GLYPHINFO); }
+CTGlyphInfoRef CTGlyphInfoCreateWithGlyph(CGGlyph glyph, CTFontRef font, CFStringRef baseString)
+{
+    if (!font || !baseString || glyph >= CTFontGetGlyphCount(font)) return NULL;
+    struct __CTGlyphInfo *g = ct_new(CT_GLYPHINFO, sizeof *g);
+    g->glyph = glyph;
+    return (CTGlyphInfoRef)g;
+}
+CGGlyph CTGlyphInfoGetGlyph(CTGlyphInfoRef info) { return info ? ((const struct __CTGlyphInfo *)info)->glyph : 0; }
+CFStringRef CTGlyphInfoGetGlyphName(CTGlyphInfoRef info) { (void)info; return NULL; }
+CGFontIndex CTGlyphInfoGetCharacterIdentifier(CTGlyphInfoRef info) { (void)info; return 0; }
+CTCharacterCollection CTGlyphInfoGetCharacterCollection(CTGlyphInfoRef info) { (void)info; return 0; }
+
+CFStringRef CTFontDescriptorCopyName(CTFontDescriptorRef descriptor, CFStringRef key)
+{
+    if (!descriptor || !key) return NULL;
+    CTFontDescriptorRef match = CTFontDescriptorCreateMatchingFontDescriptor(descriptor, NULL);
+    if (!match) return NULL;
+    CTFontRef f = CTFontCreateWithFontDescriptor(match, 0, NULL);
+    CFStringRef r = f ? CTFontCopyName(f, key) : NULL;
+    if (f) CFRelease(f);
+    CFRelease(match);
+    return r;
+}
+
+/* fonts installed for the user or the system answer "persistent"; any other file, registered or not, "none" */
+CTFontManagerScope CTFontManagerGetScopeForURL(CFURLRef fontURL)
+{
+    char p[PATH_MAX];
+    if (!fontURL || !CFURLGetFileSystemRepresentation(fontURL, true, (UInt8 *)p, sizeof p) || access(p, F_OK)) return kCTFontManagerScopeNone;
+    const char *home = getenv("HOME");
+    size_t n = home ? strlen(home) : 0;
+    const char *q = n && !strncmp(p, home, n) ? p + n : p;
+    if (!strncmp(q, "/System/Library/Fonts/", 22) || !strncmp(q, "/Library/Fonts/", 15) || !strncmp(p, "/usr/local/share/fonts/", 23))
+        return kCTFontManagerScopePersistent;
+    return kCTFontManagerScopeNone;
 }

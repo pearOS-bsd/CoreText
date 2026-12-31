@@ -14,12 +14,12 @@
 /* CFRuntime.h is not in the public SDK: the SPI is declared here with its real layout (LP64) */
 typedef struct { uintptr_t _cfisa; uint8_t _cfinfo[4]; uint32_t _rc; } ct_cfbase;
 
-enum { CT_FONT, CT_DESC, CT_COLLECTION, CT_PSTYLE, CT_LINE, CT_RUN, CT_TYPESETTER, CT_FRAMESETTER, CT_FRAME, CT_RUNDELEGATE, CT_TEXTTAB, CT_CLASSES };
+enum { CT_FONT, CT_DESC, CT_COLLECTION, CT_PSTYLE, CT_LINE, CT_RUN, CT_TYPESETTER, CT_FRAMESETTER, CT_FRAME, CT_RUNDELEGATE, CT_TEXTTAB, CT_GLYPHINFO, CT_CLASSES };
 void *ct_new(int cls, size_t size);
 CFTypeID ct_typeid(int cls);
 /* finalizers, one per class, defined by the file that owns the class */
 void ct_font_fin(void *), ct_desc_fin(void *), ct_collection_fin(void *), ct_pstyle_fin(void *), ct_line_fin(void *), ct_run_fin(void *),
-     ct_typesetter_fin(void *), ct_framesetter_fin(void *), ct_frame_fin(void *), ct_rundelegate_fin(void *), ct_texttab_fin(void *);
+     ct_typesetter_fin(void *), ct_framesetter_fin(void *), ct_frame_fin(void *), ct_rundelegate_fin(void *), ct_texttab_fin(void *), ct_glyphinfo_fin(void *);
 Boolean ct_font_equal(CFTypeRef, CFTypeRef), ct_desc_equal(CFTypeRef, CFTypeRef), ct_pstyle_equal(CFTypeRef, CFTypeRef);
 CFHashCode ct_font_hash(CFTypeRef);
 

@@ -336,8 +336,8 @@ CFArrayRef CTFontDescriptorCreateMatchingFontDescriptors(CTFontDescriptorRef des
 }
 
 /* ---- collections ---- */
-struct __CTFontCollection { ct_cfbase base; CFArrayRef queries; };
-void ct_collection_fin(void *o) { struct __CTFontCollection *c = o; if (c->queries) CFRelease(c->queries); }
+struct __CTFontCollection { ct_cfbase base; CFArrayRef queries; CFDictionaryRef attributes; };
+void ct_collection_fin(void *o) { struct __CTFontCollection *c = o; if (c->queries) CFRelease(c->queries); if (c->attributes) CFRelease(c->attributes); }
 CFTypeID CTFontCollectionGetTypeID(void) { return ct_typeid(CT_COLLECTION); }
 CTFontCollectionRef CTFontCollectionCreateWithFontDescriptors(CFArrayRef queryDescriptors, CFDictionaryRef options)
 {
@@ -357,6 +357,35 @@ CFArrayRef CTFontCollectionCreateMatchingFontDescriptors(CTFontCollectionRef col
     }
     if (!CFArrayGetCount(r)) { CFRelease(r); return NULL; }
     return r;
+}
+
+/* the attributes are only what was set here: the options of the constructor do not show */
+CFDictionaryRef CTFontCollectionCopyAttributes(CTFontCollectionRef collection)
+{
+    if (!collection) return NULL;
+    CFDictionaryRef a = ((const struct __CTFontCollection *)collection)->attributes;
+    return a ? CFRetain(a) : CFDictionaryCreate(NULL, NULL, NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+}
+void CTFontCollectionSetAttributes(CTFontCollectionRef collection, CFDictionaryRef attributes)
+{
+    if (!collection) return;
+    struct __CTFontCollection *c = (void *)collection;
+    CFDictionaryRef copy = attributes ? CFDictionaryCreateCopy(NULL, attributes) : NULL;
+    if (c->attributes) CFRelease(c->attributes);
+    c->attributes = copy;
+}
+CTMutableFontCollectionRef CTFontCollectionCreateMutableCopy(CTFontCollectionRef original)
+{
+    if (!original) return NULL;
+    const struct __CTFontCollection *o = (const void *)original;
+    struct __CTFontCollection *c = (void *)CTFontCollectionCreateWithFontDescriptors(o->queries, NULL);
+    if (o->attributes) c->attributes = CFRetain(o->attributes);
+    return (CTMutableFontCollectionRef)c;
+}
+/* measured: nothing without an options dictionary */
+CFArrayRef CTFontCollectionCreateMatchingFontDescriptorsWithOptions(CTFontCollectionRef collection, CFDictionaryRef options)
+{
+    return options ? CTFontCollectionCreateMatchingFontDescriptors(collection) : NULL;
 }
 
 /* ---- the font manager: registration lasts as long as the process (there is no fontd here) ---- */
