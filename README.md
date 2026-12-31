@@ -2,8 +2,8 @@
 
 CoreText: fonts, glyphs, layout.
 
-**Status (2026-12-29): first implementation, not used by the image yet.**  368 of the 486 CoreText symbols that the programs
-and frameworks of macOS 26.7.2 import (`tools/imports-rank.tsv`): 406 of the 427 imports of the programs and 1699 of the 1827
+**Status (2027-01-01): first implementation, not used by the image yet.**  384 of the 486 CoreText symbols that the programs
+and frameworks of macOS 26.7.2 import (`tools/imports-rank.tsv`): 418 of the 427 imports of the programs and 1712 of the 1827
 imports of the frameworks.  It is one piece of a cache of our own for pearOS (see `docs/development/CACHE-LIBRARIES.md` in
 https://github.com/pearOS-bsd/docs).
 
@@ -36,6 +36,8 @@ number may differ by 0.002.  macOS 26.7.2, x86_64:
 | frame | 134 / 134 | |
 | system (the Mac's fonts by name, 28 UI fonts) | 355 / 364 | Courier's cap and x height, Monaco widths, one status bit |
 | extra (line heights, text styles, outsets, axes, carets, emoji) | 124 / 144 | advance rounding of the variable font |
+| asking (truncation that asks for its token, glyph strings, names) | 132 / 132 | |
+| objects (glyph info, descriptor names, collections, font scope) | 15 / 15 | |
 
 The two test programs also run on pearOS (live system with the Mac cache disk) with the same counts.
 
