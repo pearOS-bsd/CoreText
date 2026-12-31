@@ -6,7 +6,7 @@ MIN ?= 14.0
 OUT = build
 HB = upstream/harfbuzz/src
 COMMON = -arch $(ARCH) -mmacosx-version-min=$(MIN) -O2 -g
-CFLAGS = $(COMMON) -std=gnu11 -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations -Isrc -I$(HB)
+CFLAGS = $(COMMON) -std=gnu11 -fblocks -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations -Isrc -I$(HB)
 HBFLAGS = $(COMMON) -std=c++17 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fvisibility=hidden -DHB_NDEBUG
 SRC = $(wildcard src/*.c)
 OBJS = $(patsubst src/%.c,$(OUT)/%.o,$(SRC)) $(OUT)/harfbuzz.o

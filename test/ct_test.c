@@ -276,6 +276,86 @@ extern CGFloat CTFontDescriptorGetTextStyleSize(CFStringRef, CFTypeRef, uint32_t
 extern CTFontDescriptorRef CTFontDescriptorCreateWithTextStyle(CFStringRef, CFStringRef, CFStringRef);
 extern const CFStringRef kCTUIFontTextStyleBody, kCTUIFontTextStyleHeadline, kCTUIFontTextStyleTitle1, kCTUIFontTextStyleCaption2, kCTUIFontTextStyleShortBody;
 
+/* truncation that asks for its token, glyph strings, localized names */
+typedef CTRunRef (*token_cb)(CTLineRef, CFIndex, CFIndex, CFDictionaryRef, void *);
+extern CTLineRef CTLineCreateTruncatedLineWithTokenCallback(CTLineRef, double, CTLineTruncationType, token_cb, void *);
+extern CTLineRef CTLineCreateTruncatedLineWithTokenHandler(CTLineRef, double, CTLineTruncationType, CTRunRef (^)(CTLineRef, CFRange *, CFDictionaryRef));
+extern CGFloat CTFontGetDefaultAscent(CTFontRef);
+extern CFStringRef CTFontCopyStringForGlyph(CTFontRef, CGGlyph);
+extern CFStringRef CTFontCopyLocalizedNameByIDWithLanguages(CTFontRef, uint16_t, CFArrayRef, CFStringRef *);
+static CTRunRef token_run;
+static CTRunRef ask_token(CTLineRef line, CFIndex at, CFIndex len, CFDictionaryRef attrs, void *info)
+{
+    printf("ask %ld %ld attrs %d info %d\n", (long)at, (long)len, attrs ? (int)CFDictionaryGetCount(attrs) : -1, *(int *)info);
+    CFRetain(token_run);
+    return token_run;
+}
+static void cut_report(const char *tag, CTLineRef l)
+{
+    if (!l) { printf("%s none\n", tag); return; }
+    printf("%s width %.3f glyphs %ld runs", tag, N(CTLineGetTypographicBounds(l, 0, 0, 0)), (long)CTLineGetGlyphCount(l));
+    CFArrayRef a = CTLineGetGlyphRuns(l);
+    for (CFIndex i = 0; i < CFArrayGetCount(a); i++) {
+        CFRange r = CTRunGetStringRange(CFArrayGetValueAtIndex(a, i));
+        printf(" %ld+%ld", (long)r.location, (long)r.length);
+    }
+    printf("\n");
+    CFRelease(l);
+}
+static void asking_report(void)
+{
+    CTFontRef f = load("inter/Inter-Regular.ttf", 12);
+    const void *k[] = { kCTFontAttributeName }, *v[] = { f };
+    CFDictionaryRef d = CFDictionaryCreate(0, k, v, 1, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    CTLineRef l = CTLineCreateWithAttributedString(CFAttributedStringCreate(0, CFSTR("The quick brown fox jumps over"), d));
+    CTLineRef dots = CTLineCreateWithAttributedString(CFAttributedStringCreate(0, CFSTR("..."), d));
+    token_run = CFArrayGetValueAtIndex(CTLineGetGlyphRuns(dots), 0);
+    static const double w[] = { 1000, 100, 50, 12, 10.4, 10.3, 8, 4, 0 };
+    int info = 42;
+    char tag[48];
+    for (int t = 0; t < 3; t++)
+        for (int i = 0; i < 9; i++) {
+            snprintf(tag, sizeof tag, "cut%d w%g", t, w[i]);
+            cut_report(tag, CTLineCreateTruncatedLineWithTokenCallback(l, w[i], (CTLineTruncationType)t, ask_token, &info));
+        }
+    cut_report("cut nocallback", CTLineCreateTruncatedLineWithTokenCallback(l, 100, (CTLineTruncationType)1, NULL, NULL));
+    cut_report("cut handler", CTLineCreateTruncatedLineWithTokenHandler(l, 100, (CTLineTruncationType)1, ^CTRunRef(CTLineRef line, CFRange *r, CFDictionaryRef a) {
+        printf("handler %ld %ld same %d\n", (long)r->location, (long)r->length, line == l);
+        CFRetain(token_run);
+        return token_run;
+    }));
+    for (int t = 0; t < 3; t++)
+        for (int i = 0; i < 9; i++) {
+            snprintf(tag, sizeof tag, "cut%d notoken w%g", t, w[i]);
+            cut_report(tag, CTLineCreateTruncatedLineWithTokenHandler(l, w[i], (CTLineTruncationType)t, ^CTRunRef(CTLineRef line, CFRange *r, CFDictionaryRef a) {
+                printf("handler %ld %ld\n", (long)r->location, (long)r->length);
+                return NULL;
+            }));
+        }
+    printf("defascent %.4f\n", N(CTFontGetDefaultAscent(f)));
+    static const UniChar ch[] = { 'A', 'f', '1', ' ', 0x5d0 };
+    CGGlyph g[5];
+    CTFontGetGlyphsForCharacters(f, ch, g, 5);
+    for (int i = 0; i < 5; i++) {
+        CFStringRef s = CTFontCopyStringForGlyph(f, g[i]);
+        printf("glyphstring %d %d", g[i], s ? (int)CFStringGetLength(s) : -1);
+        for (CFIndex j = 0; s && j < CFStringGetLength(s); j++) printf(" %04x", CFStringGetCharacterAtIndex(s, j));
+        printf("\n");
+    }
+    CTFontRef he = load("noto-sans-hebrew/NotoSansHebrew-Regular.ttf", 12);
+    const void *langs[] = { CFSTR("he"), CFSTR("en") };
+    CFArrayRef la = CFArrayCreate(0, langs, 2, &kCFTypeArrayCallBacks);
+    for (int i = 0; i < 2; i++)
+        for (int id = 1; id < 8; id++) {
+            if (id == 2) continue;   /* Apple translates the style name from a table of its own */
+            CFStringRef lang = NULL, s = CTFontCopyLocalizedNameByIDWithLanguages(i ? he : f, (uint16_t)id, la, &lang);
+            char b[512] = "-", c[32] = "-";
+            if (s) CFStringGetCString(s, b, sizeof b, kCFStringEncodingUTF8);
+            if (lang) CFStringGetCString(lang, c, sizeof c, kCFStringEncodingUTF8);
+            printf("name %d %d %s | %s\n", i, id, b, c);
+        }
+}
+
 static void extra_report(void)
 {
     static const char *const files[] = { "inter/Inter-Regular.ttf", "inter/InterVariable.ttf", "source-serif-4/SourceSerif4-Regular.ttf", "noto-sans-arabic/NotoSansArabic-Regular.ttf" };
@@ -379,6 +459,7 @@ int main(int argc, char **argv)
     } else if (!strcmp(sec, "frame")) frames();
     else if (!strcmp(sec, "system")) system_report();
     else if (!strcmp(sec, "extra")) extra_report();
+    else if (!strcmp(sec, "asking")) asking_report();
     else return 2;
     return 0;
 }

@@ -471,3 +471,49 @@ void CTFontGetVerticalTranslationsForGlyphs(CTFontRef font, const CGGlyph glyphs
 {
     for (CFIndex i = 0; font && i < count; i++) translations[i] = CGSizeMake(-ct_font_advance(font, glyphs[i]) / 2, -font->ascent);
 }
+
+CGFloat CTFontGetDefaultAscent(CTFontRef f) { return CTFontGetAscent(f); }
+
+/* the text a glyph stands for: the lowest character the cmap maps to it; "" when none does */
+CFStringRef CTFontCopyStringForGlyph(CTFontRef f, CGGlyph g)
+{
+    CFStringRef out = NULL;
+    if (f) {
+        hb_set_t *all = hb_set_create();
+        hb_face_collect_unicodes(hb_font_get_face(f->hb), all);
+        hb_codepoint_t c = HB_SET_VALUE_INVALID, glyph;
+        while (!out && hb_set_next(all, &c))
+            if (hb_font_get_nominal_glyph(f->hb, c, &glyph) && glyph == g) {
+                uint32_t u = CFSwapInt32HostToLittle(c);
+                out = CFStringCreateWithBytes(NULL, (const UInt8 *)&u, 4, kCFStringEncodingUTF32LE, false);
+            }
+        hb_set_destroy(all);
+    }
+    return out ? out : CFSTR("");
+}
+
+/* a name of the font's name table in the first of the languages that has it, else in English; the PostScript name
+ * answers no language */
+CFStringRef CTFontCopyLocalizedNameByIDWithLanguages(CTFontRef f, uint16_t id, CFArrayRef languages, CFStringRef *actual)
+{
+    if (actual) *actual = NULL;
+    if (!f) return NULL;
+    hb_face_t *face = hb_font_get_face(f->hb);
+    CFIndex n = languages ? CFArrayGetCount(languages) : 0;
+    for (CFIndex i = 0; i <= n; i++) {
+        char tag[64] = "en";
+        if (i < n) CFStringGetCString(CFArrayGetValueAtIndex(languages, i), tag, sizeof tag, kCFStringEncodingUTF8);
+        unsigned size = 0;
+        hb_language_t lang = hb_language_from_string(tag, -1);
+        unsigned len = hb_ot_name_get_utf8(face, id, lang, &size, NULL);
+        if (!len) continue;
+        char *b = malloc(len + 1);
+        size = len + 1;
+        hb_ot_name_get_utf8(face, id, lang, &size, b);
+        CFStringRef s = CFStringCreateWithCString(NULL, b, kCFStringEncodingUTF8);
+        free(b);
+        if (actual && id != 6) *actual = CFStringCreateWithCString(NULL, tag, kCFStringEncodingUTF8);
+        return s;
+    }
+    return NULL;
+}

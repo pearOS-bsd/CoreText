@@ -4,3 +4,4 @@ rtl 70
 frame 98
 system 96
 extra 85
+asking 100

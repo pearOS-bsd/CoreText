@@ -498,12 +498,13 @@ static void take(struct __CTLine *l, struct __CTRun *r)
     CFRelease(r);
 }
 
-CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncationType type, CTLineRef token)
+/* removed: where the cut fell, for the calls that ask for the token once it is known */
+static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType type, CTLineRef token, CFRange *removed)
 {
     if (!line) return NULL;
     if (line->width - line->trailing <= width) return (CTLineRef)CFRetain(line);
     double tw = token ? token->width : 0;
-    if (width < tw) return NULL;
+    if (width <= 0 || width < tw) return NULL;
     CFStringRef s = CFAttributedStringGetString(line->string);
     CFIndex from = line->range.location, to = from + line->range.length;
     double *adv = calloc(line->range.length + 1, sizeof *adv);
@@ -542,6 +543,9 @@ CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncati
     while (head > from && CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, head - 1))) head--;
     while (tail < to && CFCharacterSetIsCharacterMember(ws, CFStringGetCharacterAtIndex(s, tail))) tail++;
     free(adv);
+    /* with no token something of the line has to stay, on both sides for a middle cut */
+    if (!token && (type == kCTLineTruncationMiddle ? head == from || tail == to : head == from && tail == to)) return NULL;
+    if (removed) *removed = CFRangeMake(head, tail - head);
 
     struct __CTLine *l = ct_new(CT_LINE, sizeof *l);
     l->string = CFRetain(line->string);
@@ -569,6 +573,89 @@ CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncati
     }
     l->width = x;
     return l;
+}
+
+CTLineRef CTLineCreateTruncatedLine(CTLineRef line, double width, CTLineTruncationType type, CTLineRef token)
+{
+    return truncated(line, width, type, token, NULL);
+}
+
+/* the attributes at a string index of a line */
+static CFDictionaryRef attrs_at(CTLineRef line, CFIndex at)
+{
+    for (CFIndex i = 0; i < CFArrayGetCount(line->runs); i++) {
+        CTRunRef r = CFArrayGetValueAtIndex(line->runs, i);
+        if (at >= r->range.location && at < r->range.location + r->range.length) return r->attrs;
+    }
+    return CFArrayGetCount(line->runs) ? ((CTRunRef)CFArrayGetValueAtIndex(line->runs, 0))->attrs : NULL;
+}
+
+/* a line of one glyph run, to stand as a truncation token */
+static CTLineRef token_of_run(CTLineRef line, CTRunRef r)
+{
+    struct __CTLine *t = ct_new(CT_LINE, sizeof *t);
+    t->string = CFRetain(line->string);
+    t->runs = CFArrayCreateMutable(NULL, 0, &kCFTypeArrayCallBacks);
+    double x = 0;
+    take(t, slice(r, 0, LONG_MAX, &x));
+    t->width = x;
+    return t;
+}
+
+/* Measured: the caller is asked for a token for the range a cut with no token removes (the whole line when nothing
+ * would stay), then once more if the cut made with that token removes another range.  The returned run is the caller's
+ * +1.  No run means no token. */
+static CTLineRef truncated_asking(CTLineRef line, double width, CTLineTruncationType type,
+                                  CTRunRef (^ask)(CTLineRef, CFRange *, CFDictionaryRef))
+{
+    if (!line || width <= 0) return NULL;
+    if (line->width - line->trailing <= width) return (CTLineRef)CFRetain(line);
+    CFRange cut = line->range;
+    CTLineRef plain = truncated(line, width, type, NULL, &cut);
+    if (plain) CFRelease(plain);
+    CTLineRef token = NULL;
+    for (int pass = 0; ask && pass < 2; pass++) {
+        CFRange r = cut;
+        CTRunRef run = ask(line, &r, attrs_at(line, cut.location));
+        if (token) CFRelease(token);
+        token = run ? token_of_run(line, run) : NULL;
+        if (run) CFRelease(run);
+        if (!token || pass) break;
+        CFRange again = line->range;
+        CTLineRef t = truncated(line, width, type, token, &again);
+        if (t) CFRelease(t);
+        if (again.location == cut.location && again.length == cut.length) break;
+        cut = again;
+    }
+    CTLineRef out = truncated(line, width, type, token, NULL);
+    if (token) CFRelease(token);
+    return out;
+}
+
+CTLineRef CTLineCreateTruncatedLineWithTokenHandler(CTLineRef, double, CTLineTruncationType,
+                                                    CTRunRef (^)(CTLineRef, CFRange *, CFDictionaryRef));
+typedef CTRunRef (*ct_token_callback)(CTLineRef, CFIndex, CFIndex, CFDictionaryRef, void *);
+CTLineRef CTLineCreateTruncatedLineWithTokenCallback(CTLineRef line, double width, CTLineTruncationType type,
+                                                     ct_token_callback callback, void *info)
+{
+    if (!callback) {
+        if (!line) return NULL;
+        CFAttributedStringRef dots = CFAttributedStringCreate(NULL, CFSTR("\u2026"), attrs_at(line, line->range.location));
+        CTLineRef token = CTLineCreateWithAttributedString(dots), out = CTLineCreateTruncatedLine(line, width, type, token);
+        CFRelease(token);
+        CFRelease(dots);
+        return out;
+    }
+    return truncated_asking(line, width, type, ^CTRunRef(CTLineRef l, CFRange *r, CFDictionaryRef a) {
+        return callback(l, r->location, r->length, a, info);
+    });
+}
+
+CTLineRef CTLineCreateTruncatedLineWithTokenHandler(CTLineRef line, double width, CTLineTruncationType type,
+                                                    CTRunRef (^handler)(CTLineRef, CFRange *, CFDictionaryRef))
+{
+    if (!handler) return CTLineCreateTruncatedLineWithTokenCallback(line, width, type, NULL, NULL);
+    return truncated_asking(line, width, type, handler);
 }
 
 /* A line that ends inside a word keeps the paragraph's shaping there (Apple cuts the glyphs of the typesetter's
