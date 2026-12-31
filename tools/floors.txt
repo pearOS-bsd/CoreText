@@ -5,3 +5,4 @@ frame 98
 system 96
 extra 85
 asking 100
+objects 100

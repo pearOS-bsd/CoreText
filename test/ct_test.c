@@ -356,6 +356,53 @@ static void asking_report(void)
         }
 }
 
+/* glyph info, descriptor names, collection attributes, font scope */
+extern CFStringRef CTFontDescriptorCopyName(CTFontDescriptorRef, CFStringRef);
+extern CFDictionaryRef CTFontCollectionCopyAttributes(CTFontCollectionRef);
+extern void CTFontCollectionSetAttributes(CTFontCollectionRef, CFDictionaryRef);
+extern CFArrayRef CTFontCollectionCreateMatchingFontDescriptorsWithOptions(CTFontCollectionRef, CFDictionaryRef);
+static void print_count(const char *tag, CFTypeRef a, int dict)
+{
+    printf("%s %d\n", tag, a ? (int)(dict ? CFDictionaryGetCount(a) : CFArrayGetCount(a)) : -1);
+}
+static void objects_report(void)
+{
+    CTFontRef f = load("inter/Inter-Regular.ttf", 12);
+    CGGlyph g;
+    UniChar c = 'A';
+    CTFontGetGlyphsForCharacters(f, &c, &g, 1);
+    CTGlyphInfoRef gi = CTGlyphInfoCreateWithGlyph(g, f, CFSTR("xyz"));
+    printf("glyphinfo %d name %d coll %d cid %d glyph %d\n", gi != 0, CTGlyphInfoGetGlyphName(gi) != 0,
+           (int)CTGlyphInfoGetCharacterCollection(gi), CTGlyphInfoGetCharacterIdentifier(gi), CTGlyphInfoGetGlyph(gi));
+    printf("glyphinfo out of range %d nofont %d nostring %d\n", CTGlyphInfoCreateWithGlyph(60000, f, CFSTR("x")) != 0,
+           CTGlyphInfoCreateWithGlyph(g, NULL, CFSTR("x")) != 0, CTGlyphInfoCreateWithGlyph(g, f, NULL) != 0);
+    CTFontDescriptorRef d = CTFontCopyFontDescriptor(f);
+    const CFStringRef keys[] = { kCTFontFamilyNameKey, kCTFontFullNameKey, kCTFontPostScriptNameKey, kCTFontStyleNameKey,
+                                 kCTFontCopyrightNameKey, CFSTR("nope") };
+    for (int i = 0; i < 6; i++) {
+        CFStringRef s = CTFontDescriptorCopyName(d, keys[i]);
+        char b[512] = "-";
+        if (s) CFStringGetCString(s, b, sizeof b, kCFStringEncodingUTF8);
+        printf("descname %d %s\n", i, b);
+    }
+    const void *qs[] = { d };
+    CFArrayRef q = CFArrayCreate(0, qs, 1, &kCFTypeArrayCallBacks);
+    const void *k[] = { kCTFontCollectionRemoveDuplicatesOption }, *v[] = { kCFBooleanTrue };
+    CFDictionaryRef opts = CFDictionaryCreate(0, k, v, 1, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    CTFontCollectionRef col = CTFontCollectionCreateWithFontDescriptors(q, opts);
+    print_count("attrs created", CTFontCollectionCopyAttributes(col), 1);
+    CTMutableFontCollectionRef m = CTFontCollectionCreateMutableCopy(col);
+    CTFontCollectionSetAttributes(m, opts);
+    print_count("attrs set", CTFontCollectionCopyAttributes(m), 1);
+    print_count("attrs original", CTFontCollectionCopyAttributes(col), 1);
+    CTFontCollectionSetAttributes(m, NULL);
+    print_count("attrs cleared", CTFontCollectionCopyAttributes(m), 1);
+    print_count("match nooptions", CTFontCollectionCreateMatchingFontDescriptorsWithOptions(col, NULL), 0);
+    CFURLRef u = CTFontCopyAttribute(f, kCTFontURLAttribute);
+    printf("scope %d\n", (int)CTFontManagerGetScopeForURL(u));
+    printf("scope none %d\n", (int)CTFontManagerGetScopeForURL(CFURLCreateWithFileSystemPath(0, CFSTR("/nonexist.ttf"), 0, 0)));
+}
+
 static void extra_report(void)
 {
     static const char *const files[] = { "inter/Inter-Regular.ttf", "inter/InterVariable.ttf", "source-serif-4/SourceSerif4-Regular.ttf", "noto-sans-arabic/NotoSansArabic-Regular.ttf" };
@@ -460,6 +507,7 @@ int main(int argc, char **argv)
     else if (!strcmp(sec, "system")) system_report();
     else if (!strcmp(sec, "extra")) extra_report();
     else if (!strcmp(sec, "asking")) asking_report();
+    else if (!strcmp(sec, "objects")) objects_report();
     else return 2;
     return 0;
 }
