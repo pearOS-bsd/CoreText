@@ -25,11 +25,23 @@ $(OUT)/harfbuzz.o: $(HB)/harfbuzz.cc
 $(OUT)/libpearCT.a: $(OBJS)
 	ar rcs $@ $(OBJS)
 
+# the Objective-C classes and the names programs import that we do not implement yet (framework only)
+$(OUT)/CTClasses.o: src/CTClasses.m
+	@mkdir -p $(OUT)
+	$(CC) $(COMMON) -fno-objc-arc -c $< -o $@
+
+$(OUT)/fw/stubs.S: $(OUT)/libpearCT.a tools/framework/gen.py tools/framework/imports.tsv
+	python3 tools/framework/gen.py $(OUT)/libpearCT.a $(OUT)/fw
+
 # the framework under Apple's install name; nothing installs it yet
-$(OUT)/CoreText.framework: $(OBJS)
+$(OUT)/CoreText.framework: $(OBJS) $(OUT)/CTClasses.o $(OUT)/fw/stubs.S
 	mkdir -p $@/Versions/A
-	$(CC) $(COMMON) -dynamiclib -Wl,-exported_symbol,_CT* -Wl,-exported_symbol,_kCT* -install_name /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText \
-	  -compatibility_version 1.0.0 -current_version 900.0.0 $(OBJS) $(LIBS) -o $@/Versions/A/CoreText
+	$(CC) $(COMMON) -w -c $(OUT)/fw/stubs.c -o $(OUT)/fw/stubs.o
+	$(CC) $(COMMON) -c $(OUT)/fw/stubs.S -o $(OUT)/fw/stubs-s.o
+	$(CC) $(COMMON) -dynamiclib -Wl,-exported_symbol,_CT* -Wl,-exported_symbol,__CT* -Wl,-exported_symbol,_kCT* -Wl,-exported_symbol,_NS* \
+	  -Wl,-exported_symbol,_OBJC_* -Wl,-exported_symbols_list,$(OUT)/fw/exports.txt -install_name /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText \
+	  -compatibility_version 1.0.0 -current_version 900.0.0 $(OBJS) $(OUT)/CTClasses.o $(OUT)/fw/stubs.o $(OUT)/fw/stubs-s.o \
+	  $(LIBS) -lobjc -o $@/Versions/A/CoreText
 	ln -sfh A $@/Versions/Current
 	ln -sfh Versions/Current/CoreText $@/CoreText
 

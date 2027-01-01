@@ -560,3 +560,19 @@ CTFontManagerScope CTFontManagerGetScopeForURL(CFURLRef fontURL)
         return kCTFontManagerScopePersistent;
     return kCTFontManagerScopeNone;
 }
+
+/* The name of the system font of a weight (UIFoundation builds its system fonts from it).  Measured on CoreText of
+ * macOS 26.7.2: kind 0 takes the heaviest weight not above the one asked, the others the lightest not below it. */
+CFStringRef CTFontDescriptorCopyNameForSystemFontOfWeight(int kind, CGFloat weight)
+{
+    static const double at[] = { -0.8, -0.6, -0.4, 0, 0.23, 0.3, 0.4, 0.56, 0.62 };
+    static CFStringRef const name[] = {
+        CFSTR(".AppleSystemUIFontUltraLight"), CFSTR(".AppleSystemUIFontThin"), CFSTR(".AppleSystemUIFontLight"),
+        CFSTR(".AppleSystemUIFont"), CFSTR(".AppleSystemUIFontMedium"), CFSTR(".AppleSystemUIFontDemi"),
+        CFSTR(".AppleSystemUIFontBold"), CFSTR(".AppleSystemUIFontHeavy"), CFSTR(".AppleSystemUIFontBlack"),
+    };
+    int i;
+    if (kind) for (i = 0; i < 8 && at[i] < weight; i++) { }
+    else for (i = 8; i > 0 && at[i] > weight; i--) { }
+    return CFRetain(name[i]);
+}

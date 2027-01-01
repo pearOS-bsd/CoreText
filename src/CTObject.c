@@ -1,5 +1,6 @@
 /* CoreFoundation object classes of CoreText.  BSD-2-Clause. */
 #include "ct_int.h"
+#include <dlfcn.h>
 
 typedef struct {
     CFIndex version; const char *className; void (*init)(CFTypeRef); CFTypeRef (*copy)(CFAllocatorRef, CFTypeRef);
@@ -30,7 +31,20 @@ static const ct_cfclass classes[CT_CLASSES] = {
 };
 static CFTypeID ids[CT_CLASSES];
 static pthread_once_t once = PTHREAD_ONCE_INIT;
-static void reg(void) { for (int i = 0; i < CT_CLASSES; i++) ids[i] = ct_cf_register(&classes[i]); }
+/* Fonts and descriptors are toll-free bridged to the classes of UIFoundation when a process has them
+ * (NSFont is a CTFont): CoreText of macOS 26.7.2 does this the first time the type id is asked for. */
+static void bridge(CFTypeID id, const char *name)
+{
+    void *(*look)(const char *) = (void *(*)(const char *))dlsym(RTLD_DEFAULT, "objc_lookUpClass");
+    void (*join)(CFTypeID, const char *) = (void (*)(CFTypeID, const char *))dlsym(RTLD_DEFAULT, "_CFRuntimeBridgeClasses");
+    if (look && join && look(name)) join(id, name);
+}
+static void reg(void)
+{
+    for (int i = 0; i < CT_CLASSES; i++) ids[i] = ct_cf_register(&classes[i]);
+    bridge(ids[CT_FONT], "NSCTFont");
+    bridge(ids[CT_DESC], "NSCTFontDescriptor");
+}
 
 CFTypeID ct_typeid(int cls) { pthread_once(&once, reg); return ids[cls]; }
 void *ct_new(int cls, size_t size)

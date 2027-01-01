@@ -9,7 +9,21 @@ CTFontDescriptorRef ct_desc_new(CFDictionaryRef attrs, ct_face *face)
     d->face = face;
     return d;
 }
-void ct_desc_fin(void *o) { CFRelease(((struct __CTFontDescriptor *)o)->attrs); }
+void ct_desc_fin(void *o)
+{
+    struct __CTFontDescriptor *d = o;
+    CFRelease(d->attrs);
+    if (d->client) CFRelease(d->client);
+}
+CFTypeRef CTFontDescriptorGetClientObject(CTFontDescriptorRef d) { return d ? ((const struct __CTFontDescriptor *)d)->client : NULL; }
+void CTFontDescriptorSetClientObject(CTFontDescriptorRef d, CFTypeRef object)
+{
+    struct __CTFontDescriptor *desc = (struct __CTFontDescriptor *)d;
+    if (!desc || desc->client == object) return;
+    CFTypeRef old = desc->client;
+    desc->client = object ? CFRetain(object) : NULL;
+    if (old) CFRelease(old);
+}
 Boolean ct_desc_equal(CFTypeRef a, CFTypeRef b)
 {
     const struct __CTFontDescriptor *x = a, *y = b;
