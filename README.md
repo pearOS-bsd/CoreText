@@ -36,7 +36,7 @@ number may differ by 0.002.  macOS 26.7.2, x86_64:
 | frame | 134 / 134 | |
 | system (the Mac's fonts by name, 28 UI fonts) | 361 / 364 | widths of two of Apple's variable fonts, one status bit |
 | extra (line heights, text styles, outsets, axes, carets, emoji) | 143 / 144 | one vertical translation |
-| asking, objects, justify | all | |
+| asking, objects, justify, glyphinfo | all | |
 
 The pearOS live system gave the same counts as macOS in earlier rounds; this round was run on macOS only.
 
@@ -44,7 +44,7 @@ The pearOS live system gave the same counts as macOS in earlier rounds; this rou
 
 ## Not done
 
-Vertical text, ruby, `CTGlyphInfo`, kashida justification, font downloading and validation, the font manager's daemon side
+Vertical text, ruby, glyph info by name or character collection, kashida justification, font downloading and validation, the font manager's daemon side
 (`fontd`: registration is per process), 118 of the imported symbols (mostly the private glyph storage, typesetter and line
 decoration calls of AppKit), Apple's fallback preference lists.  Over our own CoreGraphics, which draws no glyphs yet,
 text would be filled outlines.

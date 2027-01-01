@@ -521,14 +521,14 @@ CFStringRef CTFontCopyLocalizedNameByIDWithLanguages(CTFontRef f, uint16_t id, C
 }
 
 /* ---- glyph info made from a glyph: it has no name and no character collection ---- */
-struct __CTGlyphInfo { ct_cfbase base; CGGlyph glyph; };
-void ct_glyphinfo_fin(void *o) { (void)o; }
+void ct_glyphinfo_fin(void *o) { CFRelease(((struct __CTGlyphInfo *)o)->string); }
 CFTypeID CTGlyphInfoGetTypeID(void) { return ct_typeid(CT_GLYPHINFO); }
 CTGlyphInfoRef CTGlyphInfoCreateWithGlyph(CGGlyph glyph, CTFontRef font, CFStringRef baseString)
 {
     if (!font || !baseString || glyph >= CTFontGetGlyphCount(font)) return NULL;
     struct __CTGlyphInfo *g = ct_new(CT_GLYPHINFO, sizeof *g);
     g->glyph = glyph;
+    g->string = CFStringCreateCopy(NULL, baseString);
     return (CTGlyphInfoRef)g;
 }
 CGGlyph CTGlyphInfoGetGlyph(CTGlyphInfoRef info) { return info ? ((const struct __CTGlyphInfo *)info)->glyph : 0; }

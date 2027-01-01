@@ -1,6 +1,6 @@
 /* Differential test of CoreText: the same program, built against Apple's library and against ours, reads the same
  * font files and prints what the API answers; the two outputs are compared (tools/cmp.py).
- * usage: ct_test section FONTDIR     sections: font line rtl frame system extra asking objects justify
+ * usage: ct_test section FONTDIR     sections: font line rtl frame system extra asking objects justify glyphinfo
  * FONTDIR: the upstream/ directory of the pearOS fonts repository.  BSD-2-Clause. */
 #include <CoreText/CoreText.h>
 #include <CoreFoundation/CoreFoundation.h>
@@ -176,6 +176,26 @@ static void justify_report(void)
     }
 }
 
+static CFDictionaryRef one(CFStringRef k, CFTypeRef v);
+static void glyphinfo_report(void)
+{
+    CTFontRef f = load("source-serif-4/SourceSerif4-Regular.ttf", 18);
+    const struct { const char *text, *base; int loc, len; } c[] = {
+        { "office", "f", 1, 1 }, { "office", "ff", 1, 2 }, { "office", "ffi", 1, 3 }, { "office", "x", 1, 1 }, { "office", "office", 0, 6 },
+        { "office", "f", 0, 6 }, { "AVAV", "AV", 0, 4 }, { "AVAV", "AVAV", 0, 4 }, { "abab", "ab", 0, 4 },
+    };
+    for (unsigned i = 0; i < sizeof c / sizeof c[0]; i++) {
+        CFMutableAttributedStringRef a = CFAttributedStringCreateMutableCopy(NULL, 0, astr(c[i].text, f, NULL));
+        CTGlyphInfoRef g = CTGlyphInfoCreateWithGlyph(40, f, S(c[i].base));
+        CFAttributedStringSetAttribute(a, CFRangeMake(c[i].loc, c[i].len), kCTGlyphInfoAttributeName, g);
+        CTLineRef l = CTLineCreateWithAttributedString(a);
+        printf("## glyphinfo %u\n", i);
+        line_print(l);
+        CFRelease(l);
+        CFRelease(g);
+        CFRelease(a);
+    }
+}
 static CFDictionaryRef one(CFStringRef k, CFTypeRef v)
 {
     return CFDictionaryCreate(NULL, (const void **)&k, &v, 1, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
@@ -524,6 +544,7 @@ int main(int argc, char **argv)
         line_report("devanagari", "\xe0\xa4\xa8\xe0\xa4\xae\xe0\xa4\xb8\xe0\xa5\x8d\xe0\xa4\xa4\xe0\xa5\x87 \xe0\xa4\xb9\xe0\xa4\xbf\xe0\xa4\x82\xe0\xa4\xa6\xe0\xa5\x80", d, NULL);
     } else if (!strcmp(sec, "frame")) frames();
     else if (!strcmp(sec, "justify")) justify_report();
+    else if (!strcmp(sec, "glyphinfo")) glyphinfo_report();
     else if (!strcmp(sec, "system")) system_report();
     else if (!strcmp(sec, "extra")) extra_report();
     else if (!strcmp(sec, "asking")) asking_report();

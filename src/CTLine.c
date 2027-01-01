@@ -59,9 +59,26 @@ static seg *push(segs *l)
 }
 
 /* one stretch of one font, script and level */
+/* Measured: glyph info applies when the whole range that carries it reads as its base string; the range then becomes
+ * that one glyph. */
+static int substituted(seg *s, const UniChar *text)
+{
+    const struct __CTGlyphInfo *g = s->attrs ? CFDictionaryGetValue(s->attrs, kCTGlyphInfoAttributeName) : NULL;
+    if (!g || CFGetTypeID((CFTypeRef)g) != ct_typeid(CT_GLYPHINFO) || CFStringGetLength(g->string) != s->len) return 0;
+    for (CFIndex i = 0; i < s->len; i++) if (CFStringGetCharacterAtIndex(g->string, i) != text[s->start + i]) return 0;
+    double kern = number(s->attrs, kCTKernAttributeName, 0);
+    s->n = 1;
+    s->gl = calloc(1, sizeof *s->gl);
+    s->gl->g = g->glyph;
+    s->gl->index = s->start;
+    s->gl->adv = ct_font_advance(s->font, g->glyph) + kern + number(s->attrs, kCTTrackingAttributeName, 0);
+    return 1;
+}
+
 static void shape(seg *s, const UniChar *text, CFIndex length, hb_script_t script)
 {
     CTFontRef f = s->font;
+    if (substituted(s, text)) return;
     CTRunDelegateRef deleg = s->attrs ? (CTRunDelegateRef)CFDictionaryGetValue(s->attrs, kCTRunDelegateAttributeName) : NULL;
     if (deleg) {
         s->n = s->len;

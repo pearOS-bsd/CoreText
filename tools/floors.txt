@@ -7,3 +7,4 @@ extra 98
 asking 100
 objects 100
 justify 100
+glyphinfo 100
