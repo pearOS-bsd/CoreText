@@ -36,9 +36,9 @@ number may differ by 0.002.  macOS 26.7.2, x86_64:
 
 | section | equal lines | what differs |
 |---|---|---|
-| font (OFL fonts, static and variable) | 364 / 380 | glyph boxes of the variable font by half a font unit |
-| line | 1411 / 1423 | carets of a kerned pair with ligatures or kerning set by attribute, six single lines of truncation and carets |
-| rtl (Hebrew, Arabic, Devanagari) | 400 / 456 | **no kashida justification**, token placement and width in some mixed-direction cuts, Devanagari clusters |
+| font (OFL fonts, static and variable) | all | |
+| line | 1414 / 1423 | carets of a kerned pair with ligatures or kerning set by attribute, the range of two cut lines, carets |
+| rtl (Hebrew, Arabic, Devanagari) | 419 / 456 | **no kashida justification**, carets in Devanagari clusters |
 | frame | 134 / 134 | |
 | system (the Mac's fonts by name, 28 UI fonts) | 361 / 364 | widths of two of Apple's variable fonts, one status bit |
 | extra (line heights, text styles, outsets, axes, carets, emoji) | 143 / 144 | one vertical translation |
