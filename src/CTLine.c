@@ -503,6 +503,12 @@ static struct __CTRun *slice(CTRunRef r, CFIndex lo, CFIndex hi, double *x)
     o->range = CFRangeMake(a, b - a);
     for (CFIndex i = 0, k = 0; i < r->count; i++) {
         if (r->indices[i] < lo || r->indices[i] >= hi) continue;
+        /* Right to left, a kern moves the glyph on the right of the pair off the pen, and the advance before it says so;
+         * a cut that drops the left one keeps the move and narrows the run, not its advance (measured). */
+        if (!k && (r->status & kCTRunStatusRightToLeft) && r->shift[i] != 0) {
+            *x += r->shift[i];
+            o->opened = r->shift[i];
+        }
         o->glyphs[k] = r->glyphs[i];
         o->indices[k] = r->indices[i];
         o->advances[k] = r->advances[i];
@@ -530,6 +536,7 @@ static void take(struct __CTLine *l, struct __CTRun *r)
 static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType type, CTLineRef token, CFRange *removed)
 {
     if (!line) return NULL;
+    if (!line->range.length) return NULL;
     if (line->width - line->trailing <= width) return (CTLineRef)CFRetain(line);
     double tw = token ? token->width : 0;
     if (width <= 0 || width < tw) return NULL;
@@ -601,7 +608,7 @@ static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType ty
                 if (!t) continue;
                 for (CFIndex k = 0; k < t->count; k++) t->indices[k] = head;
                 t->range = CFRangeMake(head, cut);
-                if (line->rtl && type != kCTLineTruncationMiddle) t->status |= kCTRunStatusRightToLeft;
+                if (back && type != kCTLineTruncationMiddle) t->status |= kCTRunStatusRightToLeft; /* the side of the run it stands by (measured) */
                 take(l, t);
             }
             placed = 1;
@@ -647,6 +654,7 @@ static CTLineRef truncated_asking(CTLineRef line, double width, CTLineTruncation
                                   CTRunRef (^ask)(CTLineRef, CFRange *, CFDictionaryRef))
 {
     if (!line || width <= 0) return NULL;
+    if (!line->range.length) return NULL;
     if (line->width - line->trailing <= width) return (CTLineRef)CFRetain(line);
     CFRange cut = line->range;
     CTLineRef plain = truncated(line, width, type, NULL, &cut);
