@@ -418,59 +418,116 @@ CGRect CTLineGetBoundsWithOptions(CTLineRef l, CTLineBoundsOptions options)
 }
 
 /* the caret offset before string index `index`; a cluster of several units is divided evenly */
+/* Carets work on clusters.  A cluster starts at a string index that has a glyph and is not a combining mark, and
+ * runs to the next such index; a ligature's cluster holds several characters, which share its width evenly. */
+struct cluster { CFIndex from, to; double x, w; int rtl; };
+
+static int is_mark(CFStringRef s, CFIndex i)
+{
+    UniChar u = CFStringGetCharacterAtIndex(s, i);
+    return (u >= 0xdc00 && u <= 0xdfff) || CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetNonBase), u);
+}
+
+/* the cluster that holds index; 0 when no glyph stands for it */
+static int cluster_at(CTLineRef l, CFIndex index, struct cluster *out)
+{
+    CFStringRef s = CFAttributedStringGetString(l->string);
+    CFIndex from = -1, to = l->range.location + l->range.length;
+    for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) {
+        CTRunRef r = CFArrayGetValueAtIndex(l->runs, i);
+        for (CFIndex k = 0; k < r->count; k++) {
+            CFIndex c = r->indices[k];
+            if (is_mark(s, c) && c > l->range.location) continue;
+            if (c <= index && c > from) from = c;
+            if (c > index && c < to) to = c;
+        }
+    }
+    if (from < 0) return 0;
+    *out = (struct cluster){ from, to, 0, 0, 0 };
+    int found = 0;
+    for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) {
+        CTRunRef r = CFArrayGetValueAtIndex(l->runs, i);
+        int back = (r->status & kCTRunStatusRightToLeft) != 0;
+        for (CFIndex k = 0; k < r->count; k++) {
+            CFIndex c = r->indices[k];
+            if (c < from || c >= to) continue;
+            /* half of a kern belongs to each side of it; right to left, the edges are the pen's */
+            /* left to right: half way between the end of the previous glyph's own advance and this glyph */
+            double at = back ? r->positions[k].x - r->shift[k] : r->positions[k].x;
+            if (!back && k && r->kern[k - 1] != 0) at = (at + r->positions[k - 1].x + ct_font_advance(r->font, r->glyphs[k - 1])) / 2;
+            double wide = back ? ct_font_advance(r->font, r->glyphs[k]) + r->kern[k] / 2 : r->advances[k].width;
+            if (!found || at < out->x) out->x = at;
+            out->w += wide;
+            out->rtl = back;
+            found = 1;
+        }
+    }
+    return found;
+}
+
+/* characters (as a reader counts them) from the cluster's start up to, not including, index */
+static CFIndex parts(CFStringRef s, CFIndex from, CFIndex index)
+{
+    CFIndex n = 0;
+    for (CFIndex i = from; i < index;) {
+        CFRange c = CFStringGetRangeOfComposedCharactersAtIndex(s, i);
+        n++;
+        i = c.location + c.length > i ? c.location + c.length : i + 1;
+    }
+    return n;
+}
+
 double CTLineGetOffsetForStringIndex(CTLineRef l, CFIndex index, CGFloat *secondaryOffset)
 {
     double off = 0;
     if (l) {
-        CFIndex best = -1;
-        double bx = 0, bw = 0;
-        int brtl = 0;
-        CFIndex next = l->range.location + l->range.length;
-        for (CFIndex i = 0; i < CFArrayGetCount(l->runs); i++) {
-            CTRunRef r = CFArrayGetValueAtIndex(l->runs, i);
-            for (CFIndex k = 0; k < r->count; k++) {
-                CFIndex c = r->indices[k];
-                if (c > index && c < next) next = c;
-                int back = (r->status & kCTRunStatusRightToLeft) != 0;
-                /* half of a kern belongs to each side of it; right to left, the edges are the pen's */
-                /* left to right: half way between the end of the previous glyph's own advance and this glyph */
-                double at = back ? r->positions[k].x - r->shift[k] : r->positions[k].x;
-                if (!back && k && r->kern[k - 1] != 0) at = (at + r->positions[k - 1].x + ct_font_advance(r->font, r->glyphs[k - 1])) / 2;
-                double wide = back ? ct_font_advance(r->font, r->glyphs[k]) + r->kern[k] / 2 : r->advances[k].width;
-                if (c <= index && c > best) { best = c; bx = at; bw = wide; brtl = back; }
-                else if (c == best && c >= 0) { if (at < bx) bx = at; bw += wide; }
-            }
-        }
-        if (index >= l->range.location + l->range.length) off = l->rtl ? 0 : l->width;
-        else if (best >= 0) {
-            CFStringRef str = CFAttributedStringGetString(l->string);
-            CFIndex before = 0, all = 0;
-            for (CFIndex i = best; i < next;) {
-                CFRange c = CFStringGetRangeOfComposedCharactersAtIndex(str, i);
-                before += i < index;
-                all++;
-                i = c.location + c.length > i ? c.location + c.length : i + 1;
-            }
-            double part = all ? (double)before / all : 0;
-            off = brtl ? bx + bw * (1 - part) : bx + bw * part;
+        CFIndex end = l->range.location + l->range.length;
+        CFStringRef str = l->range.length ? CFAttributedStringGetString(l->string) : NULL;
+        int inside = 0;
+        /* an index at a combining mark reads as the next character; measured: 0 when there is none */
+        while (str && index > l->range.location && index < end && is_mark(str, index)) index++, inside = 1;
+        struct cluster c;
+        if (index >= end) off = l->rtl || inside ? 0 : l->width;
+        else if (str && cluster_at(l, index, &c)) {
+            CFIndex all = parts(str, c.from, c.to);
+            double part = all ? (double)parts(str, c.from, index) / all : 0;
+            off = c.rtl ? c.x + c.w * (1 - part) : c.x + c.w * part;
         }
     }
     if (secondaryOffset) *secondaryOffset = off;
     return off;
 }
 
+/* The cluster under the position (the nearest one outside the line), then the closest of its edges. */
 CFIndex CTLineGetStringIndexForPosition(CTLineRef l, CGPoint position)
 {
     if (!l || !l->range.length) return kCFNotFound;
     CFStringRef s = CFAttributedStringGetString(l->string);
-    CFIndex end = l->range.location + l->range.length, best = l->range.location;
-    double d = INFINITY;
-    for (CFIndex i = l->range.location; i <= end; i++) {
-        if (i < end && i > l->range.location && CFStringGetRangeOfComposedCharactersAtIndex(s, i).location != i) continue;
-        double o = fabs(CTLineGetOffsetForStringIndex(l, i, NULL) - position.x);
-        if (o < d || (i == end && o <= d && position.x > l->width)) { d = o; best = i; }
+    CFIndex end = l->range.location + l->range.length;
+    struct cluster best = { 0, 0, 0, 0, 0 };
+    double away = -1;
+    /* measured: past the end of a line that ends in a line break, the index after the break */
+    if (!l->rtl && position.x > l->width && CFCharacterSetIsCharacterMember(CFCharacterSetGetPredefined(kCFCharacterSetNewline), CFStringGetCharacterAtIndex(s, end - 1))) return end;
+    for (CFIndex i = l->range.location; i < end;) {
+        struct cluster c;
+        if (!cluster_at(l, i, &c)) { i++; continue; }
+        double d = position.x < c.x ? c.x - position.x : position.x > c.x + c.w ? position.x - c.x - c.w : 0;
+        if (c.w > 0 && (away < 0 || d < away)) { best = c; away = d; }
+        i = c.to > i ? c.to : i + 1;
     }
-    return best;
+    if (away < 0) return l->range.location;
+    CFIndex all = parts(s, best.from, best.to);
+    double t = all ? (position.x - best.x) / best.w * all : 0;
+    CFIndex k = (CFIndex)floor(t + 0.5);
+    if (k < 0) k = 0;
+    if (k > all) k = all;
+    if (best.rtl) k = all - k;
+    CFIndex at = best.from;
+    while (k-- > 0 && at < best.to) {
+        CFRange c = CFStringGetRangeOfComposedCharactersAtIndex(s, at);
+        at = c.location + c.length > at ? c.location + c.length : at + 1;
+    }
+    return at < best.to ? at : best.to;
 }
 
 void CTLineDraw(CTLineRef line, CGContextRef context)
