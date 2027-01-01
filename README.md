@@ -22,6 +22,12 @@ HarfBuzz's paint interface).
 | `src/CTColor.c` | colour glyphs |
 | `src/CTExtra.c` | line heights, text styles, outsets, variation axes, collections, manager and small queries (`src/CTStyleData.h`: values measured on macOS) |
 
+## Differential gate
+
+CI fails when a section drops below `tools/floors.txt`, or when a line differs from Apple's in a way that
+`tools/known-<arch>.txt` does not list.  The run writes the current list to `build/diff/known-<arch>.txt` (in the CI
+artifact): after an intended change, copy it over `tools/`.
+
 ## Test against Apple's
 
 `sh tools/diff-run.sh <fonts repository>/upstream` on a Mac (workflow `coretext-diff`): the same program, built against
