@@ -110,6 +110,7 @@ void ct_font_fin(void *o)
     struct __CTFont *f = o;
     hb_font_destroy(f->hb);
     if (f->attrs) CFRelease(f->attrs);
+    if (f->client) CFRelease(f->client);
 }
 Boolean ct_font_equal(CFTypeRef a, CFTypeRef b)
 {
@@ -118,6 +119,17 @@ Boolean ct_font_equal(CFTypeRef a, CFTypeRef b)
         && (x->attrs == y->attrs || (x->attrs && y->attrs && CFEqual(x->attrs, y->attrs)));
 }
 CFHashCode ct_font_hash(CFTypeRef a) { const struct __CTFont *f = a; return (CFHashCode)((uintptr_t)f->face >> 4) ^ (CFHashCode)(f->size * 64); }
+/* One object a client hangs on a font: UIFoundation keeps what it knows about an NSFont there (CoreText of macOS
+ * 26.7.2 keeps and releases it). */
+CFTypeRef CTFontGetClientObject(CTFontRef font) { return font ? ((const struct __CTFont *)font)->client : NULL; }
+void CTFontSetClientObject(CTFontRef font, CFTypeRef object)
+{
+    struct __CTFont *f = (struct __CTFont *)font;
+    if (!f || f->client == object) return;
+    CFTypeRef old = f->client;
+    f->client = object ? CFRetain(object) : NULL;
+    if (old) CFRelease(old);
+}
 CFTypeID CTFontGetTypeID(void) { return ct_typeid(CT_FONT); }
 
 /* Apple's answer to a name it does not know */

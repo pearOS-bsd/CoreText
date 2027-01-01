@@ -54,6 +54,7 @@ struct __CTFontDescriptor {
     ct_cfbase base;
     CFDictionaryRef attrs;      /* what was asked for */
     ct_face *face;              /* resolved, may be NULL */
+    CFTypeRef client;           /* CTFontDescriptorSetClientObject */
 };
 CTFontDescriptorRef ct_desc_new(CFDictionaryRef attrs, ct_face *face);
 ct_face *ct_desc_resolve(CTFontDescriptorRef d);
@@ -66,6 +67,7 @@ struct __CTFont {
     CGFloat size;
     CGAffineTransform matrix;
     CFDictionaryRef attrs;      /* of the descriptor it was made from */
+    CFTypeRef client;           /* CTFontSetClientObject */
     hb_font_t *hb;              /* scale: units per em * CT_UNIT */
     unsigned upem;
     double scale;               /* points per hb unit */
