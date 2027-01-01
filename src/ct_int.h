@@ -47,6 +47,9 @@ int ct_face_unregister_file(const char *path);
 CFStringRef ct_face_name(const ct_face *f, hb_ot_name_id_t id);
 int ct_face_has(const ct_face *f, hb_codepoint_t c);
 
+/* a glyph that replaces the text `string` where an attributed string carries it */
+struct __CTGlyphInfo { ct_cfbase base; CGGlyph glyph; CFStringRef string; };
+
 struct __CTFontDescriptor {
     ct_cfbase base;
     CFDictionaryRef attrs;      /* what was asked for */
