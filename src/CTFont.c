@@ -370,39 +370,6 @@ double CTFontGetAdvancesForGlyphs(CTFontRef f, CTFontOrientation orientation, co
     return sum;
 }
 
-CGRect CTFontGetBoundingRectsForGlyphs(CTFontRef f, CTFontOrientation orientation, const CGGlyph *glyphs, CGRect *boundingRects, CFIndex count)
-{
-    if (!f) return CGRectNull;
-    CGRect all = CGRectNull;
-    for (CFIndex i = 0; i < count; i++) {
-        hb_glyph_extents_t e;
-        CGRect r = CGRectZero;
-        if (hb_font_get_glyph_extents(f->hb, glyphs[i], &e))
-            r = CGRectMake(e.x_bearing * f->scale, (e.y_bearing + e.height) * f->scale, e.width * f->scale, -e.height * f->scale);
-        if (r.size.width != 0 && f->face->color) {
-            CGPoint o;
-            CGFloat k = ct_font_image_scale(f, &o);
-            r = CGRectMake(o.x + r.origin.x * k, o.y + r.origin.y * k, r.size.width * k, r.size.height * k);
-        }
-        if (!CGAffineTransformIsIdentity(f->matrix) && r.size.width != 0) r = CGRectApplyAffineTransform(r, f->matrix);
-        if (boundingRects) boundingRects[i] = r;
-        if (r.size.width > 0 && r.size.height > 0) all = CGRectUnion(all, r);
-    }
-    return CGRectIsNull(all) ? CGRectZero : all;
-}
-
-CGRect CTFontGetOpticalBoundsForGlyphs(CTFontRef f, const CGGlyph *glyphs, CGRect *boundingRects, CFIndex count, CFOptionFlags options)
-{
-    if (!f) return CGRectNull;
-    CGRect all = CGRectNull;
-    for (CFIndex i = 0; i < count; i++) {
-        CGRect r = CGRectMake(0, -f->descent, ct_font_advance(f, glyphs[i]), f->ascent + f->descent);
-        if (boundingRects) boundingRects[i] = r;
-        all = i ? CGRectUnion(all, r) : r;
-    }
-    return all;
-}
-
 /* ---- outlines ---- */
 typedef struct { CGMutablePathRef p; CGAffineTransform m; float sx, sy, lx, ly; int held; } pen;
 /* a line back to the subpath's start is held back: closing draws it, and Apple's paths do not repeat it */
@@ -427,6 +394,90 @@ static void make_funcs(void)
     hb_draw_funcs_set_quadratic_to_func(funcs, qd, NULL, NULL);
     hb_draw_funcs_set_cubic_to_func(funcs, cb, NULL, NULL);
     hb_draw_funcs_set_close_path_func(funcs, cl, NULL, NULL);
+}
+
+/* whether the glyph is made of other glyphs (a negative contour count in glyf) */
+static int composite(hb_face_t *face, CGGlyph glyph)
+{
+    hb_blob_t *head = hb_face_reference_table(face, HB_TAG('h', 'e', 'a', 'd'));
+    hb_blob_t *loca = hb_face_reference_table(face, HB_TAG('l', 'o', 'c', 'a'));
+    hb_blob_t *glyf = hb_face_reference_table(face, HB_TAG('g', 'l', 'y', 'f'));
+    unsigned nh, nl, ng;
+    const uint8_t *h = (const uint8_t *)hb_blob_get_data(head, &nh), *l = (const uint8_t *)hb_blob_get_data(loca, &nl),
+                  *g = (const uint8_t *)hb_blob_get_data(glyf, &ng);
+    int is = 0;
+    if (nh >= 52) {
+        int wide = h[51] != 0;
+        unsigned at = (unsigned)glyph * (wide ? 4 : 2), step = wide ? 4 : 2;
+        if (at + 2 * step <= nl) {
+            uint32_t from = 0, to = 0;
+            for (unsigned k = 0; k < step; k++) { from = from << 8 | l[at + k]; to = to << 8 | l[at + step + k]; }
+            if (!wide) { from *= 2; to *= 2; }
+            if (to > from && from + 10 <= ng) is = (g[from] & 0x80) != 0;
+        }
+    }
+    hb_blob_destroy(head);
+    hb_blob_destroy(loca);
+    hb_blob_destroy(glyf);
+    return is;
+}
+
+/* A font away from its default: macOS takes the varied points unrounded, HarfBuzz's glyph extents round them first;
+ * so the box comes from the outline's points.  Measured: a simple glyph's box is widened to whole font units, a
+ * composite's is rounded to the nearest. */
+static int varied_box(CTFontRef f, CGGlyph glyph, CGRect *r)
+{
+    unsigned n = 0, moved = 0;
+    const int *c = hb_font_get_var_coords_normalized(f->hb, &n);
+    for (unsigned i = 0; i < n; i++) moved |= c[i] != 0;
+    if (!moved || f->face->color) return 0;
+    pthread_once(&funcs_once, make_funcs);
+    pen s = { .p = CGPathCreateMutable(), .m = CGAffineTransformMakeScale(1.0 / CT_UNIT, 1.0 / CT_UNIT) };
+    hb_font_draw_glyph(f->hb, glyph, funcs, &s);
+    int any = !CGPathIsEmpty(s.p);
+    if (any) {
+        /* the box of the control points, in whole font units */
+        CGRect u = CGPathGetBoundingBox(s.p);
+        double k = f->scale * CT_UNIT, x0 = CGRectGetMinX(u), y0 = CGRectGetMinY(u), x1 = CGRectGetMaxX(u), y1 = CGRectGetMaxY(u);
+        if (composite(hb_font_get_face(f->hb), glyph)) { x0 = round(x0); y0 = round(y0); x1 = round(x1); y1 = round(y1); }
+        else { x0 = floor(x0); y0 = floor(y0); x1 = ceil(x1); y1 = ceil(y1); }
+        *r = CGRectMake(x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k);
+    }
+    CGPathRelease(s.p);
+    return any;
+}
+
+CGRect CTFontGetBoundingRectsForGlyphs(CTFontRef f, CTFontOrientation orientation, const CGGlyph *glyphs, CGRect *boundingRects, CFIndex count)
+{
+    if (!f) return CGRectNull;
+    CGRect all = CGRectNull;
+    for (CFIndex i = 0; i < count; i++) {
+        hb_glyph_extents_t e;
+        CGRect r = CGRectZero;
+        if (!varied_box(f, glyphs[i], &r) && hb_font_get_glyph_extents(f->hb, glyphs[i], &e))
+            r = CGRectMake(e.x_bearing * f->scale, (e.y_bearing + e.height) * f->scale, e.width * f->scale, -e.height * f->scale);
+        if (r.size.width != 0 && f->face->color) {
+            CGPoint o;
+            CGFloat k = ct_font_image_scale(f, &o);
+            r = CGRectMake(o.x + r.origin.x * k, o.y + r.origin.y * k, r.size.width * k, r.size.height * k);
+        }
+        if (!CGAffineTransformIsIdentity(f->matrix) && r.size.width != 0) r = CGRectApplyAffineTransform(r, f->matrix);
+        if (boundingRects) boundingRects[i] = r;
+        if (r.size.width > 0 && r.size.height > 0) all = CGRectUnion(all, r);
+    }
+    return CGRectIsNull(all) ? CGRectZero : all;
+}
+
+CGRect CTFontGetOpticalBoundsForGlyphs(CTFontRef f, const CGGlyph *glyphs, CGRect *boundingRects, CFIndex count, CFOptionFlags options)
+{
+    if (!f) return CGRectNull;
+    CGRect all = CGRectNull;
+    for (CFIndex i = 0; i < count; i++) {
+        CGRect r = CGRectMake(0, -f->descent, ct_font_advance(f, glyphs[i]), f->ascent + f->descent);
+        if (boundingRects) boundingRects[i] = r;
+        all = i ? CGRectUnion(all, r) : r;
+    }
+    return all;
 }
 
 /* Apple's emoji are not drawn at the font's size: below 24 points the pictures are larger than the em, set a little
