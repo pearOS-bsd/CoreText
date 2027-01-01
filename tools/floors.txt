@@ -1,6 +1,6 @@
 font 95
 line 98
-rtl 86
+rtl 92
 frame 98
 system 98
 extra 98
