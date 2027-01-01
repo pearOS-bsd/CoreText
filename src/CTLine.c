@@ -608,7 +608,7 @@ static CTLineRef truncated(CTLineRef line, double width, CTLineTruncationType ty
                 if (!t) continue;
                 for (CFIndex k = 0; k < t->count; k++) t->indices[k] = head;
                 t->range = CFRangeMake(head, cut);
-                if (line->rtl && type != kCTLineTruncationMiddle) t->status |= kCTRunStatusRightToLeft;
+                if (back && type != kCTLineTruncationMiddle) t->status |= kCTRunStatusRightToLeft; /* the side of the run it stands by (measured) */
                 take(l, t);
             }
             placed = 1;
